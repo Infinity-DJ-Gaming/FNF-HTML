@@ -1,6 +1,6 @@
 // Native V-Slice result artwork and timelines. Assets come from the user's game.
-import {EXPANDED_BASE} from './expanded-content.js?v=1d6779225eb1b2';
-import {expandedJSON} from './sky-ui.js?v=1d6779225eb1b2';
+import {EXPANDED_BASE} from './expanded-content.js?v=49e04a2274364f';
+import {expandedJSON} from './sky-ui.js?v=49e04a2274364f';
 // UI/game-state integration belongs to the caller; draw() returns click targets.
 const NR_DIGITS=['ZERO','ONE','TWO','THREE','FOUR','FIVE','SIX','SEVEN','EIGHT','NINE'];
 const NR_CLAMP=(n,a,b)=>Math.min(b,Math.max(a,n));

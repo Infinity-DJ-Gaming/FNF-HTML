@@ -1,5 +1,5 @@
-import {EVENT_SCHEMAS as BASE_EVENT_SCHEMAS} from './song-events.js?v=1d6779225eb1b2';
-import {EXTRA_EVENT_SCHEMAS} from './extra-events.js?v=1d6779225eb1b2';
+import {EVENT_SCHEMAS as BASE_EVENT_SCHEMAS} from './song-events.js?v=49e04a2274364f';
+import {EXTRA_EVENT_SCHEMAS} from './extra-events.js?v=49e04a2274364f';
 const EVENT_SCHEMAS={...BASE_EVENT_SCHEMAS,...EXTRA_EVENT_SCHEMAS};
 const NE_ESCAPE=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function installNativeEditor(Editor,{loadRaw,onDifficulty,characterChoices,stageChoices}){

@@ -1,8 +1,8 @@
-import {expandedImage,loadExpandedAnimation} from './sky-ui.js?v=1d6779225eb1b2';
-import {beatTime,drawSkyAnimation,loadSkyPolishPack} from './sky-polish.js?v=1d6779225eb1b2';
-import {EXPANDED_BASE} from './expanded-content.js?v=1d6779225eb1b2';
+import {expandedImage,loadExpandedAnimation} from './sky-ui.js?v=49e04a2274364f';
+import {beatTime,drawSkyAnimation,loadSkyPolishPack} from './sky-polish.js?v=49e04a2274364f';
+import {EXPANDED_BASE} from './expanded-content.js?v=49e04a2274364f';
 
-import {drawRepeatingEffect,makeRepeatingEffect,rollSecret} from './sky-effects.js?v=1d6779225eb1b2';
+import {drawRepeatingEffect,makeRepeatingEffect,rollSecret} from './sky-effects.js?v=49e04a2274364f';
 
 const mobileSounds=[[1000,'wooshSound'],[3050,'smokinSound'],[3050,'puffySound'],[5000,'wobbly',.4]];
 const candyNames=['taco','packofSkittles','popTart','lollipop','jollyRancher'];

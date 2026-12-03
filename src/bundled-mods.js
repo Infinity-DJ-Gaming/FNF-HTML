@@ -1,5 +1,5 @@
-import {ModLibrary as ImportedLibrary} from './mods.js?v=1d6779225eb1b2';
-import {ModLibrary as PackageLibrary} from './package-library.js?v=1d6779225eb1b2';
+import {ModLibrary as ImportedLibrary} from './mods.js?v=49e04a2274364f';
+import {ModLibrary as PackageLibrary} from './package-library.js?v=49e04a2274364f';
 
 const PACKAGE_ROOT='assets/packages/remnants/';
 const MIME={png:'image/png',ogg:'audio/ogg',mp3:'audio/mpeg',wav:'audio/wav',mp4:'video/mp4',json:'application/json',xml:'application/xml'};
