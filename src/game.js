@@ -1,47 +1,47 @@
-import {renderProfiler} from './render-profiler.js?v=31a64cef976ccb';
-import {collapseDuplicates,duplicateChoices,VariationSelector} from './duplicate-variations.js?v=31a64cef976ccb';
-import {SONGS,WEEKS,bpmAt,dancePeriod,DIFFICULTIES,DEFAULT_SETTINGS,HIT_WINDOW,clamp,readJSON,parseChart,beatAt,nearestNote,makeStats,applyHit,applyMiss,accuracy,rank,normalizeSettings,healthAfterOpponentNote} from './core.js?v=31a64cef976ccb';
-import {builtinTrackOffsets} from './builtin-audio.js?v=31a64cef976ccb';
-import {songIntro,songOutro,pixelStage,rosesFade} from './story-flow.js?v=31a64cef976ccb';
-import {ExpandedContent,EXPANDED_BASE,EXPANDED_WEEKS,playerIdentity} from './expanded-content.js?v=31a64cef976ccb';
-import {ExpandedCutscenes,expandedIntro,expandedOutro,expandedStageIntro,expandedCaptions,scriptedCamera,rollSkyPicoShot,blissfulGreeting} from './expanded-cutscenes.js?v=31a64cef976ccb';
-import {SkyGallery,expandedImage,expandedJSON,loadExpandedAnimation} from './sky-ui.js?v=31a64cef976ccb';
-import {expandedNote,drawExpandedRain} from './expanded-gameplay.js?v=31a64cef976ccb';
-import {PATCH_NOTES} from './patch-notes.js?v=31a64cef976ccb';
-import {rollSecret} from './sky-effects.js?v=31a64cef976ccb';
-import {SkyDetails} from './sky-details.js?v=31a64cef976ccb';
-import {SkyPolish,drawSkyAnimation} from './sky-polish.js?v=31a64cef976ccb';
-import {actorCameraPoint,nativeChartCamera} from './stage-camera.js?v=31a64cef976ccb';
-import {officialStageLayout,officialPartnerAnchor,drawOfficialStageFX,officialRequiredSounds,canFire,isOfficialCanNote,stressSkyPartnerX,stressSkyRunner} from './official-polish.js?v=31a64cef976ccb';
-import {PreferencesMenu,normalizePreferences,bindingFor,noteLaneFor,GamepadPoller,tankmanDeathQuote,naughtyAnimation,skyDeathSounds,ComboFeedback,drawDebugDisplay} from './preferences.js?v=31a64cef976ccb';
-import {Assets} from './assets.js?v=31a64cef976ccb';
-import {AudioEngine} from './audio.js?v=31a64cef976ccb';
-import {ChartEditor} from './editor.js?v=31a64cef976ccb';
-import {installNativeEditor} from './native-editor.js?v=31a64cef976ccb';
-import {chartForSixKeys,SIX_DIRECTIONS,partnerDanceFrame,holdProgress,mobileLaneRegion} from './rhythm.js?v=31a64cef976ccb';
-import {NativeExtras} from './native-extras.js?v=31a64cef976ccb';
-import {NativeResults,nativeResultRank,nativeCompletion,predictedRank} from './native-results.js?v=31a64cef976ccb';
-import {StoryIntros} from './story-intros.js?v=31a64cef976ccb';
-import {PixelUI} from './pixel-ui.js?v=31a64cef976ccb';
-import {NativeContent} from './native-content.js?v=31a64cef976ccb';
-import {isSkyRedux,reduxIntro,reduxEnding,reduxStageFrame,reduxProp,reduxStereoPosition} from './sky-redux.js?v=31a64cef976ccb';
-import {isKapi,isPyoro,kapiIntro,kapiStageProp,kapiPresentation,kapiReceptor,kapiDialogue,kapiPadPosition,noteAnimationFrame} from './kapi.js?v=31a64cef976ccb';
-import {isImpostorWeek,impostorIntro,createImpostorWeek,updateImpostorEvent,impostorCameraPush,impostorFlash,syncImpostorVideo,closeImpostorVideo,impostorAlpha,impostorProp,impostorActorVisible,impostorGroundPosition,impostorLightAnimations} from './impostor.js?v=31a64cef976ccb';
-import {isDefeat,changeComboLimit,defeatHealth,campaignEvent,campaignActorAlpha,campaignTwist,campaignProp,campaignActorPosition,campaignSilhouette,campaignSingers,campaignPose,campaignAssets,campaignUnlocked,campaignAutoNote,henryChoice,remoteScreenRect,drawPinkOverlay} from './impostor-campaign.js?v=31a64cef976ccb';
-import {impostorSkin,impostorPet,restAssets,extraSinger,restEvent,restZoom,restActorOptions,chordTrail,drawChordGhost,drawRestOverlay,drawFinaleHealth,defeatDeathSequence} from './impostor-rest.js?v=31a64cef976ccb';
-import {ImpostorScreenEffects,impostorHUD,impostorJudgement,stageActorAlpha,drawAnimatedHealthIcon} from './impostor-fidelity.js?v=31a64cef976ccb';
-import {isBadBunny,bunnyIntro,updateBunny,bunnyProp} from './bad-bunny.js?v=31a64cef976ccb';
-import {applyExtraEvent,updateExtraEvents,extraCameraTransform,drawExtraOverlay,prepareExtraEventSounds} from './extra-events.js?v=31a64cef976ccb';
-import {TouchControls} from './touch-controls.js?v=31a64cef976ccb';
-import {ModernFreeplay} from './modern-freeplay.js?v=31a64cef976ccb';
-import {CharacterSelect} from './character-select.js?v=31a64cef976ccb';
-import {SceneTransitions} from './transitions.js?v=31a64cef976ccb';
-import {updateChartEvents} from './song-events.js?v=31a64cef976ccb';
-import {drawABot} from './abot.js?v=31a64cef976ccb';
-import {ModLibrary,ModManager} from './mods.js?v=31a64cef976ccb';
-import {drawModCharacter,drawModStageProp,modAnimationDuration} from './mod-visuals.js?v=31a64cef976ccb';
-import {isVamp,createVampGameplay,vampHit,updateVampNotes,vampStageCue,vampSceneActors,vampQuote,vampAtmosphere,vampPose} from './vamp.js?v=31a64cef976ccb';
-import {isQtRewired,createQtGameplay,dodgeQt,updateQt,closeQtVideo,qtProp,qtScene,qtRequiredArt,qtDancePose,qtPresentation,qtSounds} from './qt-rewired.js?v=31a64cef976ccb';
+import {renderProfiler} from './render-profiler.js?v=4b36f9d0aaacb0';
+import {collapseDuplicates,duplicateChoices,VariationSelector} from './duplicate-variations.js?v=4b36f9d0aaacb0';
+import {SONGS,WEEKS,bpmAt,dancePeriod,DIFFICULTIES,DEFAULT_SETTINGS,HIT_WINDOW,clamp,readJSON,parseChart,beatAt,nearestNote,makeStats,applyHit,applyMiss,accuracy,rank,normalizeSettings,healthAfterOpponentNote} from './core.js?v=4b36f9d0aaacb0';
+import {builtinTrackOffsets} from './builtin-audio.js?v=4b36f9d0aaacb0';
+import {songIntro,songOutro,pixelStage,rosesFade} from './story-flow.js?v=4b36f9d0aaacb0';
+import {ExpandedContent,EXPANDED_BASE,EXPANDED_WEEKS,playerIdentity} from './expanded-content.js?v=4b36f9d0aaacb0';
+import {ExpandedCutscenes,expandedIntro,expandedOutro,expandedStageIntro,expandedCaptions,scriptedCamera,rollSkyPicoShot,blissfulGreeting} from './expanded-cutscenes.js?v=4b36f9d0aaacb0';
+import {SkyGallery,expandedImage,expandedJSON,loadExpandedAnimation} from './sky-ui.js?v=4b36f9d0aaacb0';
+import {expandedNote,drawExpandedRain} from './expanded-gameplay.js?v=4b36f9d0aaacb0';
+import {PATCH_NOTES} from './patch-notes.js?v=4b36f9d0aaacb0';
+import {rollSecret} from './sky-effects.js?v=4b36f9d0aaacb0';
+import {SkyDetails} from './sky-details.js?v=4b36f9d0aaacb0';
+import {SkyPolish,drawSkyAnimation} from './sky-polish.js?v=4b36f9d0aaacb0';
+import {actorCameraPoint,nativeChartCamera} from './stage-camera.js?v=4b36f9d0aaacb0';
+import {officialStageLayout,officialPartnerAnchor,drawOfficialStageFX,officialRequiredSounds,canFire,isOfficialCanNote,stressSkyPartnerX,stressSkyRunner} from './official-polish.js?v=4b36f9d0aaacb0';
+import {PreferencesMenu,normalizePreferences,bindingFor,noteLaneFor,GamepadPoller,tankmanDeathQuote,naughtyAnimation,skyDeathSounds,ComboFeedback,drawDebugDisplay} from './preferences.js?v=4b36f9d0aaacb0';
+import {Assets} from './assets.js?v=4b36f9d0aaacb0';
+import {AudioEngine} from './audio.js?v=4b36f9d0aaacb0';
+import {ChartEditor} from './editor.js?v=4b36f9d0aaacb0';
+import {installNativeEditor} from './native-editor.js?v=4b36f9d0aaacb0';
+import {chartForSixKeys,SIX_DIRECTIONS,partnerDanceFrame,holdProgress,mobileLaneRegion} from './rhythm.js?v=4b36f9d0aaacb0';
+import {NativeExtras} from './native-extras.js?v=4b36f9d0aaacb0';
+import {NativeResults,nativeResultRank,nativeCompletion,predictedRank} from './native-results.js?v=4b36f9d0aaacb0';
+import {StoryIntros} from './story-intros.js?v=4b36f9d0aaacb0';
+import {PixelUI} from './pixel-ui.js?v=4b36f9d0aaacb0';
+import {NativeContent} from './native-content.js?v=4b36f9d0aaacb0';
+import {isSkyRedux,reduxIntro,reduxEnding,reduxStageFrame,reduxProp,reduxStereoPosition} from './sky-redux.js?v=4b36f9d0aaacb0';
+import {isKapi,isPyoro,kapiIntro,kapiStageProp,kapiPresentation,kapiReceptor,kapiDialogue,kapiPadPosition,noteAnimationFrame} from './kapi.js?v=4b36f9d0aaacb0';
+import {isImpostorWeek,impostorIntro,createImpostorWeek,updateImpostorEvent,impostorCameraPush,impostorFlash,syncImpostorVideo,closeImpostorVideo,impostorAlpha,impostorProp,impostorActorVisible,impostorGroundPosition,impostorLightAnimations} from './impostor.js?v=4b36f9d0aaacb0';
+import {isDefeat,changeComboLimit,defeatHealth,campaignEvent,campaignActorAlpha,campaignTwist,campaignProp,campaignActorPosition,campaignSilhouette,campaignSingers,campaignPose,campaignAssets,campaignUnlocked,campaignAutoNote,henryChoice,remoteScreenRect,drawPinkOverlay} from './impostor-campaign.js?v=4b36f9d0aaacb0';
+import {impostorSkin,impostorPet,restAssets,extraSinger,restEvent,restZoom,restActorOptions,chordTrail,drawChordGhost,drawRestOverlay,drawFinaleHealth,defeatDeathSequence} from './impostor-rest.js?v=4b36f9d0aaacb0';
+import {ImpostorScreenEffects,impostorHUD,impostorJudgement,stageActorAlpha,drawAnimatedHealthIcon} from './impostor-fidelity.js?v=4b36f9d0aaacb0';
+import {isBadBunny,bunnyIntro,updateBunny,bunnyProp} from './bad-bunny.js?v=4b36f9d0aaacb0';
+import {applyExtraEvent,updateExtraEvents,extraCameraTransform,drawExtraOverlay,prepareExtraEventSounds} from './extra-events.js?v=4b36f9d0aaacb0';
+import {TouchControls} from './touch-controls.js?v=4b36f9d0aaacb0';
+import {ModernFreeplay} from './modern-freeplay.js?v=4b36f9d0aaacb0';
+import {CharacterSelect} from './character-select.js?v=4b36f9d0aaacb0';
+import {SceneTransitions} from './transitions.js?v=4b36f9d0aaacb0';
+import {updateChartEvents} from './song-events.js?v=4b36f9d0aaacb0';
+import {drawABot} from './abot.js?v=4b36f9d0aaacb0';
+import {ModLibrary,ModManager} from './mods.js?v=4b36f9d0aaacb0';
+import {drawModCharacter,drawModStageProp,modAnimationDuration} from './mod-visuals.js?v=4b36f9d0aaacb0';
+import {isVamp,createVampGameplay,vampHit,updateVampNotes,vampStageCue,vampSceneActors,vampQuote,vampAtmosphere,vampPose} from './vamp.js?v=4b36f9d0aaacb0';
+import {isQtRewired,createQtGameplay,dodgeQt,updateQt,closeQtVideo,qtProp,qtScene,qtRequiredArt,qtDancePose,qtPresentation,qtSounds} from './qt-rewired.js?v=4b36f9d0aaacb0';
 
 const canvas=document.querySelector('#screen'),ctx=canvas.getContext('2d',{alpha:false});
 const buttonLayer=document.querySelector('#buttons'),announcement=document.querySelector('#announcement');
@@ -227,33 +227,7 @@ function normalizeDifficulty(index=songIndex,character=fp.character){
   if(!available.includes(difficulty))difficulty=available.includes(1)?1:available[0]??1;
 }
 function weekStart(){return SONGS.findIndex(s=>s.id===WEEKS[storyWeek].songs[0]);}
-function showImportedPlayers(){
-  if(scene!=='freeplay')return;
-  stopPreview();
-  let panel=document.querySelector('#imported-player-picker');
-  if(panel)return;
-  panel=document.createElement('section');panel.id='imported-player-picker';
-  panel.className='mods-player-picker';panel.setAttribute('aria-label','Choose playable character');
-  const heading=document.createElement('h1');heading.textContent='CHOOSE CHARACTER';panel.append(heading);
-  const close=()=>{panel.remove();canvas.focus();};
-  const add=(label,action)=>{const button=document.createElement('button');button.textContent=label;button.onclick=action;panel.append(button);};
-  add('Boyfriend / Pico / Sky',()=>{close();beginNativeCharacterSelection();});
-  for(const profile of modLibrary.players()){
-    add(profile.name,()=>{
-      fp.modPlayer=profile.id;storage.set('modPlayer',profile.id);
-      fp.character=profile.ownedChars.some(id=>id.startsWith('pico'))?'pico':'bf';
-      fp.search='';fp.filter='all';fp.instrumental='default';difficulty=1;
-      const song=SONGS.find(song=>modLibrary.playerOwnsSong(profile,song));
-      close();enter('freeplay',song?SONGS.indexOf(song):songIndex);schedulePreview();
-      announce(profile.name);
-    });
-  }
-  add('Back',close);
-  panel.addEventListener('keydown',event=>{if(event.code==='Escape'){event.stopPropagation();close();}});
-  document.querySelector('#game').append(panel);panel.querySelector('button').focus();
-}
-async function beginCharacterSelection(){if(modLibrary.players().length)return showImportedPlayers();return beginNativeCharacterSelection();}
-async function beginNativeCharacterSelection(){fp.modPlayer=null;storage.set('modPlayer',null);if(characterOpening||scene!=='freeplay')return;characterOpening=true;characterExitAt=performance.now();stopPreview();audio.stopMenu();try{await characterSelect.load();await loadSkySelection();const wait=Math.max(0,450-(performance.now()-characterExitAt));if(wait)await new Promise(r=>setTimeout(r,wait));if(scene!=='freeplay')return;enter('character');characterSelect.begin({character:fp.character,volume:settings.volume,reducedMotion:settings.reducedMotion,now:performance.now()});}catch(e){announce(e.message);audio.playMenu();}finally{characterOpening=false;}}
+async function beginCharacterSelection(){if(characterOpening||scene!=='freeplay')return;characterOpening=true;characterExitAt=performance.now();stopPreview();audio.stopMenu();try{await characterSelect.load();await loadSkySelection();const wait=Math.max(0,450-(performance.now()-characterExitAt));if(wait)await new Promise(r=>setTimeout(r,wait));if(scene!=='freeplay')return;enter('character');characterSelect.begin({character:fp.character,volume:settings.volume,reducedMotion:settings.reducedMotion,now:performance.now()});}catch(e){announce(e.message);audio.playMenu();}finally{characterOpening=false;}}
 const fp={selectedId:'bopeebo',filter:'all',search:'',sort:'default',favorites:new Set(storage.get('favorites',[])),previewing:false,previewGeneration:0,previewTimer:null,character:playerIdentity(storage.get('character','bf')),instrumental:'default'};
 let variantCatalog=[],baseSongCatalog=[];
 let viewportWidth=1280,viewportAspect=1;
@@ -475,7 +449,6 @@ function resetPreferences(raw={}){
 function refreshSavedMenuState(){
   const savedFavorites=storage.get('favorites',[]);
   fp.favorites=new Set(Array.isArray(savedFavorites)?savedFavorites:[]);
-  fp.modPlayer=storage.get('modPlayer',null);
   fp.character=playerIdentity(String(storage.get('character','bf')));
 }
 function importLocalSave(){
@@ -672,7 +645,7 @@ function drawFreeplay(){
   for(const target of targets)newButton(target.id,target.label,target.x,target.y,target.w,target.h,()=>freeplayAction(target.action,target.value));
   text(settings.keyMode+'K [6]',530,686,16,'#fff','left',0);newButton('fp-mode','Switch 4K / 6K mode',510,670,145,48,toggleKeyMode);
   text('O: MODIFIERS',650,686,16,'#fff','left',0);
-  newButton('fp-modifiers','Modifiers',650,670,155,48,()=>openSettings('freeplay','modifiers'));text('TAB: CHARACTER',180,686,16,'#fff','left',0);newButton('fp-mods','Import and manage mods',390,670,120,48,openMods);text('M: MODS',392,686,16,'#fff','left',0);newButton('fp-character',`Choose character, current ${(modLibrary.players().find(profile=>profile.id===fp.modPlayer)?.name||{bf:'Boyfriend',pico:'Pico',sky:'Sky'}[fp.character])}`,155,670,225,48,beginCharacterSelection);newButton('fp-instrumental',`Instrumental: ${fp.instrumental}`,15,165,310,50,()=>enter('instrumental'));
+  newButton('fp-modifiers','Modifiers',650,670,155,48,()=>openSettings('freeplay','modifiers'));text('TAB: CHARACTER',180,686,16,'#fff','left',0);newButton('fp-mods','Import and manage mods',390,670,120,48,openMods);text('M: MODS',392,686,16,'#fff','left',0);newButton('fp-character',`Choose character, current ${({bf:'Boyfriend',pico:'Pico',sky:'Sky'}[fp.character])}`,155,670,225,48,beginCharacterSelection);newButton('fp-instrumental',`Instrumental: ${fp.instrumental}`,15,165,310,50,()=>enter('instrumental'));
   text(`I: INST ${fp.instrumental.toUpperCase()}`,18,181,17,'#111','left',0);
 }
 function freeplayDifficulties(){
@@ -681,14 +654,12 @@ function freeplayDifficulties(){
 }
 let freeplayCache=null;
 function freeplayCatalog(){
-  const key=JSON.stringify([savedMenuVersion,difficulty,settings.keyMode,fp.character,fp.modPlayer,fp.instrumental,fp.search,fp.filter,fp.sort]);
+  const key=JSON.stringify([savedMenuVersion,difficulty,settings.keyMode,fp.character,fp.instrumental,fp.search,fp.filter,fp.sort]);
   if(freeplayCache?.key===key)return freeplayCache;
   const records=Object.fromEntries(SONGS.map((song,i)=>[song.id,bestFor(i)]));
   const lyricsUnlocked=storage.get('skyLyricsUnlocked',false),search=fp.search.toLowerCase();
   const [firstLetter,lastLetter]=fp.filter.split('-');
-  const modPlayer=modLibrary.players().find(profile=>profile.id===fp.modPlayer);
   let list=SONGS.filter((song,index)=>{
-    if(modPlayer&&!modLibrary.playerOwnsSong(modPlayer,song))return false;
     if(!campaignUnlocked(song,storage.get('henryUnlocked',false)))return false;
     if(song.hidden&&!(song.id==='sky-lyrics'&&lyricsUnlocked))return false;
     if(!availableDifficulties(index).includes(difficulty))return false;

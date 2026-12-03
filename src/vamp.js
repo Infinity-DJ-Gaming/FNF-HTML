@@ -1,5 +1,5 @@
-import {applyHit,HIT_WINDOW} from './core.js?v=31a64cef976ccb';
-import {EXPANDED_BASE} from './expanded-content.js?v=31a64cef976ccb';
+import {applyHit,HIT_WINDOW} from './core.js?v=4b36f9d0aaacb0';
+import {EXPANDED_BASE} from './expanded-content.js?v=4b36f9d0aaacb0';
 
 export const isVamp = choice => choice?.source === 'vs-vamp';
 export const vampPose = (art,id,name) => art?.cutscenes[(id+'_'+name).replaceAll('-','_')];

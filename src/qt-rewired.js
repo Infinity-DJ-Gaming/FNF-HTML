@@ -1,5 +1,5 @@
-import {beatAt,bpmAt,clamp,HIT_WINDOW} from './core.js?v=31a64cef976ccb';
-import {EXPANDED_BASE} from './expanded-content.js?v=31a64cef976ccb';
+import {beatAt,bpmAt,clamp,HIT_WINDOW} from './core.js?v=4b36f9d0aaacb0';
+import {EXPANDED_BASE} from './expanded-content.js?v=4b36f9d0aaacb0';
 
 export const isQtRewired=choice=>choice?.source==='qt-rewired';
 export function qtRequiredArt(choice,art){

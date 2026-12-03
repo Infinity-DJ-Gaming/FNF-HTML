@@ -1,37 +1,17 @@
-import {EXTRA_EVENT_SCHEMAS,extensionPackage} from './extra-events.js?v=31a64cef976ccb';
-import {ZipArchive} from './zip.js?v=31a64cef976ccb';
-import {vsliceLevels,vsliceToClassic} from './vslice.js?v=31a64cef976ccb';
-import {loadModVisuals,loadModFreeplayIcon,modAssetPath} from './mod-visuals.js?v=31a64cef976ccb';
-import {isBuiltInQtDuplicate} from './expanded-content.js?v=31a64cef976ccb';
+import {EXTRA_EVENT_SCHEMAS,extensionPackage} from './extra-events.js?v=4b36f9d0aaacb0';
+import {ZipArchive} from './zip.js?v=4b36f9d0aaacb0';
+import {vsliceLevels,vsliceToClassic} from './vslice.js?v=4b36f9d0aaacb0';
+import {loadModVisuals,loadModFreeplayIcon,modAssetPath} from './mod-visuals.js?v=4b36f9d0aaacb0';
+import {isBuiltInQtDuplicate} from './expanded-content.js?v=4b36f9d0aaacb0';
 const MOD_EVENTS=new Set([...Object.keys(EXTRA_EVENT_SCHEMAS),'FocusCamera','ZoomCamera','PlayAnimation','SetCameraBop','ScrollSpeed','SetTargetBopSpeed','SetHealthIcon']);
 const MOD_EXTENSIONS=['ogg','mp3','wav'];
 const MOD_ESCAPE=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function modRequest(request){return new Promise((resolve,reject)=>{request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});}
 export class ModLibrary {
   constructor(){this.records=[];this.archives=new Map();this.visuals=new Map();this.menuIcons=new Map();this.db=null;this.sessionOnly=false;}
-  async init(){try{this.db=await new Promise((resolve,reject)=>{const request=indexedDB.open('fnf-browser-mods',1);request.onupgradeneeded=()=>request.result.createObjectStore('mods',{keyPath:'id'});request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});this.records=await modRequest(this.db.transaction('mods').objectStore('mods').getAll());}catch{this.sessionOnly=true;}for(const record of this.records)if(!record.players){await this.loadPlayers(record,await this.archive(record));await this.save(record);}return this.songs();}
+  async init(){try{this.db=await new Promise((resolve,reject)=>{const request=indexedDB.open('fnf-browser-mods',1);request.onupgradeneeded=()=>request.result.createObjectStore('mods',{keyPath:'id'});request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});this.records=await modRequest(this.db.transaction('mods').objectStore('mods').getAll());}catch{this.sessionOnly=true;}return this.songs();}
   async save(record){if(this.db){try{await new Promise((resolve,reject)=>{const tx=this.db.transaction('mods','readwrite');tx.objectStore('mods').put(record);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});return true;}catch{this.sessionOnly=true;return false;}}return false;}
   async archive(record){if(!this.archives.has(record.id))this.archives.set(record.id,ZipArchive.open(record.blob));return this.archives.get(record.id);}
-  async loadPlayers(record,zip){
-    record.players=[];
-    const folders=[record.root+'data/players/',record.root+'assets/data/players/'];
-    for(const path of zip.entries.keys()){
-      const folder=folders.find(folder=>path.startsWith(folder)&&!path.slice(folder.length).includes('/'));
-      if(!folder||!path.endsWith('.json'))continue;
-      try{
-        const data=await zip.json(path);
-        if(!Array.isArray(data.ownedChars)||!data.ownedChars.length)continue;
-        const id=path.slice(folder.length,-5);
-        record.players.push({id:record.id+'/'+id,name:String(data.name||id),ownedChars:data.ownedChars.filter(id=>typeof id==='string'),recordId:record.id,source:data});
-      }catch(error){record.report.push('Player profile '+path+': '+error.message);}
-    }
-  }
-  players(){return this.records.filter(record=>record.enabled).flatMap(record=>record.players||[]);}
-  playerOwnsSong(profile,song){
-    if(song.mod?.recordId!==profile.recordId)return false;
-    const {item}=this.item(song);
-    return profile.ownedChars.includes(item.metadata.playData?.characters?.player);
-  }
   findAudio(zip,root,songId,stem,near=''){for(const folder of [`${root}songs/${songId}/`,`${root}assets/songs/${songId}/`,near,root])for(const ext of MOD_EXTENSIONS){const found=zip.find(folder+stem+'.'+ext);if(found)return found;}return null;}
   async importFile(file,onProgress=()=>{}){
     onProgress('Reading ZIP directory…');const zip=await ZipArchive.open(file),id='zip-'+zip.signature;let manifest={};const manifestPath=zip.suffix('_polymod_meta.json');if(manifestPath){try{manifest=await zip.json(manifestPath);}catch(e){throw new Error('The mod manifest is invalid: '+e.message);}}
@@ -57,7 +37,6 @@ export class ModLibrary {
       const instrumentals=(chars.altInstrumentals||[]).filter(alt=>alt!==instId&&this.findAudio(zip,root,songId,'Inst'+(alt?'-'+alt:''),folder));
       record.items.push({key:songId+':'+variation,songId,variation,root,folder,metadataPath,chartPath,metadata,levels,instrumental:inst,defaultInstId:instId,instrumentals,name:name+(variation==='default'||/\([^)]*mix\)|\berect\b/i.test(name)?'':` (${variation})`),bpm:Number(metadata.timeChanges?.[0]?.bpm)||100,noteCounts:Object.fromEntries(levels.map(l=>[l,chart.notes[l].length])),unknownEvents,noteKinds});
     }
-    await this.loadPlayers(record,zip);
     record.levels=[];
     for(const path of paths.filter(p=>p.startsWith(record.root)&&/^data\/levels\/[^/]+\.json$/i.test(p.slice(record.root.length)))){
       try{

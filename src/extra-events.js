@@ -1,4 +1,4 @@
-import {eventEase} from './song-events.js?v=31a64cef976ccb';
+import {eventEase} from './song-events.js?v=4b36f9d0aaacb0';
 
 export const EXTRA_EVENT_SCHEMAS={
   'extra-events-cameraFadeEvent':{color:0,duration:4,shouldFadeIn:false,applyToHud:false},

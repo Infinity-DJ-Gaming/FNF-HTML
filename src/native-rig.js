@@ -1,4 +1,4 @@
-import {renderProfiler} from './render-profiler.js?v=31a64cef976ccb';
+import {renderProfiler} from './render-profiler.js?v=4b36f9d0aaacb0';
 const RIG_BASE='assets/expanded/qt-hd/';
 
 export class NativeRigs {
