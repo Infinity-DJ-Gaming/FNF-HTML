@@ -1,4 +1,10 @@
 export const PATCH_NOTES = [
+  {title:'Remnants: integrated character rosters and stage fixes',sections:[
+    ['Existing menus','Remnants appears in Story Mode. Choose Remnants BF or Remnants Pico in the spotlight selector to browse their mixes in Freeplay. The separate Remnants menu has been removed.'],
+    ['Original menu artwork','The new profiles use their original selection animations, partners, DJ animations, Freeplay backgrounds, capsules, arrows, score digits and album artwork.'],
+    ['Spaghetti','Animate clipping masks restore GF hair. Charted background visibility, door kicks, dust clearing, perspective flooring, truck lights, backlights and end cards are supported.'],
+    ['Shared chart events','Remnants overlay fades and HUD opacity events now use their authored timing and easing. Original source files retain their full resolution. Other native script effects still need individual browser adapters.'],
+  ]},
   {title:'VS. Impostor: stage and script fidelity',sections:[
     ['Original stage visibility','Hidden cast members stay hidden in Crewicide, Chippin, the Halloween tracks, Esculent and the other authored stages. Animated props retain their separate width and height scales.'],
     ['Native screen effects','Grey’s week uses the original chromatic shader. Boiling Point uses the original heatwave texture and shader at the display’s full resolution.'],

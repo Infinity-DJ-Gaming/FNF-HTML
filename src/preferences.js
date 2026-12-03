@@ -1,5 +1,5 @@
-import {IMPOSTOR_SKINS,IMPOSTOR_PETS} from './impostor-rest.js?v=49e04a2274364f';
-import {CALIBRATION_BEAT as BEAT,CalibrationAudio,medianDelay} from './audio-timing.js?v=49e04a2274364f';
+import {IMPOSTOR_SKINS,IMPOSTOR_PETS} from './impostor-rest.js?v=212becd5fc35f2';
+import {CALIBRATION_BEAT as BEAT,CalibrationAudio,medianDelay} from './audio-timing.js?v=212becd5fc35f2';
 const MEDIA = 'assets/preferences/';
 const WIDTH = 1280;
 const HEIGHT = 720;
@@ -33,7 +33,7 @@ const GAMEPAD = {
   ...Object.fromEntries([4, 14, 13, 0, 1, 5].map((button, lane) => [SIX_NOTES[lane], [button]])),
 };
 
-import {SECRET_CHANCES} from './sky-effects.js?v=49e04a2274364f';
+import {SECRET_CHANCES} from './sky-effects.js?v=212becd5fc35f2';
 
 export const PREFERENCE_DEFAULTS = Object.freeze({
   naughtyness: true, strumlineBackground: 0, flashingLights: true, cameraZooms: true,

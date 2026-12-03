@@ -1,8 +1,8 @@
-import {EXTRA_EVENT_SCHEMAS,extensionPackage} from './extra-events.js?v=49e04a2274364f';
-import {ZipArchive} from './zip.js?v=49e04a2274364f';
-import {vsliceLevels,vsliceToClassic} from './package-vslice.js?v=49e04a2274364f';
-import {loadModVisuals,loadModFreeplayIcon,modAssetPath} from './package-visuals.js?v=49e04a2274364f';
-import {isBuiltInQtDuplicate} from './expanded-content.js?v=49e04a2274364f';
+import {EXTRA_EVENT_SCHEMAS,extensionPackage} from './extra-events.js?v=212becd5fc35f2';
+import {ZipArchive} from './zip.js?v=212becd5fc35f2';
+import {vsliceLevels,vsliceToClassic} from './package-vslice.js?v=212becd5fc35f2';
+import {loadModVisuals,loadModFreeplayIcon,modAssetPath} from './package-visuals.js?v=212becd5fc35f2';
+import {isBuiltInQtDuplicate} from './expanded-content.js?v=212becd5fc35f2';
 const MOD_EVENTS=new Set([...Object.keys(EXTRA_EVENT_SCHEMAS),'FocusCamera','ZoomCamera','PlayAnimation','SetCameraBop','ScrollSpeed','SetTargetBopSpeed','SetHealthIcon']);
 const MOD_EXTENSIONS=['ogg','mp3','wav'];
 function modRequest(request){return new Promise((resolve,reject)=>{request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});}

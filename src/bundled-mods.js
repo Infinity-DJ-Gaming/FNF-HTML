@@ -1,5 +1,5 @@
-import {ModLibrary as ImportedLibrary} from './mods.js?v=49e04a2274364f';
-import {ModLibrary as PackageLibrary} from './package-library.js?v=49e04a2274364f';
+import {ModLibrary as ImportedLibrary} from './mods.js?v=212becd5fc35f2';
+import {ModLibrary as PackageLibrary} from './package-library.js?v=212becd5fc35f2';
 
 const PACKAGE_ROOT='assets/packages/remnants/';
 const MIME={png:'image/png',ogg:'audio/ogg',mp3:'audio/mpeg',wav:'audio/wav',mp4:'video/mp4',json:'application/json',xml:'application/xml'};
@@ -73,6 +73,20 @@ export class BundledMods extends ImportedLibrary {
     if(this.activeVisualKey)(await this.packages.archive(this.packageRecord)).releaseUrls();
     this.activeVisualKey=key;
   }
+  playerProfile(character){
+    const id={'remnants-bf':'bf-remnants','remnants-pico':'pico-remnants'}[character];
+    return id?this.packageRecord?.players.find(player=>player.id.endsWith('/'+id)):null;
+  }
+  supportsPlayer(song,character){
+    if(!this.isPackage(song))return !character.startsWith('remnants-');
+    const profile=this.playerProfile(character);
+    if(profile)return this.packages.playerOwnsSong(profile,song);
+    const player=this.item(song).item.metadata.playData?.characters?.player;
+    return character==='bf'&&player==='bf-default-remnants'||character==='pico'&&player==='pico-default-remnants';
+  }
+  characterName(character){
+    return this.playerProfile(character)?.name||{bf:'Boyfriend',pico:'Pico',sky:'Sky'}[character]||character;
+  }
   archive(record){return record.bundled?this.packages.archive(record):super.archive(record);}
   save(record){if(record.bundled){localStorage.setItem('fnf-bundled-remnants-enabled',String(record.enabled));return Promise.resolve(true);}return super.save(record);}
   remove(id){if(id===this.packageRecord?.id)return this.enable(id,false);return super.remove(id);}
@@ -87,41 +101,4 @@ export class BundledMods extends ImportedLibrary {
     for(let index=weeks.length-1;index>=0;index--)if(weeks[index].bundledPackage)weeks.splice(index,1);
     for(const week of this.packages.weeks(songs))weeks.push({...week,bundledPackage:true,character:'bf'});
   }
-}
-
-export function openBundledSongs(library,{onPlay,onClose}={}){
-  const record=library.packageRecord;
-  const panel=document.createElement('section');panel.className='bundled-song-picker';
-  panel.setAttribute('aria-label',"Funkin' Remnants");
-  const title=document.createElement('h1');title.textContent=record?.title||"Funkin' Remnants";panel.append(title);
-  if(!record){const error=document.createElement('p');error.textContent=library.packageError||'Package unavailable.';panel.append(error);}
-  const close=()=>{panel.remove();onClose?.();};
-  const toolbar=document.createElement('div');toolbar.className='bundled-toolbar';panel.append(toolbar);
-  const roster=document.createElement('select');roster.setAttribute('aria-label','Remnants playable character');
-  for(const player of [{id:'all',name:'All Remnants songs'},...(record?.players||[])]){
-    const option=document.createElement('option');option.value=player.id;option.textContent=player.name;roster.append(option);
-  }
-  const difficulty=document.createElement('select');difficulty.setAttribute('aria-label','Remnants difficulty');
-  for(const name of ['easy','normal','hard','erect','nightmare']){const option=document.createElement('option');option.value=name;option.textContent=name;difficulty.append(option);}
-  difficulty.value='normal';toolbar.append(roster,difficulty);
-  const list=document.createElement('div');list.className='bundled-songs';panel.append(list);
-  const render=()=>{
-    list.replaceChildren();
-    const profile=record?.players.find(player=>player.id===roster.value);
-    for(const song of library.packages.songs()){
-      if(profile&&!library.packages.playerOwnsSong(profile,song))continue;
-      const button=document.createElement('button');button.textContent=song.name;
-      button.disabled=!song.difficulties.includes(difficulty.value);
-      button.onclick=async()=>{await library.enable(record.id,true);close();onPlay?.(song,difficulty.value);};
-      list.append(button);
-    }
-  };
-  roster.onchange=difficulty.onchange=render;render();
-  const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Package credits and compatibility';details.append(summary);
-  const credits=document.createElement('p');credits.textContent=record?[record.author,record.version,record.license].filter(Boolean).join(' · '):'';details.append(credits);
-  for(const line of record?.report||[]){const p=document.createElement('p');p.textContent=line;details.append(p);}
-  panel.append(details);
-  const back=document.createElement('button');back.textContent='Back';back.onclick=close;panel.append(back);
-  panel.addEventListener('keydown',event=>{event.stopPropagation();if(event.code==='Escape')close();});
-  document.querySelector('#game').append(panel);roster.focus();
 }

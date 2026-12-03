@@ -29,6 +29,7 @@ export const EXPANDED_WEEKS = [
 ];
 
 export function playerIdentity(id='') {
+  if(['remnants-bf','remnants-pico'].includes(id))return id;
   if(id.startsWith('redux-'))id=id.slice(6);
   return id.startsWith('sky')?'sky':id.startsWith('pico')?'pico':'bf';
 }

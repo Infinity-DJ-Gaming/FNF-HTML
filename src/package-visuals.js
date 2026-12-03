@@ -1,5 +1,5 @@
-import {clamp} from './core.js?v=49e04a2274364f';
-import {nativeFacing} from './rhythm.js?v=49e04a2274364f';
+import {clamp} from './core.js?v=212becd5fc35f2';
+import {nativeFacing} from './rhythm.js?v=212becd5fc35f2';
 export function modAssetPath(zip,item,asset,extension){
   if(typeof asset!=='string'||!asset)return null;
   const colon=asset.indexOf(':');
@@ -16,8 +16,8 @@ export function modAssetPath(zip,item,asset,extension){
   return matches.length===1?matches[0]:null;
 }
 function modDataPath(zip,item,type,id){for(const candidate of [`${item.root}data/${type}/${id}.json`,`${item.root}assets/data/${type}/${id}.json`]){const found=zip.find(candidate);if(found)return found;}return zip.suffix(`/data/${type}/${id}.json`);}
-async function modImage(zip,path){const img=new Image();img.src=await zip.url(path);await img.decode();if(img.width*img.height>64*1024*1024)throw new Error('Image exceeds the 64 megapixel browser texture limit.');return img;}
-function modXMLFrames(xml){if(/<!DOCTYPE/i.test(xml))throw new Error('Unsupported XML document type.');const doc=new DOMParser().parseFromString(xml,'application/xml');if(doc.querySelector('parsererror'))throw new Error('Invalid sprite XML.');return [...doc.querySelectorAll('SubTexture')].map(el=>{const out={};for(const attr of el.attributes)out[attr.name]=attr.name==='name'?attr.value:attr.name==='rotated'?attr.value==='true':Number(attr.value);return out;}).filter(f=>f.name&&f.width>0&&f.height>0);}
+export async function modImage(zip,path){const img=new Image();img.src=await zip.url(path);await img.decode();if(img.width*img.height>64*1024*1024)throw new Error('Image exceeds the 64 megapixel browser texture limit.');return img;}
+export function modXMLFrames(xml){if(/<!DOCTYPE/i.test(xml))throw new Error('Unsupported XML document type.');const doc=new DOMParser().parseFromString(xml,'application/xml');if(doc.querySelector('parsererror'))throw new Error('Invalid sprite XML.');return [...doc.querySelectorAll('SubTexture')].map(el=>{const out={};for(const attr of el.attributes)out[attr.name]=attr.name==='name'?attr.value:attr.name==='rotated'?attr.value==='true':Number(attr.value);return out;}).filter(f=>f.name&&f.width>0&&f.height>0);}
 export function modPackerFrames(text){
   return text.split(/\r?\n/).flatMap(line=>{
     const match=line.match(/^\s*(.+?)\s*=\s*(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s*$/);
@@ -41,18 +41,126 @@ export async function loadModFreeplayIcon(zip,item,id){
 const MOD_IDENTITY=[1,0,0,1,0,0];
 function modMatrixMultiply(p,q){const[a,b,c,d,x,y]=p,[e,f,g,h,u,v]=q;return[a*e+c*f,b*e+d*f,a*g+c*h,b*g+d*h,a*u+c*v+x,b*u+d*v+y];}
 function modElementMatrix(el){if(Array.isArray(el.MX))return el.MX;const m=el.M3D;if(m)return[m.m00??m[0]??1,m.m01??m[1]??0,m.m10??m[4]??0,m.m11??m[5]??1,m.m30??m[12]??0,m.m31??m[13]??0];return MOD_IDENTITY;}
-class ModAnimate {
-  constructor(data,pages){this.data=data;this.pages=pages;this.symbols=new Map((data.SD?.S||[]).map(s=>[s.SN,s.TL]));this.root=data.AN?.TL||data.TL;this.cache=new Map();this.labels=[];for(const layer of this.root?.L||[])for(const f of layer.FR||[])if(f.N)this.labels.push({name:f.N,start:f.I,length:f.DU||1});this.width=500;this.height=500;this.bounds=null;}
-  duration(tl){let duration=1;for(const l of tl.L||[])for(const f of l.FR||[])duration=Math.max(duration,f.I+(f.DU||1));return duration;}
-  commands(prefix,time,fps=24,loop=false,indices=null){const label=this.labels.find(l=>l.name===prefix)||this.labels.find(l=>l.name.toLowerCase().startsWith(String(prefix).toLowerCase())),symbol=this.symbols.get(prefix),tl=symbol||this.root;if(!tl)return[];const start=symbol?0:label?.start||0,length=symbol?this.duration(symbol):label?.length||this.duration(tl),offset=Math.floor(Math.max(0,time)*fps/1000),index=start+(indices?.length?indices[loop?offset%indices.length:Math.min(indices.length-1,offset)]:(loop?offset%length:Math.min(length-1,offset))),key=(symbol?prefix:'root')+':'+index;if(this.cache.has(key))return this.cache.get(key);const commands=[];
-    const walk=(timeline,frame,matrix,alpha,depth)=>{if(depth>30||commands.length>5000)return;for(const layer of [...(timeline.L||[])].reverse()){const fr=(layer.FR||[]).find(f=>f.I<=frame&&frame<f.I+(f.DU||1));if(!fr)continue;for(const el of fr.E||[]){if(el.SI){const si=el.SI,sub=this.symbols.get(si.SN);if(!sub)continue;const duration=this.duration(sub),offset=(si.FF||0)+(si.LP==='SF'?0:frame-fr.I),childFrame=si.LP==='LP'?offset%duration:Math.min(offset,duration-1);walk(sub,childFrame,modMatrixMultiply(matrix,modElementMatrix(si)),alpha*(si.C?.AM??si.C?.A??1),depth+1);}else if(el.ASI){const a=el.ASI,s=this.pages.sprites.get(String(a.N));if(s)commands.push({matrix:modMatrixMultiply(matrix,modElementMatrix(a)),sprite:s,alpha});}}}};
-    walk(tl,index,MOD_IDENTITY,1,0);if(commands.length>5000)throw new Error('Animate frame is too complex for this browser player.');this.cache.set(key,commands);return commands;
+function packageCommandBounds(commands){
+  const boxes=[];
+  for(const command of commands){
+    if(command.children){
+      const content=packageCommandBounds(command.children),mask=packageCommandBounds(command.mask);
+      if(content&&mask){
+        const left=Math.max(content.x,mask.x),top=Math.max(content.y,mask.y);
+        const right=Math.min(content.x+content.w,mask.x+mask.w),bottom=Math.min(content.y+content.h,mask.y+mask.h);
+        if(right>left&&bottom>top)boxes.push({x:left,y:top,w:right-left,h:bottom-top});
+      }
+      continue;
+    }
+    const sprite=command.sprite,[a,b,c,d,x,y]=command.matrix;
+    const width=sprite.rotated?sprite.h:sprite.w,height=sprite.rotated?sprite.w:sprite.h;
+    const points=[[0,0],[width,0],[0,height],[width,height]].map(([u,v])=>[a*u+c*v+x,b*u+d*v+y]);
+    const xs=points.map(point=>point[0]),ys=points.map(point=>point[1]);
+    boxes.push({x:Math.min(...xs),y:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-Math.min(...ys)});
+  }
+  if(!boxes.length)return null;
+  const left=Math.min(...boxes.map(box=>box.x)),top=Math.min(...boxes.map(box=>box.y));
+  return {x:left,y:top,w:Math.max(...boxes.map(box=>box.x+box.w))-left,h:Math.max(...boxes.map(box=>box.y+box.h))-top};
+}
+function paintPackageCommands(ctx,commands,rasterScale){
+  for(const command of commands){
+    if(command.children){
+      const bounds=packageCommandBounds([command]);
+      if(!bounds)continue;
+      const scale=Math.max(1,Math.ceil(rasterScale)),left=Math.floor(bounds.x),top=Math.floor(bounds.y);
+      if(command.raster?.scale!==scale){
+        const canvas=document.createElement('canvas');
+        canvas.width=Math.ceil((bounds.x+bounds.w-left)*scale);canvas.height=Math.ceil((bounds.y+bounds.h-top)*scale);
+        const painter=canvas.getContext('2d');
+        painter.scale(scale,scale);painter.translate(-left,-top);
+        paintPackageCommands(painter,command.children,scale);
+        const maskCanvas=document.createElement('canvas');
+        maskCanvas.width=canvas.width;maskCanvas.height=canvas.height;
+        const maskPainter=maskCanvas.getContext('2d');maskPainter.scale(scale,scale);maskPainter.translate(-left,-top);
+        paintPackageCommands(maskPainter,command.mask,scale);
+        painter.globalCompositeOperation='destination-in';painter.setTransform(1,0,0,1,0,0);
+        painter.drawImage(maskCanvas,0,0);
+        command.raster={canvas,scale,left,top};
+      }
+      const {canvas}=command.raster;
+      ctx.drawImage(canvas,left,top,canvas.width/scale,canvas.height/scale);
+      continue;
+    }
+    const sprite=command.sprite;
+    ctx.save();ctx.globalAlpha*=command.alpha;ctx.transform(...command.matrix);
+    if(sprite.rotated){ctx.translate(0,sprite.w);ctx.rotate(-Math.PI/2);}
+    ctx.drawImage(sprite.image,sprite.x,sprite.y,sprite.w,sprite.h,0,0,sprite.w,sprite.h);
+    ctx.restore();
+  }
+}
+export class ModAnimate {
+  constructor(data,pages){
+    this.data=data;this.pages=pages;this.symbols=new Map((data.SD?.S||[]).map(symbol=>[symbol.SN,symbol.TL]));
+    this.stageMatrix=modElementMatrix(data.AN?.STI?.SI||{});this.root=data.AN?.TL||data.TL;this.cache=new Map();this.labels=[];
+    for(const layer of this.root?.L||[])for(const frame of layer.FR||[])if(frame.N)this.labels.push({name:frame.N,start:frame.I,length:frame.DU||1});
+    this.width=500;this.height=500;this.bounds=null;
+  }
+  duration(timeline){let duration=1;for(const layer of timeline.L||[])for(const frame of layer.FR||[])duration=Math.max(duration,frame.I+(frame.DU||1));return duration;}
+  commands(prefix,time,fps=24,loop=false,indices=null){
+    const label=this.labels.find(label=>label.name===prefix)||this.labels.find(label=>label.name.toLowerCase().startsWith(String(prefix).toLowerCase()));
+    const symbol=this.symbols.get(prefix),timeline=symbol||this.root;
+    if(!timeline)return [];
+    const start=symbol?0:label?.start||0,length=symbol?this.duration(symbol):label?.length||this.duration(timeline);
+    const offset=Math.floor(Math.max(0,time)*fps/1000);
+    const index=start+(indices?.length?indices[loop?offset%indices.length:Math.min(indices.length-1,offset)]:(loop?offset%length:Math.min(length-1,offset)));
+    const key=(symbol?prefix:'root')+':'+index;
+    if(this.cache.has(key))return this.cache.get(key);
+    let count=0;
+    const elements=(layer,frame,matrix,alpha,depth)=>{
+      const keyframe=(layer.FR||[]).find(keyframe=>keyframe.I<=frame&&frame<keyframe.I+(keyframe.DU||1));
+      const result=[];
+      if(!keyframe)return result;
+      for(const element of keyframe.E||[]){
+        if(element.SI){
+          const instance=element.SI,child=this.symbols.get(instance.SN);
+          if(!child)continue;
+          const duration=this.duration(child),offset=(instance.FF||0)+(instance.LP==='SF'?0:frame-keyframe.I);
+          const childFrame=instance.LP==='LP'?offset%duration:Math.min(offset,duration-1);
+          result.push(...walk(child,childFrame,modMatrixMultiply(matrix,modElementMatrix(instance)),alpha*(instance.C?.AM??instance.C?.A??1),depth+1));
+        }else if(element.ASI){
+          const instance=element.ASI,sprite=this.pages.sprites.get(String(instance.N));
+          if(sprite){if(++count>5000)throw Error('Animate frame is too complex for this browser player.');result.push({matrix:modMatrixMultiply(matrix,modElementMatrix(instance)),sprite,alpha});}
+        }
+      }
+      return result;
+    };
+    const walk=(timeline,frame,matrix,alpha,depth)=>{
+      if(depth>30)throw Error('Animate symbol nesting is too deep.');
+      const commands=[],layers=timeline.L||[];
+      for(const layer of [...layers].reverse()){
+        if(layer.LT==='Clp')continue;
+        const content=elements(layer,frame,matrix,alpha,depth);
+        if(layer.Clpb){
+          const mask=layers.find(mask=>mask.LN===layer.Clpb);
+          if(mask)commands.push({children:content,mask:elements(mask,frame,matrix,1,depth)});
+          else commands.push(...content);
+        }else commands.push(...content);
+      }
+      return commands;
+    };
+    const commands=walk(timeline,index,MOD_IDENTITY,1,0);this.cache.set(key,commands);return commands;
   }
   length(prefix){const symbol=this.symbols.get(prefix);if(symbol)return this.duration(symbol);return this.labels.find(label=>label.name===prefix)?.length||this.duration(this.root||{});}
-  measure(prefix){const commands=this.commands(prefix,0),points=[];for(const c of commands){const s=c.sprite,[a,b,d,e,x,y]=c.matrix,w=s.rotated?s.h:s.w,h=s.rotated?s.w:s.h;for(const [u,v] of [[0,0],[w,0],[0,h],[w,h]])points.push([a*u+d*v+x,b*u+e*v+y]);}if(points.length){const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);this.bounds={x:Math.min(...xs),y:Math.min(...ys),w:Math.max(...xs)-Math.min(...xs),h:Math.max(...ys)-Math.min(...ys)};this.width=this.bounds.w;this.height=this.bounds.h;return this.bounds;}}
-  draw(ctx,prefix,time,fps,loop,indices=null,origin=null){ctx.save();if(origin)ctx.translate(-origin[0],-origin[1]);for(const c of this.commands(prefix,time,fps,loop,indices)){const s=c.sprite;ctx.save();ctx.globalAlpha*=c.alpha;ctx.transform(...c.matrix);if(s.rotated){ctx.translate(0,s.w);ctx.rotate(-Math.PI/2);}ctx.drawImage(s.image,s.x,s.y,s.w,s.h,0,0,s.w,s.h);ctx.restore();}ctx.restore();}
+  measure(prefix){
+    const bounds=packageCommandBounds(this.commands(prefix,0));
+    if(bounds){this.bounds=bounds;this.width=bounds.w;this.height=bounds.h;}
+    return bounds;
+  }
+  draw(ctx,prefix,time,fps=24,loop=false,indices=null,origin=null){
+    ctx.save();if(origin)ctx.translate(-origin[0],-origin[1]);
+    const transform=ctx.getTransform(),scale=Math.max(Math.hypot(transform.a,transform.b),Math.hypot(transform.c,transform.d));
+    paintPackageCommands(ctx,this.commands(prefix,time,fps,loop,indices),scale);
+    ctx.restore();
+  }
 }
-async function modAnimateLoad(zip,item,asset){const animationPath=modAssetPath(zip,item,asset+'/Animation','json');if(!animationPath)return null;const folder=animationPath.slice(0,animationPath.lastIndexOf('/')+1),mapPaths=[...zip.entries.keys()].filter(p=>p.startsWith(folder)&&/^spritemap\d+\.json$/i.test(p.slice(folder.length))),sprites=new Map();for(const mapPath of mapPaths){const map=await zip.json(mapPath),imagePath=zip.find(mapPath.replace(/\.json$/i,'.png'));if(!imagePath)continue;const image=await modImage(zip,imagePath);for(const item of map.ATLAS?.SPRITES||[]){const s=item.SPRITE||item;sprites.set(String(s.name),{...s,image});}}if(!sprites.size)return null;return new ModAnimate(await zip.json(animationPath),{sprites});}
+
+export async function modAnimateLoad(zip,item,asset){const animationPath=modAssetPath(zip,item,asset+'/Animation','json');if(!animationPath)return null;const folder=animationPath.slice(0,animationPath.lastIndexOf('/')+1),mapPaths=[...zip.entries.keys()].filter(p=>p.startsWith(folder)&&/^spritemap\d+\.json$/i.test(p.slice(folder.length))),sprites=new Map();for(const mapPath of mapPaths){const map=await zip.json(mapPath),imagePath=zip.find(mapPath.replace(/\.json$/i,'.png'));if(!imagePath)continue;const image=await modImage(zip,imagePath);for(const item of map.ATLAS?.SPRITES||[]){const s=item.SPRITE||item;sprites.set(String(s.name),{...s,image});}}if(!sprites.size)return null;return new ModAnimate(await zip.json(animationPath),{sprites});}
 export async function loadModVisuals(zip,item,assets,key){
   const result={characters:{},stage:null,noteStyle:null,report:[]};
   const play=item.metadata.playData||{},chars=play.characters||{};
@@ -137,7 +245,22 @@ export async function loadModVisuals(zip,item,assets,key){
       try{return {...prop,...await loadResource(prop.assetPath,prop.animType,location,{still:!prop.animations?.length})};}
       catch(error){result.report.push(`Stage prop ${prop.name||prop.assetPath}: ${error.message}.`);return null;}
     }));
-    result.stage={metadata,props:props.filter(Boolean).sort((a,b)=>(a.zIndex||0)-(b.zIndex||0))};
+    if(play.stage==='sserafimRemnants'){
+      const dust=[['dustMid',-300,1.1,1.5,350,20,100],['dustBack',-350,1.15,1.5,-300,16,200],['dustMid',-400,1.2,2,-200,24,150],['dustBack',-1300,1.25,3.5,-150,16,100]];
+      for(const [index,[asset,y,scroll,scale,velocity,duration,rise]] of dust.entries()){
+        const resource=await loadResource('dust/'+asset,'sparrow',location,{still:true});
+        props.push({name:'dust'+index,...resource,position:[-650,y],scroll:[scroll,scroll],scale,alpha:.6,zIndex:2000,repeatX:true,dust:{velocity,duration,rise}});
+      }
+    }
+    result.stage={id:play.stage,metadata,props:props.filter(Boolean).sort((a,b)=>(a.zIndex||0)-(b.zIndex||0))};
+    if(play.stage==='sserafimRemnants'){
+      result.stage.endImages=await Promise.all([1,2].map(async index=>loadResource('remnants/end/end-'+index,'sparrow',location,{still:true})));
+      result.soundURLs={};
+      for(const name of ['doorKick1','doorKick2','cutscene/end1','cutscene/end2']){
+        const path=zip.find('sserafim/sounds/'+name+'.ogg');
+        if(path)result.soundURLs[name]=await zip.url(path);
+      }
+    }
   }
 
   const stylePath=play.noteStyle&&modDataPath(zip,item,'notestyles',play.noteStyle);
@@ -215,7 +338,18 @@ export function drawModStageProp(ctx,assets,prop,{time=0,beat=0,bpm=100,worldSca
   const [cameraX,cameraY]=camera||[0,0];
   const x=originX+px*worldScale-pan*scrollX+cameraX*(1-scrollX);
   const y=originY+py*worldScale+cameraY*(1-scrollY);
-  const image=assets.images[prop.image];
+  let image=assets.images[prop.image];
+  if(image&&prop.tint){
+    prop.tintCache??=new Map();
+    // Cache by original image rather than the per-frame derived prop.
+    image.packageTints??=new Map();
+    if(!image.packageTints.has(prop.tint)){
+      const tinted=document.createElement('canvas');tinted.width=image.width;tinted.height=image.height;
+      const painter=tinted.getContext('2d');painter.drawImage(image,0,0);painter.globalCompositeOperation='source-in';painter.fillStyle=prop.tint;painter.fillRect(0,0,tinted.width,tinted.height);
+      image.packageTints.set(prop.tint,tinted);
+    }
+    image=image.packageTints.get(prop.tint);
+  }
   const period=prop.danceEvery||0;
   const current=forced&&time<forced.until?forced:null;
   const dance=period&&Math.floor(Math.max(0,beat)/period)%2?'danceRight':'danceLeft';
@@ -245,7 +379,12 @@ export function drawModStageProp(ctx,assets,prop,{time=0,beat=0,bpm=100,worldSca
     if(animation&&(prop.frames||prop.animate))renderModAnimation(ctx,assets,prop,animation,age);
     else if(image)assets.image(ctx,prop.image,0,0,width,height);
   }else if(image){
-    assets.image(ctx,prop.image,x,y,image.width*worldScale*sx,image.height*worldScale*sy);
+    const width=image.width*worldScale*sx,height=image.height*worldScale*sy;
+    if(prop.repeatX){
+      // Cover the camera's visible world interval, including either scroll direction.
+      const start=Math.floor(((cameraX-5000)-x)/width)*width+x;
+      for(let left=start;left<cameraX+6500;left+=width)assets.image(ctx,prop.image,left,y,width,height);
+    }else ctx.drawImage(image,x,y,width,height);
   }
   ctx.restore();
 }

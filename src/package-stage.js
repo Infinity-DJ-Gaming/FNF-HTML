@@ -1,10 +1,12 @@
-import {bpmAt,dancePeriod} from './core.js?v=49e04a2274364f';
-import {actorCameraPoint,nativeChartCamera} from './stage-camera.js?v=49e04a2274364f';
-import {drawModCharacter,drawModStageProp} from './package-visuals.js?v=49e04a2274364f';
+import {spaghettiState,spaghettiProp} from './package-events.js?v=212becd5fc35f2';
+import {bpmAt,dancePeriod} from './core.js?v=212becd5fc35f2';
+import {actorCameraPoint,nativeChartCamera} from './stage-camera.js?v=212becd5fc35f2';
+import {drawModCharacter,drawModStageProp} from './package-visuals.js?v=212becd5fc35f2';
 
 export function drawPackageStage(ctx,assets,game,actors,time,{reducedMotion=false,cameraZooms=true,aspect=1,backgroundDim=0}={}){
   const stage=game.modVisuals.stage,metadata=stage.metadata,casts=metadata.characters||{};
-  const placements={},positions={},focus={},layers=stage.props.map(prop=>({z:prop.zIndex??0,prop}));
+  const state=stage.id==='sserafimRemnants'?spaghettiState(game.chart,time):null;
+  const placements={},positions={},focus={},layers=stage.props.map(source=>{const prop=state?spaghettiProp(source,state,time):source;return {z:prop.zIndex??0,prop};});
   const roles=[['girlfriend','gf',100],['opponent','dad',200],['player','bf',300]];
   for(const [role,key,z] of roles){
     const config=game.modVisuals.characters[role];
@@ -25,7 +27,18 @@ export function drawPackageStage(ctx,assets,game,actors,time,{reducedMotion=fals
   ctx.fillStyle='#19131b';ctx.fillRect(0,0,1280,720);
   ctx.save();ctx.translate(640,360);ctx.scale(zoom,zoom);ctx.translate(-center[0],-center[1]);
   for(const layer of layers.sort((a,b)=>a.z-b.z)){
-    if(layer.prop){drawModStageProp(ctx,assets,layer.prop,{time,beat:game.beat,bpm,camera,worldScale:1,originX:0,originY:0,forced:game.propAnimations?.[layer.prop.name]});continue;}
+    if(state&&layer.prop?.name==='fucker'){
+      const image=assets.images[layer.prop.image];
+      if(image){
+        const bottom=[760-camera[0]*.05,1375-camera[1]*.05],top=[790+camera[0]*.07,625+camera[1]*.07];
+        const dx=top[0]-bottom[0],dy=top[1]-(bottom[1]-image.height);
+        ctx.save();ctx.translate(bottom[0]-image.width/2,bottom[1]-image.height);
+        ctx.transform(1,0,-dx/image.height,1-dy/image.height,dx/2,dy/2);
+        ctx.drawImage(image,0,0);ctx.restore();
+      }
+      continue;
+    }
+    if(layer.prop){drawModStageProp(ctx,assets,layer.prop,{time,beat:game.beat,bpm,camera,worldScale:1,originX:0,originY:0,forced:layer.prop.eventAnimation||game.propAnimations?.[layer.prop.name]});continue;}
     const {role,config}=layer,placement=placements[role],actor=actors[role];
     const [px,py]=positions[role],[sx=1,sy=1]=placement.scroll||[];
     const period=game.eventBop[role]??(role==='girlfriend'?1:dancePeriod(bpm));
@@ -38,6 +51,8 @@ export function drawPackageStage(ctx,assets,game,actors,time,{reducedMotion=fals
     ctx.restore();
   }
   ctx.restore();
+  if(state?.dark){ctx.fillStyle='rgba(0,0,0,'+state.dark+')';ctx.fillRect(0,0,1280,720);}
+  if(state?.flash){ctx.fillStyle='rgba(255,255,255,'+state.flash+')';ctx.fillRect(0,0,1280,720);}
   if(backgroundDim){ctx.fillStyle='rgba(0,0,0,'+backgroundDim+')';ctx.fillRect(0,0,1280,720);}
   const project=position=>[640+(position[0]-center[0])*zoom,360+(position[1]-center[1])*zoom];
   return {scale:zoom,...Object.fromEntries(roles.filter(([role])=>positions[role]).map(([role,key])=>[key,project(positions[role])]))};

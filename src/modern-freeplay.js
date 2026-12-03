@@ -19,9 +19,22 @@ export class ModernFreeplay {
   sprite(ctx,name,prefix,x,y,scale=1,index=0,alpha=1){const list=this.frames(name,prefix),f=list[((Math.floor(index)%list.length)+list.length)%list.length];if(!f)return;ctx.save();ctx.globalAlpha*=alpha;ctx.drawImage(this.images[name],f.sourceX??f.x,f.sourceY??f.y,f.sourceWidth??f.width,f.sourceHeight??f.height,x-(f.frameX||0)*scale,y-(f.frameY||0)*scale,f.width*scale,f.height*scale);ctx.restore();}
   image(ctx,name,x,y,w,h,alpha=1){const img=this.images[name];if(!img)return;ctx.save();ctx.globalAlpha*=alpha;ctx.drawImage(img,x,y,w??img.width,h??img.height);ctx.restore();}
   albumImage(album){return this.skyAlbums?.[album]&&this.images[album]?album:({volume2:'album2',volume3:'album3',volume4:'album4',expansion1:'expansion1',expansion2:'expansion2'}[album]||'album');}
-  number(ctx,value,x,y,scale=1,{align='left',pad=0,small=false}={}){const name=small?'smallnumbers':'digits',str=String(Math.max(0,Math.round(Number(value)||0))).padStart(pad,'0');const glyphs=[...str].map(c=>this.frames(name,DIGITS[Number(c)])[0]);const width=glyphs.reduce((s,g)=>s+(g?.width||40)*scale,0);let dx=x-(align==='right'?width:align==='center'?width/2:0);for(const f of glyphs){if(f){ctx.drawImage(small?this.images[name]:this.tintedDigits,f.x,f.y,f.width,f.height,dx,y,f.width*scale,f.height*scale);dx+=f.width*scale;}}return width;}
+  number(ctx,value,x,y,scale=1,{align='left',pad=0,small=false}={}){const name=small?'smallnumbers':this.customProfiles?.[this.character]?.numbersName||'digits',str=String(Math.max(0,Math.round(Number(value)||0))).padStart(pad,'0');const glyphs=[...str].map(c=>this.frames(name,DIGITS[Number(c)])[0]);if(!small&&name!=='digits')scale*=67/Math.max(1,glyphs[0]?.frameHeight||glyphs[0]?.height||67);const width=glyphs.reduce((s,g)=>s+(g?.width||40)*scale,0);let dx=x-(align==='right'?width:align==='center'?width/2:0);for(const f of glyphs){if(f){ctx.drawImage(small||name!=='digits'?this.images[name]:this.tintedDigits,f.x,f.y,f.width,f.height,dx,y,f.width*scale,f.height*scale);dx+=f.width*scale;}}return width;}
   drawDJFrame(ctx,index,pico=false){const sky=this.character==='sky'&&this.skyDJ,commands=(sky?.timeline||(pico?this.picoDJ:this.dj)).frames[index]||[];ctx.save();if(sky?.timeline?.stageMatrix)ctx.transform(...sky.timeline.stageMatrix);for(const command of commands){const [x,y,w,h]=command.r;ctx.save();ctx.globalAlpha*=command.a??1;ctx.transform(...command.m);ctx.drawImage(sky?.image||(pico?this.images.picodj:this.images.dj),x,y,w,h,0,0,w,h);ctx.restore();}ctx.restore();}
   drawDJ(ctx,time,reducedMotion,animation='idle'){
+    const custom=this.customProfiles?.[this.character];
+    if(custom){
+      let localTime=time;
+      if(animation==='idle'&&!reducedMotion){
+        const intro=custom.source.animations.find(item=>item.name==='intro'),duration=custom.dj.length(intro?.prefix||'Intro')/24*1000;
+        if(time<duration)animation='intro';else localTime=time-duration;
+        if(time-this.selectionAt>45000){animation='idleEasterEgg';localTime=time-this.selectionAt-45000;}
+      }
+      const semantic=animation==='characterSelect'?'charSelect':animation;
+      const definition=custom.source.animations.find(item=>item.name===semantic)||custom.source.animations.find(item=>item.name==='idle');
+      const prefix=definition?.prefix||'Idle';
+      ctx.save();ctx.transform(...custom.dj.stageMatrix);custom.dj.draw(ctx,prefix,reducedMotion?0:localTime,24,animation==='idle');ctx.restore();return;
+    }
     let localTime=time;if(!reducedMotion&&animation==='idle'){if(time<708)animation='intro';else if(time-this.selectionAt>80000){animation='watchingTV';localTime=time-this.selectionAt-80000;}else if(time-this.selectionAt>45000){animation='afk';localTime=time-this.selectionAt-45000;}}
     const pico=this.character==='pico',sky=this.character==='sky'&&this.skyDJ,data=sky?.timeline||(pico?this.picoDJ:this.dj);const [start,length]=data.labels[animation]||data.labels.idle,index=start+(reducedMotion?0:['intro','characterSelect','confirm','fistPump','loss'].includes(animation)?Math.min(length-1,Math.floor(localTime*24/1000)):Math.floor(localTime*24/1000)%length);const key=sky?'sky:'+index:pico?'pico:'+index:index;let cached=this.idleCanvases.get(key);if(!cached&&(pico||sky)&&animation==='idle'){cached=document.createElement('canvas');cached.width=435;cached.height=460;const c=cached.getContext('2d');c.translate(0,-260);this.drawDJFrame(c,index,pico);this.idleCanvases.set(key,cached);}if(cached)ctx.drawImage(cached,0,sky||pico?260:268);else this.drawDJFrame(ctx,index,pico);
   }
@@ -45,8 +58,8 @@ export class ModernFreeplay {
     if(age>=600&&age<980&&!reducedMotion){ctx.globalCompositeOperation='lighter';this.sprite(ctx,'sparkle','sparkle Export',140,-58,1.7,Math.floor((age-600)/39),1-(age-600)/380);}
     ctx.restore();
   }
-  arrow(ctx,x,y,right=false){ctx.save();ctx.translate(x,y);if(right)ctx.scale(-1,1);ctx.beginPath();ctx.moveTo(12,0);ctx.lineTo(-10,25);ctx.lineTo(12,50);ctx.lineTo(12,37);ctx.lineTo(2,25);ctx.lineTo(12,13);ctx.closePath();ctx.lineJoin='miter';ctx.lineWidth=9;ctx.strokeStyle='#000';ctx.stroke();ctx.fillStyle='#22d1e4';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#d7fdff';ctx.stroke();ctx.restore();}
-  capsule(ctx,{song,x,y,selected,time,difficulty,favorite,record,previewing}){const scale=0.82;const prefix=selected?'mp3 capsule w backing0':'mp3 capsule w backing NOT SELECTED';const capsule=song.source==='vs-vamp'&&this.frames('vampCapsule',prefix).length?'vampCapsule':this.character==='sky'&&this.frames('skyCapsule',prefix).length?'skyCapsule':'capsule';this.sprite(ctx,capsule,prefix,x,y,scale,selected?Math.floor(time/90)%8:0,selected?1:0.8);
+  arrow(ctx,x,y,right=false){const custom=this.customProfiles?.[this.character];if(custom){ctx.save();ctx.translate(x,y);if(right)ctx.scale(-1,1);this.sprite(ctx,custom.selectorName,'arrow pointer loop',-20,-7,.75,this.arrowFrame||0);ctx.restore();return;}ctx.save();ctx.translate(x,y);if(right)ctx.scale(-1,1);ctx.beginPath();ctx.moveTo(12,0);ctx.lineTo(-10,25);ctx.lineTo(12,50);ctx.lineTo(12,37);ctx.lineTo(2,25);ctx.lineTo(12,13);ctx.closePath();ctx.lineJoin='miter';ctx.lineWidth=9;ctx.strokeStyle='#000';ctx.stroke();ctx.fillStyle='#22d1e4';ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#d7fdff';ctx.stroke();ctx.restore();}
+  capsule(ctx,{song,x,y,selected,time,difficulty,favorite,record,previewing}){const scale=0.82;const prefix=selected?'mp3 capsule w backing0':'mp3 capsule w backing NOT SELECTED';const capsule=this.customProfiles?.[this.character]?.capsuleName|| (song.source==='vs-vamp'&&this.frames('vampCapsule',prefix).length?'vampCapsule':this.character==='sky'&&this.frames('skyCapsule',prefix).length?'skyCapsule':'capsule');this.sprite(ctx,capsule,prefix,x,y,scale,selected?Math.floor(time/90)%8:0,selected?1:0.8);
     if(song.id!=='random'){
       const custom=this.modIcon?.(song),icon=freeplayIconArt(song.opponent,this.characterIcons);
       ctx.save();
@@ -77,17 +90,18 @@ export class ModernFreeplay {
     if(selected&&previewing){for(let i=0;i<4;i++){const height=6+(Math.sin(time/110+i*1.6)+1)*8;ctx.fillStyle='#67f0fa';ctx.fillRect(x+430+i*8,y+58-height,5,height);}}
   }
   draw(ctx,state={}){
-    const {time=0,difficulty=1,records={},favorites=[],filter='all',search='',sort='default',songs=[],previewing=false,reducedMotion=false,character='bf',album='volume1'}=state;this.character=character;
+    const {time=0,difficulty=1,records={},favorites=[],filter='all',search='',sort='default',songs=[],previewing=false,reducedMotion=false,character='bf',album='volume1'}=state;this.character=character;this.arrowFrame=reducedMotion?0:Math.floor(time/42);
     if(!this.ready){ctx.fillStyle='#000';ctx.fillRect(0,0,1280,720);label(ctx,'LOADING FREEPLAY…',640,340,32,'#fff','center');return [];}
     const targets=[],add=(id,labelText,x,y,w,h,action,value)=>targets.push({id,label:labelText,x,y,w,h,action,value});
     let selectedSong=state.selectedSong;if(typeof selectedSong==='number')selectedSong=songs[selectedSong]?.id;selectedSong=selectedSong?.id||selectedSong||songs[0]?.id||'random';
     if(this.previousSelection!==selectedSong){this.previousSelection=selectedSong;this.selectionAt=time;}
     const song=songs.find(s=>s.id===selectedSong),record=records[selectedSong]||null;const favSet=new Set(favorites instanceof Set?[...favorites]:favorites);
-    ctx.save();ctx.fillStyle='#171629';ctx.fillRect(0,0,1280,720);this.image(ctx,character==='sky'?'skyBg':character==='pico'?'bgpico':'bg',342,64,1043,656);
+    ctx.save();ctx.fillStyle='#171629';ctx.fillRect(0,0,1280,720);this.image(ctx,this.customProfiles?.[character]?.bgName||(character==='sky'?'skyBg':character==='pico'?'bgpico':'bg'),342,64,1043,656);
     ctx.fillStyle='#ffda55';ctx.beginPath();ctx.moveTo(0,64);ctx.lineTo(395,64);ctx.lineTo(555,720);ctx.lineTo(0,720);ctx.closePath();ctx.fill();
     ctx.save();ctx.beginPath();ctx.moveTo(0,64);ctx.lineTo(395,64);ctx.lineTo(555,720);ctx.lineTo(0,720);ctx.closePath();ctx.clip();
     if(character==='pico')this.backingCard?.drawPicoCard(ctx,time,{reducedMotion});if(character==='sky'){this.image(ctx,'skyCard',0,64,570,656);for(const [i,name] of ['skyClouds','skyHeads','skyLines','skyAurora'].entries()){const offset=reducedMotion?0:time/(58+i*22)%555;this.image(ctx,name,-offset,64,555,656,.7);this.image(ctx,name,555-offset,64,555,656,.7);}}const phrases=['MORE WAYS THAN ONE','BOYFRIEND','IT\'S PERFECTLY NORMAL','HOTTEST TRACKS','MORE WAYS THAN ONE','BOYFRIEND'];
-    if(character==='bf')phrases.forEach((p,i)=>{const offset=reducedMotion?0:(time/45*(i%2?1:-1))%330;label(ctx,p,offset-145,162+i*74,39,i%2?'#f4a04f':'#fff19b','left',0);label(ctx,p,offset+440,162+i*74,39,i%2?'#f4a04f':'#fff19b','left',0);});ctx.restore();
+    if(character==='remnants-bf'){const source=this.customProfiles?.[character]?.source;if(source)phrases.splice(0,phrases.length,source.text1,source.text2,source.text3,source.text1,source.text2,source.text3);}
+    if(character==='bf'||character==='remnants-bf')phrases.forEach((p,i)=>{const offset=reducedMotion?0:(time/45*(i%2?1:-1))%330;label(ctx,p,offset-145,162+i*74,39,i%2?'#f4a04f':'#fff19b','left',0);label(ctx,p,offset+440,162+i*74,39,i%2?'#f4a04f':'#fff19b','left',0);});ctx.restore();
     // Album panel and dotted arc are behind the song capsules and DJ.
     ctx.save();ctx.strokeStyle='#edf3f6';ctx.lineWidth=4;ctx.lineCap='round';ctx.setLineDash([0,20]);ctx.beginPath();ctx.arc(1106,505,255,-2.2,0.9);ctx.stroke();ctx.restore();
     const albumImage=this.albumImage(album),albumTitle=albumImage+'title';const albumAngle=reducedMotion?0.17:0.17+Math.sin(time/2500)*0.025;ctx.save();ctx.translate(1100,458);ctx.rotate(albumAngle);this.image(ctx,albumImage,-142,-142,284,284);ctx.restore();
