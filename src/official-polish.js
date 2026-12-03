@@ -1,4 +1,4 @@
-import {eventEase} from './song-events.js?v=52a31721d8bc6d';
+import {eventEase} from './song-events.js?v=4b36f9d0aaacb0';
 
 const STREET_STAGES = new Set(['phillyStreets', 'phillyStreetsErect']);
 const CAN_ASSETS = {

@@ -1,4 +1,4 @@
-import {EXPANDED_BASE} from './expanded-content.js?v=52a31721d8bc6d';
+import {EXPANDED_BASE} from './expanded-content.js?v=4b36f9d0aaacb0';
 
 export async function expandedImage(file) {
   const image=new Image();

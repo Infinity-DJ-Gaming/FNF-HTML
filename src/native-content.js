@@ -1,10 +1,10 @@
-import {BunnyShaders,isBadBunny} from './bad-bunny.js?v=52a31721d8bc6d';
-import {bpmAt} from './core.js?v=52a31721d8bc6d';
-import {nativeFacing} from './rhythm.js?v=52a31721d8bc6d';
-import {officialRequiredAssets} from './official-polish.js?v=52a31721d8bc6d';
-import {naughtyAnimation} from './preferences.js?v=52a31721d8bc6d';
-import {drawSkyAnimation} from './sky-polish.js?v=52a31721d8bc6d';
-import {loadExpandedAnimation} from './sky-ui.js?v=52a31721d8bc6d';
+import {BunnyShaders,isBadBunny} from './bad-bunny.js?v=4b36f9d0aaacb0';
+import {bpmAt} from './core.js?v=4b36f9d0aaacb0';
+import {nativeFacing} from './rhythm.js?v=4b36f9d0aaacb0';
+import {officialRequiredAssets} from './official-polish.js?v=4b36f9d0aaacb0';
+import {naughtyAnimation} from './preferences.js?v=4b36f9d0aaacb0';
+import {drawSkyAnimation} from './sky-polish.js?v=4b36f9d0aaacb0';
+import {loadExpandedAnimation} from './sky-ui.js?v=4b36f9d0aaacb0';
 
 const PICO_BASE_LABELS={idle:'Idle',singLEFT:'Left',singDOWN:'Down',singUP:'Up',singRIGHT:'Right'};
 const PICO_ACTION_LABELS={intro1:'Pissed Off',intro2:'Shoot and Return',cock:'Gun Reload',shoot:'Shoot',
