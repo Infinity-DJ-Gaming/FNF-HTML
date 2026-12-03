@@ -1,0 +1,110 @@
+{
+  "version": "1.0.1",
+  "name": "Remnants BF (Pixel)",
+  "assetPath": "characters/bfPixel-remnants",
+  "flipX": true,
+  "renderType": "multisparrow",
+  "singTime": 8.0,
+  "isPixel": true,
+  "cameraOffsets": [0, -27],
+  "healthIcon": {
+    "id": "bf-pixel-remnants",
+    "isPixel": true
+  },
+  "death": {
+    "cameraOffsets": [0, -65],
+    "cameraZoom": 0.8
+  },
+  "scale": 6,
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "Idle0",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "hey",
+      "prefix": "Peace0",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singUP",
+      "prefix": "U0",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "L0",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "R0",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "D0",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singUP-perfect",
+      "prefix": "AltU0",
+      "offsets": [-7, 0]
+    },
+    {
+      "name": "singLEFT-perfect",
+      "prefix": "AltL0",
+      "offsets": [-1, -7]
+    },
+    {
+      "name": "singRIGHT-perfect",
+      "prefix": "AltR0",
+      "offsets": [-12, -8]
+    },
+    {
+      "name": "singDOWN-perfect",
+      "prefix": "AltD0",
+      "offsets": [-3, -11]
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "MissU0",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "MissL0",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "MissR0",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "MissD0",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "firstDeath",
+      "prefix": "BF Dies pixel",
+      "assetPath": "characters/bfPixelDEAD-remnants",
+      "offsets": [1, -2]
+    },
+    {
+      "name": "deathLoop",
+      "prefix": "Retry Loop",
+      "assetPath": "characters/bfPixelDEAD-remnants",
+      "looped": true,
+      "offsets": [1, -2]
+    },
+    {
+      "name": "deathConfirm",
+      "prefix": "RETRY CONFIRM",
+      "assetPath": "characters/bfPixelDEAD-remnants",
+      "offsets": [1, -2]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "version": "2.2.8",
+  "songName": "Blazin' (BF Remnants Mix)",
+  "artist": "The Funkin' Remnants Crew",
+  "charter": "Plush + Sammy The Goog",
+  "offsets": {},
+  "playData": {
+    "difficulties": ["easy", "normal", "hard"],
+    "characters": {
+      "player": "bf-remnants-blazin",
+      "girlfriend": "gf-remnants",
+      "opponent": "darnell-remnants-blazin",
+      "instrumental": "bfremnants"
+    },
+    "stage": "phillyBlazinRemnants",
+    "noteStyle": "funkin",
+    "ratings": {
+      "easy": 4,
+      "normal": 8,
+      "hard": 12
+    },
+    "album": "remnants",
+    "stickerPack": "remnants-weekend1",
+    "previewStart": 0.0838509877171165,
+    "previewEnd": 0.251529383008572
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.7",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 180,
+      "bt": [4, 4, 4, 4]
+    }
+  ]
+}

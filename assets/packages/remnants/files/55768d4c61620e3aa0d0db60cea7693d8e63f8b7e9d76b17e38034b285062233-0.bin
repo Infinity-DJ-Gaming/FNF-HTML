@@ -1,0 +1,22 @@
+package funkin.remnants.characters;
+
+class GirlfriendRemnantsCharacter extends GirlfriendCharacter
+{
+  function new()
+  {
+    super('gf-remnants');
+  }
+
+  function onCreate(event:ScriptEvent)
+  {
+    super.onCreate(event);
+
+    if (!this.debug)
+    { // Gotta do it like this because the editor freaks out.
+      if (PlayState.instance?.currentSong?.id == null) return;
+      if (['south'].contains(PlayState.instance.currentSong.id)) this.idleSuffix = '-spooky';
+      else
+        this.idleSuffix = '';
+    }
+  }
+}

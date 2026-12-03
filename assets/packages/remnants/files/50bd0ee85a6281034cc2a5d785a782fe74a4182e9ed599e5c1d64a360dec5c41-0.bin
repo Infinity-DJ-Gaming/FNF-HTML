@@ -1,0 +1,302 @@
+{
+  "version": "1.0.0",
+  "name": "Remnants BF",
+  "assetPath": "shared:characters/bf-remnants/base",
+  "renderType": "multianimateatlas",
+  "flipX": true,
+  "cameraOffsets": [49, 142],
+  "offsets": [-50, 19.5],
+  "death": {
+    "cameraZoom": 0.85,
+    "cameraOffsets": [70, 25]
+  },
+  "atlasSettings": {
+    "swfMode": false,
+    "useRenderTexture": true,
+    "uniqueInCache": true
+  },
+  "animations": [
+    {
+      "prefix": "Idle",
+      "name": "idle"
+    },
+    {
+      "prefix": "Spooky Dance Left",
+      "name": "danceLeft-spooky"
+    },
+    {
+      "prefix": "Spooky Dance Right",
+      "name": "danceRight-spooky"
+    },
+    {
+      "prefix": "Left",
+      "name": "singLEFT"
+    },
+    {
+      "prefix": "Down",
+      "name": "singDOWN"
+    },
+    {
+      "prefix": "Up",
+      "name": "singUP"
+    },
+    {
+      "prefix": "Right",
+      "name": "singRIGHT"
+    },
+    {
+      "prefix": "Left Perfect",
+      "name": "singLEFT-perfect"
+    },
+    {
+      "prefix": "Down Perfect",
+      "name": "singDOWN-perfect"
+    },
+    {
+      "prefix": "Up Perfect",
+      "name": "singUP-perfect"
+    },
+    {
+      "prefix": "Right Perfect",
+      "name": "singRIGHT-perfect"
+    },
+    {
+      "prefix": "Left Miss",
+      "name": "singLEFTmiss"
+    },
+    {
+      "prefix": "Down Miss",
+      "name": "singDOWNmiss"
+    },
+    {
+      "prefix": "Up Miss",
+      "name": "singUPmiss"
+    },
+    {
+      "prefix": "Right Miss",
+      "name": "singRIGHTmiss"
+    },
+    {
+      "prefix": "Left Censor",
+      "name": "singLEFT-censor"
+    },
+    {
+      "prefix": "Left Censor Hold",
+      "name": "singLEFT-censor-hold",
+      "looped": true
+    },
+    {
+      "prefix": "Down Censor",
+      "name": "singDOWN-censor"
+    },
+    {
+      "prefix": "Down Censor Hold",
+      "name": "singDOWN-censor-hold",
+      "looped": true
+    },
+    {
+      "prefix": "Up Censor",
+      "name": "singUP-censor"
+    },
+    {
+      "prefix": "Up Censor Hold",
+      "name": "singUP-censor-hold",
+      "looped": true
+    },
+    {
+      "prefix": "Right Censor",
+      "name": "singRIGHT-censor"
+    },
+    {
+      "prefix": "Right Censor Hold",
+      "name": "singRIGHT-censor-hold",
+      "looped": true
+    },
+    {
+      "prefix": "Left Perfect Censor",
+      "name": "singLEFT-perfect-censor"
+    },
+    {
+      "prefix": "Left Perfect Censor Hold",
+      "name": "singLEFT-perfect-censor-hold",
+      "looped": true
+    },
+    {
+      "prefix": "Down Perfect Censor",
+      "name": "singDOWN-perfect-censor"
+    },
+    {
+      "prefix": "Down Perfect Censor Hold",
+      "name": "singDOWN-perfect-censor-hold",
+      "looped": true
+    },
+    {
+      "prefix": "Up Perfect Censor",
+      "name": "singUP-perfect-censor"
+    },
+    {
+      "prefix": "Up Perfect Censor Hold",
+      "name": "singUP-perfect-censor-hold",
+      "looped": true
+    },
+    {
+      "prefix": "Right Perfect Censor",
+      "name": "singRIGHT-perfect-censor"
+    },
+    {
+      "prefix": "Right Perfect Censor Hold",
+      "name": "singRIGHT-perfect-censor-hold",
+      "looped": true
+    },
+    {
+      "prefix": "Left Spaghetti A",
+      "name": "singLEFT-bf1"
+    },
+    {
+      "prefix": "Down Spaghetti A",
+      "name": "singDOWN-bf1"
+    },
+    {
+      "prefix": "Up Spaghetti A",
+      "name": "singUP-bf1"
+    },
+    {
+      "prefix": "Right Spaghetti A",
+      "name": "singRIGHT-bf1"
+    },
+    {
+      "prefix": "Left Spaghetti B",
+      "name": "singLEFT-bf2"
+    },
+    {
+      "prefix": "Down Spaghetti B",
+      "name": "singDOWN-bf2"
+    },
+    {
+      "prefix": "Up Spaghetti B",
+      "name": "singUP-bf2"
+    },
+    {
+      "prefix": "Right Spaghetti B",
+      "name": "singRIGHT-bf2"
+    },
+    {
+      "prefix": "Hey",
+      "name": "hey"
+    },
+    {
+      "prefix": "Cheer",
+      "name": "cheer"
+    },
+    {
+      "prefix": "Pre-Attack",
+      "name": "preAttack"
+    },
+    {
+      "prefix": "Attack",
+      "name": "attack"
+    },
+    {
+      "prefix": "Dodge",
+      "name": "dodge"
+    },
+    {
+      "prefix": "Hurt",
+      "name": "hit"
+    },
+    {
+      "prefix": "Scared",
+      "name": "scared"
+    },
+    {
+      "prefix": "Super Jump",
+      "name": "jump"
+    },
+    {
+      "prefix": "Ayo",
+      "name": "ayo"
+    },
+    {
+      "frameIndices": [5],
+      "prefix": "Ayo",
+      "name": "ayo-hold",
+      "looped": true
+    },
+    {
+      "prefix": "Aww",
+      "name": "aww"
+    },
+    {
+      "prefix": "Ugh",
+      "name": "ugh"
+    },
+    {
+      "prefix": "Head Turn",
+      "name": "turn"
+    },
+    {
+      "prefix": "Sigma",
+      "name": "sigma"
+    },
+    {
+      "prefix": "Funkin' Mah Remnants",
+      "name": "remnants"
+    },
+    {
+      "prefix": "Ligma",
+      "name": "ligma"
+    },
+    {
+      "prefix": "Boyfriend Funkin' Remnants",
+      "name": "boyfriend"
+    },
+    {
+      "assetPath": "shared:characters/bf-remnants/death",
+      "name": "fakeoutDeath",
+      "prefix": "Fakeout",
+      "offsets": [-278, -126]
+    },
+    {
+      "assetPath": "shared:characters/bf-remnants/death",
+      "name": "firstDeath",
+      "prefix": "Death Intro",
+      "offsets": [-278, -126]
+    },
+    {
+      "assetPath": "shared:characters/bf-remnants/death",
+      "name": "deathLoop",
+      "prefix": "Death Loop",
+      "looped": true,
+      "offsets": [-278, -126]
+    },
+    {
+      "assetPath": "shared:characters/bf-remnants/death",
+      "name": "deathConfirm",
+      "prefix": "Death Confirm",
+      "offsets": [-278, -126]
+    },
+    {
+      "assetPath": "shared:characters/bf-remnants/can explosion",
+      "name": "firstDeath-explosion",
+      "prefix": "Can Explosion Death Start",
+      "offsets": [137, 189]
+    },
+    {
+      "assetPath": "shared:characters/bf-remnants/can explosion",
+      "name": "deathLoop-explosion",
+      "prefix": "Can Explosion Death Loop",
+      "looped": true,
+      "offsets": [137, 189]
+    },
+    {
+      "assetPath": "shared:characters/bf-remnants/can explosion",
+      "name": "deathConfirm-explosion",
+      "prefix": "Can Explosion Death Confirm",
+      "offsets": [137, 189]
+    },
+    {
+      "name": "scared",
+      "prefix": "Scared"
+    }
+  ]
+}

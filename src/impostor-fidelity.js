@@ -1,4 +1,4 @@
-import {clamp} from './core.js?v=52a31721d8bc6d';
+import {clamp} from './core.js?v=8ecd9fa1d4a9fb';
 
 export function impostorHUD(game,time,reducedMotion=false){
   if(!game.impostor)return {alpha:1,y:0,angle:0};

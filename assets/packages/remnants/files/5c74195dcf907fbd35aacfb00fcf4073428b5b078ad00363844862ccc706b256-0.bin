@@ -1,0 +1,69 @@
+package funkin.remnants.songs;
+
+import funkin.play.cutscene.VideoCutscene;
+import funkin.play.PlayStatePlaylist;
+
+class RemnantsSong extends Song
+{
+  var hasPlayedIntro:Bool;
+
+  function new()
+  {
+    super('remnants');
+  }
+
+  public override function listAltInstrumentalIds(difficultyId:String, variationId:String):Array<String>
+  {
+    var results:Array<String> = super.listAltInstrumentalIds(difficultyId, variationId);
+    var hasBeatenDefault = Save.instance.hasBeatenSong(this.id, null, this.variation);
+
+    if (difficultyId == 'easy' || difficultyId == 'normal' || difficultyId == 'hard')
+    {
+      var hasBeatenPicoMix = Save.instance.hasBeatenSong(this.id, null, 'pico');
+
+      if (!hasBeatenPicoMix) results = [for (id in results) if (id != 'pico') id];
+    }
+
+    if (hasBeatenDefault) return results;
+  }
+
+  public function listDifficulties(variationId:String, variationIds:Array<String>, showLocked:Bool):Array<String>
+  {
+    if (showLocked || Save.instance.hasBeatenSong(this.id, null, this.variation))
+    {
+      return super.listDifficulties(variationId, variationIds);
+    }
+
+    // Hide all difficulties if the player has not beaten the week.
+    return [];
+  }
+
+  function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+
+    hasPlayedIntro = false;
+  }
+
+  function onCountdownStart(event:ScriptEvent):Void
+  {
+    super.onCountdownStart(event);
+
+    if (!hasPlayedIntro && !PlayState.instance.isChartingMode)
+    {
+      trace('Playing remnants presentation video!');
+
+      hasPlayedIntro = true;
+      event.cancel(); // CANCEL THE COUNTDOWN!
+
+      VideoCutscene.play(Paths.videos("remnants"));
+    }
+  }
+
+  function onSongRetry(event:ScriptEvent)
+  {
+    super.onSongRetry(event);
+
+    hasPlayedIntro = true;
+  }
+}

@@ -1,0 +1,74 @@
+package funkin.remnants.characters;
+
+import funkin.data.character.CharacterDataParser;
+import funkin.play.character.BaseCharacter;
+
+class MonsterRemnantsDarkCharacter extends AnimateAtlasCharacter
+{
+  function new()
+  {
+    super('monster-remnants-dark');
+  }
+
+  var normalChar:BaseCharacter;
+
+  override function set_alpha(val:Float):Float
+  {
+    super.set_alpha(val);
+    if (normalChar == null) return val;
+
+    if (val == 1) normalChar.alpha = 0.0001;
+    else
+      normalChar.alpha = 1;
+    return val;
+  }
+
+  override function playAnimation(name:String, restart:Bool, ignoreOther:Bool)
+  {
+    super.playAnimation(name, restart, ignoreOther);
+    normalChar?.playAnimation(name, restart, ignoreOther);
+  }
+
+  function onNoteHit(event:HitNoteScriptEvent)
+  {
+    if (!event.note.noteData.getMustHitNote() && characterType == CharacterType.DAD)
+    {
+      // Override the hit note animation.
+      switch (event.note.kind)
+      {
+        case "calm":
+          holdTimer = 0;
+          this.playSingAnimation(event.note.noteData.getDirection(), false, 'calm');
+          return;
+
+        default:
+          super.onNoteHit(event);
+      }
+    }
+  }
+
+  function onAdd(event:ScriptEvent)
+  {
+    super.onAdd(event);
+
+    if (!this.debug)
+    {
+      normalChar = CharacterDataParser.fetchCharacter('monster-remnants');
+      PlayState.instance.currentStage.addCharacter(normalChar, characterType);
+
+      for (char in PlayState.instance.currentStage.characters.keys())
+      {
+        if (PlayState.instance.currentStage.characters.get(char) == normalChar)
+        {
+          PlayState.instance.currentStage.characters.set(char, super);
+          break;
+        }
+      }
+
+      normalChar.zIndex = normalChar.zIndex - 1;
+      alpha = alpha;
+
+      PlayState.instance.currentStage.refresh();
+    }
+  }
+}

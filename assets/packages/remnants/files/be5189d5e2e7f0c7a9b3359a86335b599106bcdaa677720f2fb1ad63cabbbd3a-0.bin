@@ -1,0 +1,175 @@
+{
+  "AN": {
+    "N": "remnants bf opponent",
+    "SN": "__BTA_TEMP_SPRITEMAP_PACKED_SYMBOL",
+    "TL": {
+      "L": [
+        {
+          "LN": "Layer_1",
+          "FR": [
+            {
+              "N": "Flipped Symbols/BF Body Down Flipped",
+              "I": 0,
+              "DU": 1,
+              "E": [
+                {
+                  "SI": {
+                    "SN": "Flipped Symbols/BF Body Down Flipped",
+                    "FF": 0,
+                    "ST": "G",
+                    "TRP": { "x": 173.5, "y": 130.05 },
+                    "LP": "LP",
+                    "MX": [1, 0, 0, 1, -173.5, -130.05]
+                  }
+                }
+              ]
+            },
+            {
+              "N": "Flipped Symbols/BF Body Up Flipped",
+              "I": 1,
+              "DU": 1,
+              "E": [
+                {
+                  "SI": {
+                    "SN": "Flipped Symbols/BF Body Up Flipped",
+                    "FF": 0,
+                    "ST": "G",
+                    "TRP": { "x": 163.8, "y": 135.3 },
+                    "LP": "LP",
+                    "MX": [1, 0, 0, 1, -163.8, -135.3]
+                  }
+                }
+              ]
+            },
+            {
+              "N": "Flipped Symbols/bf body default alt symbol",
+              "I": 2,
+              "DU": 1,
+              "E": [
+                {
+                  "SI": {
+                    "SN": "Flipped Symbols/bf body default alt symbol",
+                    "FF": 0,
+                    "ST": "G",
+                    "TRP": { "x": 165.7, "y": 124.8 },
+                    "LP": "LP",
+                    "MX": [1, 0, 0, 1, -165.7, -124.8]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "SD": {
+    "S": [
+      {
+        "SN": "Flipped Symbols/BF Body Down Flipped",
+        "TL": {
+          "L": [
+            {
+              "LN": "Layer_2",
+              "FR": [
+                {
+                  "I": 0,
+                  "DU": 1,
+                  "E": [
+                    {
+                      "ASI": {
+                        "MX": [1, 0, 0, 1, -1, -0.15],
+                        "N": "0"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "SN": "Flipped Symbols/BF Body Up Flipped",
+        "TL": {
+          "L": [
+            {
+              "LN": "Layer_1",
+              "FR": [
+                {
+                  "I": 0,
+                  "DU": 1,
+                  "E": [
+                    {
+                      "ASI": {
+                        "MX": [1, 0, 0, 1, 0, 0],
+                        "N": "1"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "I": 1,
+                  "DU": 1,
+                  "E": [
+                    {
+                      "ASI": {
+                        "MX": [1, 0, 0, 1, 0, 0],
+                        "N": "2"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "SN": "Flipped Symbols/bf body default alt symbol",
+        "TL": {
+          "L": [
+            {
+              "LN": "Layer_1",
+              "FR": [
+                {
+                  "I": 0,
+                  "DU": 1,
+                  "E": [
+                    {
+                      "ASI": {
+                        "MX": [1, 0, 0, 1, -0.25, 0.15],
+                        "N": "3"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "I": 1,
+                  "DU": 1,
+                  "E": [
+                    {
+                      "ASI": {
+                        "MX": [1, 0, 0, 1, -0.25, 6.45],
+                        "N": "4"
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "MD": {
+    "V": "BTA 1.2.0",
+    "N": "remnants bf opponent",
+    "BGC": "#151515",
+    "W": 1280,
+    "H": 720,
+    "ASV": 3,
+    "FRT": 24
+  }
+}

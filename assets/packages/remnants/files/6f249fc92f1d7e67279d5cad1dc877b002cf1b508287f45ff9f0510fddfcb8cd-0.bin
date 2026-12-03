@@ -1,0 +1,85 @@
+package funkin.remnants.gameplay;
+
+import funkin.play.notes.notestyle.NoteStyle;
+import funkin.util.TouchUtil;
+import funkin.Highscore;
+import funkin.play.notes.StrumlineNote;
+import funkin.util.tools.StringTools;
+
+class RemnantsPlayState extends Module
+{
+  var swappedIcon:Bool = false;
+
+  public function new()
+  {
+    super('RemnantsPlayState');
+  }
+
+  override function onCountdownStart(event:CountdownScriptEvent)
+  {
+    super.onCountdownStart(event);
+
+    if (!RemnantsContentUtil.remnantsContentEnabled()) return;
+    #if !mobile this.legacyOpponentStrum(); #end
+  }
+
+  override function onUpdate(event:UpdateScriptEvent)
+  {
+    super.onUpdate(event);
+
+    if (!RemnantsContentUtil.remnantsContentEnabled()) return;
+
+    if (PlayState.instance != null && !PlayState.instance.isGamePaused)
+    {
+      var pressedNine:Bool = FlxG.keys.justPressed.NINE;
+
+      #if mobile
+      if (TouchUtil.justPressed && TouchUtil.overlapsComplex(PlayState.instance.iconP1)) pressedNine = true;
+      #end
+
+      if (pressedNine && PlayState.instance.iconP1 != null)
+      {
+        FlxG.signals.postUpdate.addOnce(remnantsOldIcon);
+      }
+    }
+  }
+
+  function remnantsOldIcon()
+  {
+    if (PlayState.instance == null) return;
+    if (PlayState.instance.iconP1.characterId == "bf-old")
+    {
+      if (!swappedIcon)
+      {
+        swappedIcon = true;
+        PlayState.instance.iconP1.loadCharacter("old-bf-remnants");
+      }
+    }
+    else
+    {
+      swappedIcon = false;
+    }
+  }
+
+  #if !mobile
+  function legacyOpponentStrum()
+  {
+    if (PlayState.instance == null) return;
+    if (!RemnantsContentUtil.remnantsContentEnabled()) return;
+
+    if (PlayState.instance.opponentStrumline != null)
+    {
+      PlayState.instance.opponentStrumline.noteHoldCovers.visible = false;
+      for (strum in PlayState.instance.opponentStrumline.strumlineNotes.members)
+      {
+        final staticAnim = strum.animation.getByName('static')?.frames;
+        if (staticAnim != null)
+        {
+          strum.animation.add('confirm-hold', staticAnim, 0, false);
+          strum.animation.add('confirm', staticAnim, 0, false);
+        }
+      }
+    }
+  }
+  #end
+}

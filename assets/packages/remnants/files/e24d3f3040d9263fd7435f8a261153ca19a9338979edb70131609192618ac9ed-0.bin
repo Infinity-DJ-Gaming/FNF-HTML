@@ -1,0 +1,37 @@
+{
+  "version": "2.2.8",
+  "songName": "Tormentor (Remnants Mix)",
+  "artist": "FellowDesert51 (ft. kuronamii)",
+  "charter": "Plush + Sammy The Goog",
+  "offsets": {},
+  "playData": {
+    "difficulties": ["easy", "normal", "hard"],
+    "characters": {
+      "player": "bf-remnants-mind",
+      "opponent": "soul-remnants",
+      "altInstrumentals": ["corruption"],
+      "opponentVocals": ["soul-remnants"],
+      "playerVocals": ["bf-remnants-mind"]
+    },
+    "stage": "mindRemnants",
+    "noteStyle": "corruption",
+    "ratings": {
+      "easy": 3,
+      "normal": 4,
+      "hard": 6
+    },
+    "album": "remnants",
+    "stickerPack": "remnants-default",
+    "previewStart": 0.668515196594146,
+    "previewEnd": 0.847577077355429
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.7",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 165,
+      "bt": [4, 4, 4, 4]
+    }
+  ]
+}

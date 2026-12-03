@@ -1,0 +1,39 @@
+{
+  "version": "2.2.8",
+  "songName": "Philly Nice (Remnants Mix)",
+  "artist": "yusxki (ft. DagaiTai)",
+  "charter": "Plush + Sammy The Goog",
+  "offsets": {},
+  "playData": {
+    "difficulties": ["easy", "normal", "hard"],
+    "characters": {
+      "player": "bf-remnants",
+      "girlfriend": "gf-remnants",
+      "opponent": "pico-remnants",
+      "instrumental": "remnants",
+      "altInstrumentals": [""],
+      "opponentVocals": ["pico-remnants"],
+      "playerVocals": ["bf-remnants"]
+    },
+    "stage": "phillyTrainRemnants",
+    "noteStyle": "funkin",
+    "ratings": {
+      "easy": 3,
+      "normal": 4,
+      "hard": 6
+    },
+    "album": "remnants",
+    "stickerPack": "remnants-default",
+    "previewStart": 0.540780133636555,
+    "previewEnd": 0.71740491237482
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.7",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 175,
+      "bt": [4, 4, 4, 4]
+    }
+  ]
+}

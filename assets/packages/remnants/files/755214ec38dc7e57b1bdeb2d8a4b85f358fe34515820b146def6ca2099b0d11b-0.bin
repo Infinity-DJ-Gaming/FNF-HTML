@@ -1,0 +1,19 @@
+package funkin.remnants.characters;
+
+class BoyfriendDefaultRemnantsCharacter extends MultiAnimateAtlasCharacter
+{
+  function new()
+  {
+    super('bf-default-remnants', 'custom');
+  }
+
+  override function playAnimation(name:String, restart:Bool, ignoreOther:Bool)
+  {
+    if (!debug && ["hey", "cheer"].contains(name))
+    {
+      PlayState.instance?.vocals?.playerVolume = 1;
+    }
+
+    super.playAnimation(name, restart, ignoreOther);
+  }
+}

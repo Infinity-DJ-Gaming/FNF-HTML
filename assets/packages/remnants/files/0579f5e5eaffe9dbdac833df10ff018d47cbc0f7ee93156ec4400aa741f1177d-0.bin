@@ -1,0 +1,39 @@
+{
+  "version": "2.2.8",
+  "songName": "Senpai (Remnants Mix)",
+  "artist": "fishgarden",
+  "charter": "fishgarden",
+  "offsets": {},
+  "playData": {
+    "difficulties": ["easy", "normal", "hard"],
+    "characters": {
+      "player": "bf-remnants-pixel",
+      "girlfriend": "gf-remnants-pixel",
+      "opponent": "senpai-remnants",
+      "instrumental": "remnants",
+      "altInstrumentals": ["pico", ""],
+      "opponentVocals": ["senpai-remnants"],
+      "playerVocals": ["bf-remnants-pixel"]
+    },
+    "stage": "schoolRemnants",
+    "noteStyle": "pixel",
+    "ratings": {
+      "easy": 3,
+      "normal": 5,
+      "hard": 8
+    },
+    "album": "remnants",
+    "stickerPack": "remnants-default",
+    "previewStart": 0.7,
+    "previewEnd": 0.91667
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.7",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 144,
+      "bt": [4, 4, 4, 4]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+package funkin.remnants.songs;
+
+class PicoRemnantsMixSong extends Song
+{
+  public function new()
+  {
+    super('pico',
+      {
+        variation: 'remnants'
+      });
+  }
+
+  public override function isSongNew(currentDifficulty:String, currentVariation:String):Bool
+  {
+    if (currentVariation == 'remnants') return !Save.instance.hasBeatenSong(this.id, null, this.variation);
+    return false;
+  }
+
+  public override function listAltInstrumentalIds(difficultyId:String, variationId:String):Array<String>
+  {
+    var results:Array<String> = super.listAltInstrumentalIds(difficultyId, variationId);
+    var hasBeatenRemnantsMix = Save.instance.hasBeatenSong(this.id, null, this.variation);
+
+    if (difficultyId == 'easy' || difficultyId == 'normal' || difficultyId == 'hard')
+    {
+      var hasBeatenDefault = Save.instance.hasBeatenSong(this.id, null, null);
+      if (!hasBeatenDefault) results = [for (id in results) if (id != '') id];
+
+      var hasBeatenPicoMix = Save.instance.hasBeatenSong(this.id, null, 'pico');
+      if (!hasBeatenPicoMix) results = [for (id in results) if (id != 'pico') id];
+
+      var hasBeatenOwenMix = Save.instance.hasBeatenSong(this.id, null, 'owenthemc');
+      if (!hasBeatenOwenMix) results = [for (id in results) if (id != 'owenthemc') id];
+    }
+
+    if (hasBeatenRemnantsMix) return results;
+  }
+}

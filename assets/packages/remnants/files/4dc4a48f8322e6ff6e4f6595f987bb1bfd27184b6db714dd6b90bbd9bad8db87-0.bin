@@ -1,0 +1,39 @@
+{
+  "version": "2.2.8",
+  "songName": "M.I.L.F (Remnants Mix)",
+  "artist": "Frikko",
+  "charter": "Plush + Sammy The Goog",
+  "offsets": {},
+  "playData": {
+    "difficulties": ["easy", "normal", "hard"],
+    "characters": {
+      "player": "bf-remnants-car",
+      "girlfriend": "gf-remnants-car",
+      "opponent": "mom-remnants-car",
+      "instrumental": "remnants",
+      "altInstrumentals": [""],
+      "opponentVocals": ["mom-remnants-car"],
+      "playerVocals": ["bf-remnants-car"]
+    },
+    "stage": "limoRideRemnants",
+    "noteStyle": "funkin",
+    "ratings": {
+      "easy": 3,
+      "normal": 6,
+      "hard": 9
+    },
+    "album": "remnants",
+    "stickerPack": "remnants-default",
+    "previewStart": 0.519286424340288,
+    "previewEnd": 0.685470231370754
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.7",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 180,
+      "bt": [4, 4, 4, 4]
+    }
+  ]
+}

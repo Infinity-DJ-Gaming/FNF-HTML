@@ -1,0 +1,86 @@
+{
+  "version": "1.0.0",
+  "renderType": "multianimateatlas",
+  "name": "Remnants BF (Holding Remnants GF)",
+  "assetPath": "shared:characters/bf-remnants/holding gf/base",
+  "offsets": [26, 49],
+  "cameraOffsets": [-26, 45.5],
+  "flipX": true,
+  "healthIcon": {
+    "id": "bf-remnants"
+  },
+  "death": {
+    "cameraZoom": 0.85,
+    "cameraOffsets": [-25, -75]
+  },
+  "atlasSettings": {
+    "swfMode": false,
+    "useRenderTexture": true,
+    "uniqueInCache": true
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "Idle"
+    },
+    {
+      "name": "hey",
+      "prefix": "Hey"
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "Left"
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Down"
+    },
+    {
+      "name": "singUP",
+      "prefix": "Up"
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Right"
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "Left Miss"
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "Down Miss"
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "Up Miss"
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "Right Miss"
+    },
+    {
+      "name": "bfCatch",
+      "prefix": "Catch GF"
+    },
+    {
+      "assetPath": "shared:characters/bf-remnants/holding gf/death",
+      "name": "firstDeath",
+      "prefix": "Death Intro",
+      "offsets": [22, -23]
+    },
+    {
+      "assetPath": "shared:characters/bf-remnants/holding gf/death",
+      "name": "deathLoop",
+      "prefix": "Death Loop",
+      "looped": true,
+      "offsets": [22, -23]
+    },
+    {
+      "assetPath": "shared:characters/bf-remnants/holding gf/death",
+      "name": "deathConfirm",
+      "prefix": "Death Confirm",
+      "offsets": [22, -23]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+package funkin.remnants.songs;
+
+class RemnantsErectSong extends Song
+{
+  function new()
+  {
+    super('remnants',
+      {
+        variation: 'erect'
+      });
+  }
+
+  public override function isSongNew(currentDifficulty:String, currentVariation:String):Bool
+  {
+    if (currentDifficulty == 'erect' || currentDifficulty == 'nightmare')
+    {
+      return !Save.instance.hasBeatenSong(this.id, ['erect', 'nightmare']);
+    }
+    return false;
+  }
+
+  public function listDifficulties(variationId:String, variationIds:Array<String>, showLocked:Bool):Array<String>
+  {
+    if (showLocked || Save.instance.hasBeatenLevel('remnants-mainWeek1'))
+    {
+      return super.listDifficulties(variationId, variationIds);
+    }
+
+    // Hide all difficulties if the player has not beaten the week.
+    return [];
+  }
+}

@@ -1,0 +1,58 @@
+package funkin.remnants.stages;
+
+import funkin.graphics.shaders.DropShadowShader;
+
+class MindRemnantsStage extends Stage
+{
+  function new()
+  {
+    super('mindRemnants');
+  }
+
+  public function onGameOver(event:ScriptEvent)
+  {
+    super.onGameOver(event);
+    getBoyfriend().shader = null;
+  }
+
+  override function addCharacter(character:BaseCharacter, charType:CharacterType):Void
+  {
+    // Apply the shader automatically to each character as it gets added.
+    super.addCharacter(character, charType);
+
+    if (!RemnantsOptions.getPerformanceOption())
+    {
+      trace('Applied stage shader to ' + character.characterName);
+
+      var rim = new DropShadowShader();
+      rim.setAdjustColor(-10, 0, -15, -20);
+      rim.color = 0xFF676767;
+      character.shader = rim;
+      rim.attachedSprite = character;
+      rim.strength = 1.2;
+
+      switch (charType)
+      {
+        case CharacterType.BF:
+          rim.angle = 120;
+          rim.maskThreshold = 0.1;
+
+        case CharacterType.GF:
+          rim.angle = 90;
+
+        case CharacterType.DAD:
+          rim.angle = 40;
+          rim.threshold = 0.1;
+      }
+
+      var character_persist:BaseCharacter = character;
+
+      character.animation.onFrameChange.add(function() {
+        if (character_persist != null)
+        {
+          rim.updateFrameInfo(character_persist.frame);
+        }
+      });
+    }
+  }
+}

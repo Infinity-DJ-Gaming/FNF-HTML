@@ -1,0 +1,920 @@
+{
+  "version": "1.0.0",
+
+  "backdrop": {
+    "type": "solid",
+    "fadeTime": 1.0,
+    "color": "#00000000"
+  },
+
+  "music": {
+    "asset": "",
+    "fadeTime": 0,
+    "looped": false
+  },
+
+  "outro": {
+    "type": "fade",
+    "fadeTime": 1.0
+  },
+
+  "dialogue": [
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "normal",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["Beep bop skdoo beh..?"]
+    },
+    {
+      "speaker": "gf-remnants",
+      "speakerAnimation": "normal",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["Uh... I'm not sure where we are right now."]
+    },
+    {
+      "speaker": "gf-remnants",
+      "speakerAnimation": "normal",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["I feel like we're entering some sort of Uncharted territory."]
+    },
+    {
+      "speaker": "proto-bf",
+      "speakerAnimation": "normal",
+      "box": "remnants",
+      "boxAnimation": "left",
+
+      "text": ["Wait, say that again."]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "normal",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["Oh my god shu- wait..."]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "admire",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["Oh my god you're like a Funkin' Remnant.", " I love that mod!"]
+    },
+    {
+      "speaker": "proto-bf",
+      "speakerAnimation": "normal",
+      "box": "remnants",
+      "boxAnimation": "left",
+
+      "text": ["Oh yeah do you?", " Name every Remnant in it!"]
+    },
+    {
+      "speaker": "gf-remnants",
+      "speakerAnimation": "normal",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["Uh oh."]
+    },
+    {
+      "speaker": "bf-remnants-comedic",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "The Title Music from the FNF Ludum Dare Prototype was reused for Random on Freeplay and Remnants! Cutscene Music!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["The Donate and Kickstarter buttons were brought back!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["The Unused Goodies! button was restored!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["The Unused Backspace Graphic was restored in the Menus!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "The GF Jingle Easter Egg uses Kawai Sprite's Older Version of the Song!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "The Input Offsets Menu uses KadeDev's Older Version of the Song!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["The Unused Lose Graphic was restored when you Game Over!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "BF, GF, and Pico's Character Select Sprites reference their Old Concepts!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Nene's Character Select Sprite references her Unused Idle Facial Expression!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Specific Freeplay Pixel Icons are based on their Older Versions!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["BF's Freeplay Enter Animation restores an Unused Smear Frame!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "The Freeplay Background Image for Boyfriend is based on an Older Version from the Base Game!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "BF's Watching TV Animation references an Older Version of it where he's leaning forward instead of backwards!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Pico's Freeplay restores his Unused Hair Blowing Animation when getting a good rank!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Remnants!'s Background references an Old Week 1 Background Sketch!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Remnants!'s Freeplay Album Cover references an Old OST Cover Concept!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Remnants Erect!'s Intro directly uses an Old BF Concept Sketch!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Remnants Erect!'s Background restores the Big Top Hat Guy in the crowd!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "normal",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["That background is also based on the Original Concept Sketch."]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Tutorial's Bumper uses an old Phantom Arcade Animation of BF hitting the screen!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["GF's Scrapped Tutorial Intro was restored!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Tutorial's Instrumental references the Old Version of Girlfriend's Jingle!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Week 1's Bumper uses an old Phantom Arcade Animation of Dad looking away!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Bopeebo references an Unused FNF Song called Give a Lil' Bit Back!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["An extra note in Bopeebo on Dad's side was readded!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["Fresh's Old Beatbox Charting was referenced!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["Fresh (Boyfriend Remix) was also referenced during Fresh!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Scrapped BF and Dad Fighting Mechanics were restored in DadBattle!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["In Spookeez the Spooky Kids use their Old Unused Idle!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "The Spooky Kids have their eyes open on the down pose referencing their Old Concepts!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["South's Ending Cutscene references an Unused Monster Design!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["Monster's left and right poses being reversed was restored!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Week 3's Bumper uses an old Phantom Arcade Animation of Pico reloading his gun!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["Week 3's Background uses the Ceiling Hatch, a scrapped prop!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Pico's Sprite references an old sketch where there's a mic in his gun barrel!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Week 4's Background is based on an Old Concept with visible buildings!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["An Unused Passing Truck was restored in Week 4's Stage!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["Some of the Henchmen use their Old Designs!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["Mom's Old down and right poses were restored!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "High references an Old Beta Version of the song Kawai Sprite teased!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["Scrapped Lamp Post Mechanics were restored in M.I.L.F!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["Week 5's Background is based on an Old Concept Sketch!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "The Snow being Animated for the Ceiling Window in Week 5 was restored!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Winter Horrorland's Intro Cutscene references an old FNF theory where Monster was hiding inside of Santa!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Week 6's Bumper references a Concept for Week 6's Intro Cutscene!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Senpai's Dialogue references an old Week 6 Teaser that was posted by Moawling!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Thorns's Dialogue references an old Twitter Post by EliteMasterEric!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "The Original School Design was restored for the Week 6 Background!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["Senpai uses his Old Unused Idle Animation!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["Boyfriend's Pixel Hey Pose was restored!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Senpai was originally supposed to have heterochromia iridum so his eyes are different colours."
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["Roses's Old Charting and Scroll Speed were referenced!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["Senpai's Secret Dialogue references Unfair Mario 64!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Thorns's Censored Dialogue references dialogue from an old Vs Matt Corruption fan mod!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Tankman uses his Old Idle Animation along with referencing an old sketch where RAP MAN is written on his torso!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Week 7's Background reuses a ton of scrapped ideas, like the sandstorm and falling tankmen!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "In Guns there's a chance for Tankman and BF to ascend as a reference to old FNF memes that do the same!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "GF Face Planting during the Stress Cutscene was restored as a Random Chance Event!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["Darnell's Scrapped ABot arm was restored!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Darnell's Intro Cutscene uses Darnell and Nene's Old Laugh Sounds!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Pico Unused Smile is restored at the end of the Darnell Intro Cutscene!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Lit Up (BF Remnants Mix) is based off of an Old Concept made by Saruky!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["Pico's Unused Shooting Animation was semi-restored in 2hot!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["In Blazin' Pico's Unused Flinch Animation was restored!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["The OST Version of Blazin's Ending was restored!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Boyfriend's Loss Results restores Girlfriend's Scrapped Facial Expression when she shrugs!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Pico's Perfect Results restores Nene's Scrapped Facial Expression when she gets kicked!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Spaghetti (Remnants Mix) is based off the original idea with BF and GF singing without the LE SSERAFIM Girls!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "normal",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "This also conveniently avoids possible copywrite issues with the song."
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Spaghetti (Remnants Mix)'s Background Truck is based off an Older Sketch!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Spaghetti (Remnants Mix) Restores the commented out Combo Popup Offset in the Stage Script!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["Sserafim GF refrences her Prototype Design!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Old Test Charting Songs Smash and Ridge are referenced in Freeplay!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["April Fools 2021 Song called SugarCrash! was remixed!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Remnants! (Remnants Mix)'s Background, Proto BF & GF reference an Early Week 1 Concept!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Proto BF's Dialogue Sound uses an Old Unedited Version of the Note Miss Sound!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "In Remnants! (Remnants Mix) Proto BF's notes are based off of super old Placeholder Note Graphics!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Proto BF's Hold Animations reference how characters used to jitter while hitting hold notes in Older FNF versions!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": [
+        "Playtime's Background is based off a Scrapped Poppy Playtime area outside of the Playtime Co. Building!"
+      ]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["Grieving's Flashbacks reference a ton of old FNF sketches!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["The Credits reuse an Unused Song called Fresh (Chill Mix)!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["The Credits reuse a ton of old FNF sketches!"]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "excited",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["There's so many other things I haven't mentioned lik-"]
+    },
+    {
+      "speaker": "proto-gf",
+      "speakerAnimation": "normal",
+      "box": "remnants",
+      "boxAnimation": "left",
+
+      "text": ["Okay um-"]
+    },
+    {
+      "speaker": "proto-gf",
+      "speakerAnimation": "normal",
+      "box": "remnants",
+      "boxAnimation": "left",
+
+      "text": ["", "Wow.", " Who knew Funkin' Remnants had so many Remnants."]
+    },
+    {
+      "speaker": "proto-gf",
+      "speakerAnimation": "normal",
+      "box": "remnants",
+      "boxAnimation": "left",
+
+      "text": [
+        "You'd have to be brain dead to say there wasn't enough!",
+        " .",
+        " .",
+        " ."
+      ]
+    },
+    {
+      "speaker": "proto-bf",
+      "speakerAnimation": "normal",
+      "box": "remnants",
+      "boxAnimation": "left",
+
+      "text": ["There wasn't enough."]
+    },
+    {
+      "speaker": "proto-gf",
+      "speakerAnimation": "normal",
+      "box": "remnants",
+      "boxAnimation": "left",
+
+      "text": ["..."]
+    },
+    {
+      "speaker": "gf-remnants",
+      "speakerAnimation": "normal",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["..."]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "normal",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["..."]
+    },
+    {
+      "speaker": "bf-remnants",
+      "speakerAnimation": "normal",
+      "box": "remnants",
+      "boxAnimation": "right",
+
+      "text": ["Guess you can't please everyone."]
+    }
+  ]
+}

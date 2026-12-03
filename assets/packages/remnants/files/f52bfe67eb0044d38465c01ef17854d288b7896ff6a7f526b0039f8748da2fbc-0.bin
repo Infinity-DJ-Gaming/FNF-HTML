@@ -1,0 +1,101 @@
+{
+  "props": [
+    {
+      "danceEvery": 0,
+      "zIndex": 10,
+      "position": [-1300, -500],
+      "scale": [1, 1],
+      "animType": "sparrow",
+      "name": "TheGrievingLands",
+      "isPixel": false,
+      "assetPath": "stages/grievingRemnants/TheGrievingLands",
+      "scroll": [0.975, 0.975],
+      "animations": []
+    },
+    {
+      "danceEvery": 0,
+      "zIndex": 11,
+      "position": [-2800, 200],
+      "scale": [3, 3],
+      "animType": "sparrow",
+      "name": "Hangout",
+      "isPixel": false,
+      "assetPath": "stages/grievingRemnants/memories/Hangout",
+      "scroll": [1, 1],
+      "alpha": 0,
+      "animations": []
+    },
+    {
+      "danceEvery": 0,
+      "zIndex": 12,
+      "position": [2650, 50],
+      "scale": [3, 3],
+      "animType": "sparrow",
+      "name": "BOOBIES",
+      "isPixel": false,
+      "assetPath": "stages/grievingRemnants/memories/BOOBIES",
+      "scroll": [1, 1],
+      "alpha": 0,
+      "animations": []
+    },
+    {
+      "danceEvery": 0,
+      "zIndex": 13,
+      "position": [-2950, 0],
+      "scale": [3, 3],
+      "animType": "sparrow",
+      "name": "Lovers",
+      "isPixel": false,
+      "assetPath": "stages/grievingRemnants/memories/Lovers",
+      "scroll": [1, 1],
+      "alpha": 0,
+      "animations": []
+    },
+    {
+      "danceEvery": 0,
+      "zIndex": 14,
+      "position": [2600, -100],
+      "scale": [3, 3],
+      "animType": "sparrow",
+      "name": "Singing",
+      "isPixel": false,
+      "assetPath": "stages/grievingRemnants/memories/Singing",
+      "scroll": [1, 1],
+      "alpha": 0,
+      "animations": []
+    },
+    {
+      "danceEvery": 0,
+      "zIndex": 15,
+      "position": [2600, -600],
+      "scale": [3, 3],
+      "animType": "sparrow",
+      "name": "Sleeping",
+      "isPixel": false,
+      "assetPath": "stages/grievingRemnants/memories/Sleeping",
+      "scroll": [1, 1],
+      "alpha": 0,
+      "animations": []
+    }
+  ],
+  "cameraZoom": 0.5,
+  "version": "1.0.0",
+  "characters": {
+    "bf": {
+      "zIndex": 300,
+      "position": [1200.5, 1050],
+      "cameraOffsets": [-300, -100]
+    },
+    "dad": {
+      "zIndex": 200,
+      "position": [85, 1060],
+      "cameraOffsets": [215, 23]
+    },
+    "gf": {
+      "zIndex": 100,
+      "cameraOffsets": [0, 0],
+      "position": [591.5, 747]
+    }
+  },
+  "name": "DIVORCE Stage (Remnants)"
+}

@@ -1,5 +1,5 @@
-import {clamp} from './core.js?v=52a31721d8bc6d';
-import {eventEase} from './song-events.js?v=52a31721d8bc6d';
+import {clamp} from './core.js?v=8ecd9fa1d4a9fb';
+import {eventEase} from './song-events.js?v=8ecd9fa1d4a9fb';
 
 export const isSkyRedux=choice=>choice?.source==='sky-redux';
 

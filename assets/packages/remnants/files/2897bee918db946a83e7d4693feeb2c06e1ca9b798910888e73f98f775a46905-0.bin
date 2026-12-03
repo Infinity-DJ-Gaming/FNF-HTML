@@ -1,0 +1,152 @@
+{
+  "version": "1.0.0",
+  "name": "Remnants Pico",
+  "ownedChars": ["pico-remnants-playable", "pico-remnants-blazin"],
+  "showUnownedChars": false,
+  "unlocked": true,
+  "freeplayStyle": "pico-remnants",
+  "stickerPack": "remnants-default",
+  "freeplayDJ": {
+    "assetPath": "freeplay/freeplay-pico-remnants",
+    "text1": "PICO",
+    "text2": "GOD DAMN HE DOWN ON THE NUT",
+    "text3": "ZEBOIM DAMN IMA NUT",
+    "fistPump": {
+      "introStartFrame": 0,
+      "introEndFrame": 3,
+
+      "loopStartFrame": 4,
+      "loopEndFrame": -1,
+
+      "introBadStartFrame": 0,
+      "introBadEndFrame": 0,
+
+      "loopBadStartFrame": 0,
+      "loopBadEndFrame": -1
+    },
+    "charSelect": {
+      "transitionDelay": 0.45
+    },
+    "useAnimatePosition": true,
+    "atlasSettings": {
+      "useRenderTexture": true
+    },
+    "animations": [
+      {
+        "name": "intro",
+        "prefix": "Intro",
+        "animType": "framelabel"
+      },
+      {
+        "name": "idle",
+        "prefix": "Idle",
+        "animType": "framelabel"
+      },
+      {
+        "name": "idleEasterEgg",
+        "prefix": "AFK",
+        "animType": "framelabel"
+      },
+      {
+        "name": "confirm",
+        "prefix": "Confirm",
+        "animType": "framelabel"
+      },
+      {
+        "name": "fistPump",
+        "prefix": "Win",
+        "animType": "framelabel"
+      },
+      {
+        "name": "loss",
+        "prefix": "Loss",
+        "animType": "framelabel"
+      },
+      {
+        "name": "charSelect",
+        "prefix": "To Character Select",
+        "animType": "framelabel"
+      }
+    ]
+  },
+  "charSelect": {
+    "position": 6,
+    "gf": {
+      "assetPath": "charSelect/nene-remnantsChill",
+      "animInfoPath": "charSelect/neneAnimInfo",
+      "visualizer": true
+    }
+  },
+  "results": {
+    "music": {
+      "PERFECT_GOLD": "resultsPERFECT-remnants-pico",
+      "PERFECT": "resultsPERFECT-remnants-pico",
+      "EXCELLENT": "resultsEXCELLENT-remnants-pico",
+      "GREAT": "resultsGREAT-remnants-pico",
+      "GOOD": "resultsGOOD-remnants-pico",
+      "SHIT": "resultsSHIT-remnants-pico"
+    },
+    "perfectGold": [
+      {
+        "renderType": "animateatlas",
+        "scriptClass": "funkin.remnants.players.results.pico.PicoRemnantsPerfectResults",
+        "zIndex": 500,
+        "scale": 0.88,
+        "offsets": [-169.5, -219],
+        "loopFrame": 91
+      }
+    ],
+    "perfect": [
+      {
+        "renderType": "animateatlas",
+        "scriptClass": "funkin.remnants.players.results.pico.PicoRemnantsPerfectResults",
+        "zIndex": 500,
+        "scale": 0.88,
+        "offsets": [-169.5, -219],
+        "loopFrame": 91
+      }
+    ],
+    "excellent": [
+      {
+        "renderType": "animateatlas",
+        "scriptClass": "funkin.remnants.players.results.pico.PicoRemnantsGreatResults",
+        "zIndex": 500,
+        "scale": 1.25,
+        "offsets": [160, -235.5],
+        "looped": true,
+        "loopFrame": 32
+      }
+    ],
+    "great": [
+      {
+        "renderType": "animateatlas",
+        "scriptClass": "funkin.remnants.players.results.pico.PicoRemnantsGreatResults",
+        "zIndex": 500,
+        "scale": 1.25,
+        "offsets": [160, -235.5],
+        "looped": true,
+        "loopFrame": 32
+      }
+    ],
+    "good": [
+      {
+        "renderType": "animateatlas",
+        "scriptClass": "funkin.remnants.players.results.pico.PicoRemnantsGoodResults",
+        "zIndex": 500,
+        "scale": 1.25,
+        "offsets": [-200, -120],
+        "looped": true,
+        "loopFrameLabel": "loop"
+      }
+    ],
+    "loss": [
+      {
+        "renderType": "animateatlas",
+        "assetPath": "shared:resultScreen/results-pico-remnants/resultsSHIT",
+        "zIndex": 500,
+        "offsets": [-50, 60],
+        "loopFrame": 0
+      }
+    ]
+  }
+}

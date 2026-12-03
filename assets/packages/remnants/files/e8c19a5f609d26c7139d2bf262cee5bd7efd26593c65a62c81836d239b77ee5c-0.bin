@@ -1,0 +1,253 @@
+package funkin.remnants.songs;
+
+import flixel.addons.display.FlxBackdrop;
+
+class LitUpRemnantsMixSong extends Song
+{
+  var mist0:FlxBackdrop;
+  var mist1:FlxBackdrop;
+  var mist2:FlxBackdrop;
+  var mist3:FlxBackdrop;
+  var mist4:FlxBackdrop;
+  var mist5:FlxBackdrop;
+  var mist6:FlxBackdrop;
+
+  var sequence:SongSequence;
+  var fart:FunkinSound;
+
+  public function new()
+  {
+    super('lit-up',
+      {
+        variation: 'remnants'
+      });
+  }
+
+  public override function isSongNew(currentDifficulty:String, currentVariation:String):Bool
+  {
+    if (currentVariation == 'remnants') return !Save.instance.hasBeatenSong(this.id, null, this.variation);
+    return false;
+  }
+
+  public override function listAltInstrumentalIds(difficultyId:String, variationId:String):Array<String>
+  {
+    var results:Array<String> = super.listAltInstrumentalIds(difficultyId, variationId);
+    var hasBeatenRemnantsMix = Save.instance.hasBeatenSong(this.id, null, this.variation);
+
+    if (difficultyId == 'easy' || difficultyId == 'normal' || difficultyId == 'hard')
+    {
+      var hasBeatenDefault = Save.instance.hasBeatenSong(this.id, null, null);
+      if (!hasBeatenDefault) results = [for (id in results) if (id != '') id];
+
+      var hasBeatenPicoMix = Save.instance.hasBeatenSong(this.id, null, 'pico');
+      if (!hasBeatenPicoMix) results = [for (id in results) if (id != 'pico') id];
+    }
+
+    if (hasBeatenRemnantsMix) return results;
+  }
+
+  function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+
+    outro = false;
+
+    if (RemnantsOptions.getPerformanceOption()) return;
+
+    mist0 = new FlxBackdrop(Paths.image('stages/mistMid'), 0x01);
+    mist0.setPosition(-650, -500);
+    mist0.scrollFactor.set(1.1, 1.1);
+    mist0.zIndex = 5001;
+    mist0.velocity.x = -400;
+    mist0.scale.set(3.5, 3.5);
+
+    mist1 = new FlxBackdrop(Paths.image('stages/mistMid'), 0x01);
+    mist1.setPosition(-650, 1300);
+    mist1.scrollFactor.set(1.1, 1.1);
+    mist1.zIndex = 5001;
+    mist1.angle = 180;
+    mist1.velocity.x = 270;
+    mist1.scale.set(3.5, 3.5);
+
+    mist2 = new FlxBackdrop(Paths.image('stages/mistBack'), 0x01);
+    mist2.setPosition(-650, -1000);
+    mist2.scrollFactor.set(1.2, 1.2);
+    mist2.zIndex = 5000;
+    mist2.velocity.x = -210;
+    mist2.scale.set(5, 5);
+
+    mist3 = new FlxBackdrop(Paths.image('stages/mistMid'), 0x01);
+    mist3.setPosition(-650, -300);
+    mist3.scrollFactor.set(0.8, 0.8);
+    mist3.zIndex = 3000;
+    mist3.velocity.x = 90;
+    mist3.scale.set(3, 3);
+
+    mist4 = new FlxBackdrop(Paths.image('stages/mistBack'), 0x01);
+    mist4.setPosition(-650, 500);
+    mist4.scrollFactor.set(0.6, 0.6);
+    mist4.zIndex = 4900;
+    mist4.angle = 180;
+    mist4.velocity.x = 130;
+    mist4.scale.set(2.5, 2.5);
+
+    mist5 = new FlxBackdrop(Paths.image('stages/mistMid'), 0x01);
+    mist5.setPosition(-650, -100);
+    mist5.scrollFactor.set(0.2, 0.2);
+    mist5.zIndex = 2000;
+    mist5.angle = 180;
+    mist5.velocity.x = 120;
+    mist5.scale.set(2, 2);
+
+    mist6 = new FlxBackdrop(Paths.image('stages/mistMid'), 0x01);
+    mist6.setPosition(-650, 1100);
+    mist6.scrollFactor.set(1.1, 1.1);
+    mist6.zIndex = 6000;
+    mist6.angle = 180;
+    mist6.velocity.x = -400;
+    mist6.scale.set(3, 3);
+
+    for (i in 0...7)
+    {
+      scriptGet('mist$i').blend = 0;
+      scriptGet('mist$i').alpha = 0.0001;
+      scriptGet('mist$i').color = 0xFF5C5C5C;
+      PlayState.instance.currentStage.add(scriptGet('mist$i'));
+    }
+
+    PlayState.instance.currentStage.refresh(); // Apply z-index.
+
+    fart = FunkinSound.load(Paths.sound('gameplay/secret/fart'), 1);
+  }
+
+  function misty(?alpha:Float, ?duration:Float)
+  {
+    if (RemnantsOptions.getPerformanceOption()) return;
+
+    if (mist0 == null) return;
+    if (duration == null) duration = 1;
+
+    // Prevent new tweens from being overridden
+    for (i in 0...7)
+    {
+      FlxTween.cancelTweensOf(scriptGet('mist$i'));
+    }
+
+    FlxTween.tween(mist0, {alpha: alpha}, duration);
+    FlxTween.tween(mist1, {alpha: alpha - 0.1}, duration);
+    FlxTween.tween(mist2, {alpha: alpha}, duration);
+    FlxTween.tween(mist3, {alpha: alpha - 0.5}, duration);
+    FlxTween.tween(mist4, {alpha: alpha - 0.5}, duration);
+    FlxTween.tween(mist5, {alpha: alpha - 0.5}, duration);
+    FlxTween.tween(mist6, {alpha: alpha}, duration);
+  }
+
+  var outro:Bool = false;
+
+  function onSongRetry(event:ScriptEvent)
+  {
+    super.onSongRetry(event);
+
+    fart.stop();
+
+    if (!RemnantsOptions.getPerformanceOption() && mist0?.alpha > 0) misty(0.0001, 1);
+
+    // Reset camera if you restart the song during the ending zoom
+    if (outro)
+    {
+      PlayState.instance.tweenCameraToPosition(1415, 926, 0);
+      outro = false;
+    }
+  }
+
+  function onGameOver(event:ScriptEvent):Void
+  {
+    super.onGameOver(event);
+    sequence?.destroy();
+
+    if (!RemnantsOptions.getPerformanceOption() && mist0?.alpha > 0) misty(0.0001, 0);
+  }
+
+  function onPause(event:ScriptEvent):Void
+  {
+    super.onPause(event);
+
+    if (RemnantsOptions.getPerformanceOption()) return;
+
+    for (i in 0...7)
+    {
+      FlxTweenUtil.pauseTweensOf(scriptGet('mist$i'));
+    }
+  }
+
+  function onResume(event:ScriptEvent):Void
+  {
+    super.onResume(event);
+
+    if (RemnantsOptions.getPerformanceOption()) return;
+
+    for (i in 0...7)
+    {
+      FlxTweenUtil.resumeTweensOf(scriptGet('mist$i'));
+    }
+  }
+
+  function onSongLoaded(event:SongLoadScriptEvent)
+  {
+    sequence?.destroy();
+
+    var sequenceData = [
+      {
+        time: Conductor.instance.getBeatTimeInMs(323) / 1000,
+        callback: () -> {
+          outro = true;
+        }
+      }
+    ];
+
+    if (!RemnantsOptions.getPerformanceOption())
+    {
+      sequenceData.push(
+        {
+          time: Conductor.instance.getBeatTimeInMs(96) / 1000,
+          callback: () -> {
+            misty(0.7, 3);
+
+            /* // Uncomment this to enable the best Remnants Chance B)
+              if (FlxG.random.bool(0.67))
+              {
+                mist0.color = 0xFF748500;
+                mist1.color = 0xFF748500;
+                mist2.color = 0xFF748500;
+                mist3.color = 0xFF748500;
+                mist4.color = 0xFF748500;
+                mist5.color = 0xFF748500;
+                mist6.color = 0xFF748500;
+
+                fart.play();
+                FunkinSound.playOnce(Paths.sound('gameplay/secret/secret', 'shared'), 1);
+              }
+             */
+          }
+        });
+
+      sequenceData.push(
+        {
+          time: Conductor.instance.getBeatTimeInMs(160) / 1000,
+          callback: () -> {
+            misty(0.0001, 3);
+          }
+        });
+    }
+
+    sequence = new SongSequence(sequenceData);
+    sequence.startTime = 0;
+  }
+
+  function onDestroy(event:ScriptEvent):Void
+  {
+    super.onDestroy(event);
+
+    sequence?.destroy();
+  }
+}

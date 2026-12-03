@@ -1,0 +1,84 @@
+{
+  "props": [
+    {
+      "danceEvery": 0,
+      "zIndex": 400,
+      "position": [-1100, -600],
+      "scale": [1, 1],
+      "animType": "sparrow",
+      "name": "stageSketchLight",
+      "blend": "add",
+      "isPixel": false,
+      "assetPath": "stages/sketchRemnants/erect/StageLightErect",
+      "scroll": [0.975, 0.975],
+      "animations": []
+    },
+    {
+      "danceEvery": 0,
+      "zIndex": 3,
+      "position": [-1100, -600],
+      "scale": [1, 1],
+      "animType": "sparrow",
+      "name": "stageSketch",
+      "isPixel": false,
+      "assetPath": "stages/sketchRemnants/erect/StageErect",
+      "scroll": [0.975, 0.975],
+      "animations": []
+    },
+    {
+      "zIndex": 2,
+      "danceEvery": 0,
+      "position": [-1100, -600],
+      "scale": [1, 1],
+      "name": "Audience",
+      "animType": "sparrow",
+      "isPixel": false,
+      "startingAnimation": "audience idle",
+      "scroll": [0.9, 0.9],
+      "assetPath": "stages/sketchRemnants/erect/Audience",
+      "animations": [
+        {
+          "offsets": [0, 0],
+          "flipY": false,
+          "frameRate": 2,
+          "prefix": "audience idle",
+          "name": "audience idle",
+          "looped": true,
+          "flipX": false
+        }
+      ]
+    },
+    {
+      "danceEvery": 0,
+      "zIndex": 1,
+      "position": [-1100, -600],
+      "scale": [1, 1],
+      "animType": "sparrow",
+      "name": "stageSketchBack",
+      "isPixel": false,
+      "assetPath": "stages/sketchRemnants/erect/StageBackErect",
+      "scroll": [0.975, 0.975],
+      "animations": []
+    }
+  ],
+  "cameraZoom": 0.725,
+  "version": "1.0.0",
+  "characters": {
+    "bf": {
+      "zIndex": 300,
+      "position": [1089.5, 885],
+      "cameraOffsets": [-100, -100]
+    },
+    "dad": {
+      "zIndex": 200,
+      "position": [135, 885],
+      "cameraOffsets": [150, -100]
+    },
+    "gf": {
+      "zIndex": 100,
+      "cameraOffsets": [0, 0],
+      "position": [591.5, 747]
+    }
+  },
+  "name": "Sketch Stage [Erect]"
+}

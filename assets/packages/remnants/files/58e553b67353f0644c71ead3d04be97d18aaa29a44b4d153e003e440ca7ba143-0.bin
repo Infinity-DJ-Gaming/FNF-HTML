@@ -1,0 +1,19 @@
+package funkin.remnants.stages.props;
+
+// a unique object for santa getting KILLED
+class DadShootsSpriteRemnants extends FunkinSprite
+{
+  public function new(x:Float, y:Float)
+  {
+    super(x, y);
+    loadTextureAtlas("remnants/parents_shoot_assets", "week5",
+      {
+        applyStageMatrix: true // honestly too lazy to redo positions...
+      });
+  }
+
+  public function playCutscene():Void
+  {
+    this.anim.play("parents whole scene", true);
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "version": "2.2.8",
+  "songName": "Satin Panties (Remnants Mix)",
+  "artist": "DagaiTai",
+  "charter": "Plush + Sammy The Goog",
+  "offsets": {},
+  "playData": {
+    "difficulties": ["easy", "normal", "hard"],
+    "characters": {
+      "player": "bf-remnants-car",
+      "girlfriend": "gf-remnants-car",
+      "opponent": "mom-remnants-car",
+      "instrumental": "remnants",
+      "opponentVocals": ["mom-remnants-car"],
+      "playerVocals": ["bf-remnants-car"]
+    },
+    "stage": "limoRideRemnants",
+    "noteStyle": "funkin",
+    "ratings": {
+      "easy": 2,
+      "normal": 4,
+      "hard": 5
+    },
+    "album": "remnants",
+    "stickerPack": "remnants-default",
+    "previewStart": 0.694234734390059,
+    "previewEnd": 0.857602580352308
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.7",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 112,
+      "bt": [4, 4, 4, 4]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+package funkin.remnants.songs;
+
+class PhillyNiceRemnantsMixSong extends Song
+{
+  public function new()
+  {
+    super('philly-nice',
+      {
+        variation: 'remnants'
+      });
+  }
+
+  public override function isSongNew(currentDifficulty:String, currentVariation:String):Bool
+  {
+    if (currentVariation == 'remnants') return !Save.instance.hasBeatenSong(this.id, null, this.variation);
+    return false;
+  }
+
+  public override function listAltInstrumentalIds(difficultyId:String, variationId:String):Array<String>
+  {
+    var results:Array<String> = super.listAltInstrumentalIds(difficultyId, variationId);
+    var hasBeatenRemnantsMix = Save.instance.hasBeatenSong(this.id, null, this.variation);
+
+    if (difficultyId == 'easy' || difficultyId == 'normal' || difficultyId == 'hard')
+    {
+      var hasBeatenDefault = Save.instance.hasBeatenSong(this.id, null, null);
+      if (!hasBeatenDefault) results = [for (id in results) if (id != '') id];
+
+      /* // TODO: Should add a offset for this alt inst but idk how to merge that so someone else gotta do it :p
+        var hasBeatenErect = Save.instance.hasBeatenSong(this.id, ['erect', 'nightmare'],
+          null);
+        if (!hasBeatenErect) results = [for (id in results) if (id != 'erect') id];
+       */
+
+      var hasBeatenOwenMix = Save.instance.hasBeatenSong(this.id, null, 'owenthemc');
+      if (!hasBeatenOwenMix) results = [for (id in results) if (id != 'owenthemc') id];
+    }
+
+    if (hasBeatenRemnantsMix) return results;
+  }
+}

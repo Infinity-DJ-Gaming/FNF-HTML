@@ -1,0 +1,37 @@
+{
+  "version": "2.2.8",
+  "songName": "Winter Horrorland (Remnants Mix)",
+  "artist": "PrinceLOLZ (ft. GENZU & yusxki)",
+  "charter": "RhysRJJ",
+  "offsets": {},
+  "playData": {
+    "difficulties": ["easy", "normal", "hard"],
+    "characters": {
+      "player": "bf-remnants-christmas",
+      "girlfriend": "gf-remnants-christmas",
+      "opponent": "monster-remnants-christmas",
+      "instrumental": "remnants",
+      "opponentVocals": ["monster-remnants-christmas"],
+      "playerVocals": ["bf-remnants-christmas"]
+    },
+    "stage": "mallEvilRemnants",
+    "noteStyle": "funkin",
+    "ratings": {
+      "easy": 4,
+      "normal": 6,
+      "hard": 7
+    },
+    "album": "remnants",
+    "stickerPack": "remnants-default",
+    "previewEnd": 0.266504697925625
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.7",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 160,
+      "bt": [4, 4, 4, 4]
+    }
+  ]
+}

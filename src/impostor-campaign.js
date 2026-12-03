@@ -1,5 +1,5 @@
-import {clamp} from './core.js?v=52a31721d8bc6d';
-import {eventEase} from './song-events.js?v=52a31721d8bc6d';
+import {clamp} from './core.js?v=8ecd9fa1d4a9fb';
+import {eventEase} from './song-events.js?v=8ecd9fa1d4a9fb';
 
 export const isDefeat=choice=>choice?.baseSong==='defeat'&&choice?.source==='impostor-week4';
 export const changeComboLimit=(current,delta)=>(Math.round(current)+Math.round(delta)+6)%6;

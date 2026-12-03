@@ -1,0 +1,185 @@
+{
+  "version": "1.0.0",
+  "name": "Remnants Darnell",
+  "renderType": "animateatlas",
+  "offsets": [29, 51],
+  "cameraOffsets": [-29, 89.5],
+  "danceEvery": 1,
+  "applyStageMatrix": false,
+  "scale": 1,
+  "flipX": false,
+  "startingAnimation": "idle",
+  "isPixel": false,
+  "singTime": 8,
+  "healthIcon": {
+    "isPixel": false,
+    "offsets": [0, 0],
+    "scale": 1,
+    "id": "darnell-remnants",
+    "flipX": false
+  },
+  "assetPath": "shared:characters/darnell-remnants",
+  "atlasSettings": {
+    "applyStageMatrix": false,
+    "useRenderTexture": false,
+    "filterQuality": 1,
+    "cacheOnLoad": false,
+    "swfMode": true
+  },
+  "animations": [
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Idle",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "idle"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Pose Left",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singLEFT"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Left Flame Loop",
+      "animType": "framelabel",
+      "flipX": false,
+      "name": "singLEFT-hold",
+      "looped": true
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Pose Down",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singDOWN"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Down Flame Loop",
+      "animType": "framelabel",
+      "flipX": false,
+      "name": "singDOWN-hold",
+      "looped": true
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Pose Up",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singUP"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Up Flame Loop",
+      "animType": "framelabel",
+      "flipX": false,
+      "name": "singUP-hold",
+      "looped": true
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Pose Right",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singRIGHT"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Right Flame Loop",
+      "animType": "framelabel",
+      "flipX": false,
+      "name": "singRIGHT-hold",
+      "looped": true
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Laugh",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "laugh"
+    },
+    {
+      "offsets": [0, 0],
+      "prefix": "Laugh",
+      "frameIndices": [
+        1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5, 6,
+        1, 2, 3, 4, 5, 6
+      ],
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "laughCutscene",
+      "flipY": false,
+      "frameRate": 24
+    },
+    {
+      "flipY": false,
+      "offsets": [11, 11],
+      "frameRate": 24,
+      "prefix": "Light Can",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "lightCan"
+    },
+    {
+      "flipY": false,
+      "offsets": [6, 6],
+      "frameRate": 24,
+      "prefix": "Kick Up",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "kickCan"
+    },
+    {
+      "flipY": false,
+      "offsets": [22, 12],
+      "frameRate": 24,
+      "prefix": "Knee Forward",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "kneeCan"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Gets Pissed",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "pissed"
+    }
+  ]
+}

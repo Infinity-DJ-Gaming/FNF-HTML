@@ -1,0 +1,114 @@
+{
+  "version": "1.0.0",
+  "name": "Boyfriend (Normal Glitcher)",
+  "renderType": "multisparrow",
+  "assetPath": "characters/glitcherbf",
+  "flipX": true,
+  "singTime": 8.0,
+  "healthIcon": {
+    "id": "bf"
+  },
+  "death": {
+    "cameraOffsets": [25, -125]
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "BF idle dance",
+      "offsets": [-5, 0]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "BF NOTE LEFT0",
+      "offsets": [5, -6]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "BF NOTE DOWN0",
+      "offsets": [-17, -50]
+    },
+    {
+      "name": "singUP",
+      "prefix": "BF NOTE UP0",
+      "offsets": [-45, 27]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "BF NOTE RIGHT0",
+      "offsets": [-51, -7]
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "BF NOTE LEFT MISS",
+      "offsets": [4, 20]
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "BF NOTE DOWN MISS",
+      "offsets": [-19, -19]
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "BF NOTE UP MISS",
+      "offsets": [-42, 30]
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "BF NOTE RIGHT MISS",
+      "offsets": [-47, 21]
+    },
+    {
+      "name": "firstDeath",
+      "prefix": "BF dies",
+      "offsets": [20, 5]
+    },
+    {
+      "name": "deathLoop",
+      "prefix": "BF Dead Loop",
+      "looped": true,
+      "offsets": [20, -1]
+    },
+    {
+      "name": "deathConfirm",
+      "prefix": "BF Dead confirm",
+      "offsets": [20, 63]
+    },
+    {
+      "atlasSettings": {
+        "swfMode": false,
+        "useRenderTexture": true,
+        "uniqueInCache": true
+      },
+      "renderType": "animateatlas",
+      "assetPath": "shared:characters/bf-remnants/death",
+      "name": "firstDeath-remnants",
+      "prefix": "Death Intro",
+      "offsets": [32, 162]
+    },
+    {
+      "atlasSettings": {
+        "swfMode": false,
+        "useRenderTexture": true,
+        "uniqueInCache": true
+      },
+      "renderType": "animateatlas",
+      "assetPath": "shared:characters/bf-remnants/death",
+      "name": "deathLoop-remnants",
+      "prefix": "Death Loop",
+      "looped": true,
+      "offsets": [32, 162]
+    },
+    {
+      "atlasSettings": {
+        "swfMode": false,
+        "useRenderTexture": true,
+        "uniqueInCache": true
+      },
+      "renderType": "animateatlas",
+      "assetPath": "shared:characters/bf-remnants/death",
+      "name": "deathConfirm-remnants",
+      "prefix": "Death Confirm",
+      "offsets": [32, 162]
+    }
+  ]
+}

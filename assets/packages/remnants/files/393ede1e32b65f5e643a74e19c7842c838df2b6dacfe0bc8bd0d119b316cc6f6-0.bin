@@ -1,0 +1,74 @@
+{
+  "version": "1.0.0",
+  "name": "Remnants Luis (Remnants Dad Grieving)",
+  "renderType": "multianimateatlas",
+  "assetPath": "shared:characters/dad-remnants",
+  "singTime": 8.0,
+  "death": {
+    "cameraOffsets": [50, -100],
+    "cameraZoom": 1.6
+  },
+  "atlasSettings": {
+    "useRenderTexture": true
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "Idle Divorced"
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "Left Divorced"
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Down Divorced"
+    },
+    {
+      "name": "singUP",
+      "prefix": "Up Divorced"
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Right Divorced"
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "Left Divorced Miss"
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "Down Divorced Miss"
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "Up Divorced Miss"
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "Right Divorced Miss"
+    },
+    {
+      "name": "firstDeath",
+      "assetPath": "shared:characters/luis-remnants-death",
+      "prefix": "Start",
+      "flipX": true,
+      "offsets": [-180, 0]
+    },
+    {
+      "name": "deathLoop",
+      "assetPath": "shared:characters/luis-remnants-death",
+      "prefix": "Loop",
+      "looped": true,
+      "flipX": true,
+      "offsets": [-180, 0]
+    },
+    {
+      "name": "deathConfirm",
+      "assetPath": "shared:characters/luis-remnants-death",
+      "prefix": "End",
+      "flipX": true,
+      "offsets": [-180, 0]
+    }
+  ]
+}

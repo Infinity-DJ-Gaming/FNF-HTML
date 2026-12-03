@@ -1,0 +1,267 @@
+package funkin.remnants.events.handlers;
+
+// Event made by TechnikTil for Funkin' Remnants
+import funkin.play.event.SongEvent;
+import funkin.util.ReflectUtil;
+import openfl.filters.ColorMatrixFilter;
+
+class RemnantsOverlayHandler extends Module
+{
+  public var restartTween:Bool = false;
+
+  public var overlay:FunkinSprite;
+  public var fadeTween:FlxTween;
+
+  var isRetro:Bool = false;
+
+  var firstEvent:SongEventData;
+
+  public function new()
+  {
+    super('RemnantsOverlayHandler');
+  }
+
+  public function create():Void
+  {
+    if (PlayState.instance.isMinimalMode) return;
+
+    overlay?.destroy();
+    fadeTween?.cancel();
+
+    overlay = new FunkinSprite();
+    overlay.makeSolidColor(FlxG.width * 1.2, FlxG.height * 1.2, 0xFFFFFFFF);
+    overlay.screenCenter();
+    overlay.cameras = [PlayState.instance.camCutscene];
+    overlay.alpha = 0;
+    overlay.zIndex = -100;
+    PlayState.instance.add(overlay);
+
+    if (firstEvent != null)
+    {
+      var startAlpha:Float = firstEvent.getFloat('startOpacity') ?? 0;
+
+      var white:Bool = firstEvent.getBool("white") ?? false;
+      var hud:Bool = firstEvent.getBool("hud") ?? true;
+      isRetro = firstEvent.getBool("retro") ?? false;
+
+      overlay.color = white ? 0xFFFFFFFF : 0xFF000000;
+      overlay.cameras = [hud ? PlayState.instance.camCutscene : PlayState.instance.camHUD];
+      overlay.alpha = startAlpha;
+    }
+
+    var oldAlpha:Float = overlay.alpha;
+    overlay.alpha = 0;
+    setOverlayAlpha(oldAlpha);
+
+    PlayState.instance.refresh();
+  }
+
+  override public function onStateChangeEnd(event:StateChangeScriptEvent):Void
+  {
+    super.onStateChangeEnd(event);
+    if (Std.isOfType(event.targetState, PlayState)) create();
+  }
+
+  override public function onSubStateOpenEnd(event:SubStateScriptEvent):Void
+  {
+    super.onSubStateOpenEnd(event);
+    if (Std.isOfType(event.targetState, PlayState)) create();
+  }
+
+  override public function onSongLoaded(event:SongLoadScriptEvent):Void
+  {
+    super.onSongLoaded(event);
+    if (PlayState.instance?.isMinimalMode) return;
+
+    var overlayEvents:Array<SongEventData> = event.events.filter((event:SongEventData) -> {
+      return event.eventKind == 'RemnantsOverlay';
+    });
+
+    firstEvent = null;
+
+    while (overlayEvents.length > 0)
+    {
+      var event:SongEventData = overlayEvents.shift();
+      if (event.time <= 0)
+      {
+        firstEvent = event;
+        break;
+      }
+    }
+  }
+
+  override public function onSongRetry(event:ScriptEvent):Void
+  {
+    super.onSongRetry(event);
+
+    if (overlay == null || PlayState.instance?.isMinimalMode) return;
+
+    var targetColor:Int = overlay.color;
+    var targetAlpha:Float = 0;
+    var targetCamera:FlxCamera = PlayState.instance?.camCutscene;
+
+    var retroSteps:Float = 5;
+
+    if (firstEvent != null && (PlayState.instance?.startTimestamp ?? 1) <= 0)
+    {
+      var white:Bool = firstEvent.getBool("white") ?? false;
+      var hud:Bool = firstEvent.getBool("hud") ?? true;
+
+      isRetro = firstEvent.getBool("retro") ?? false;
+      retroSteps = firstEvent.getFloat("retroSteps") ?? 5;
+
+      targetAlpha = firstEvent.getFloat('startOpacity') ?? 0;
+      targetColor = white ? 0xFFFFFFFF : 0xFF000000;
+
+      if (!hud) targetCamera = PlayState.instance?.camHUD;
+    }
+
+    var currentAlpha:Float = overlay.alpha;
+
+    overlay.cameras = [targetCamera];
+    overlay.color = targetColor;
+
+    fadeTween?.update(FlxG.sound.music?.length ?? 0); // Not the max, but it works.
+    fadeTween?.manager?.update(0);
+
+    if (restartTween)
+    {
+      var editedEase:Float->Float = (value:Float) -> {
+        var easeVal:Float = FlxEase.expoIn(value);
+        if (isRetro) easeVal = Math.floor(easeVal * retroSteps) / retroSteps;
+
+        return easeVal;
+      };
+
+      fadeTween = FlxTween.num(currentAlpha, targetAlpha, 0.5,
+        {
+          ease: editedEase
+        }, setOverlayAlpha);
+    }
+    else
+    {
+      setOverlayAlpha(targetAlpha);
+    }
+
+    restartTween = true;
+  }
+
+  override public function onSongEvent(event:SongEventScriptEvent):Void
+  {
+    var data:SongEventData = event.eventData;
+    super.onSongEvent(event);
+
+    if (data.eventKind != 'RemnantsOverlay' || PlayState.instance?.isMinimalMode) return;
+
+    var startAlpha:Float = data.getFloat('startOpacity') ?? 0;
+    var endAlpha:Float = data.getFloat('endOpacity') ?? 1;
+
+    isRetro = data.getBool("retro") ?? false;
+    var retroSteps:Float = data.getFloat("retroSteps") ?? 5;
+
+    var white:Bool = data.getBool("white") ?? false;
+    var hud:Bool = data.getBool("hud") ?? true;
+    restartTween = data.getBool("restartTween") ?? true;
+
+    var duration:Float = data.getFloat('duration') ?? 4;
+    var ease:String = data.getString('ease') ?? 'linear';
+
+    var easeDir:String = data.getString('easeDir') ?? SongEvent.DEFAULT_EASE_DIR;
+    if (SongEvent.EASE_TYPE_DIR_REGEX.match(ease) || ease == "linear") easeDir = "";
+
+    var easeFunctionName:String = ease + easeDir;
+    var easeFunction:Float->Float = ReflectUtil.getAnonymousField(FlxEase, easeFunctionName);
+    if (easeFunction == null) throw easeFunctionName + " doesn't exist!";
+
+    var editedEase:Float->Float = (value:Float) -> {
+      var easeVal:Float = easeFunction(value);
+      if (isRetro) easeVal = Math.floor(easeVal * retroSteps) / retroSteps;
+
+      return easeVal;
+    };
+
+    var durSeconds:Float = Conductor.instance.stepLengthMs * duration / 1000;
+
+    fadeTween?.cancel();
+
+    fadeTween = FlxTween.num(startAlpha, endAlpha, durSeconds,
+      {
+        ease: editedEase,
+        onComplete: (_) -> {
+          fadeTween = null;
+        }
+      }, setOverlayAlpha);
+
+    overlay?.color = white ? 0xFFFFFFFF : 0xFF000000;
+    trace(hud);
+    overlay?.cameras = [hud ? PlayState.instance.camCutscene : PlayState.instance.camHUD];
+  }
+
+  var colorMatrixFilter:ColorMatrixFilter;
+
+  public function setOverlayAlpha(value:Float):Void
+  {
+    if (overlay == null || overlay.alpha == value) return;
+    overlay.alpha = value;
+
+    overlay.visible = !isRetro;
+
+    if (isRetro)
+    {
+      for (i in FlxG.cameras.list)
+        i?.filters?.remove(colorMatrixFilter);
+
+      if ([1, 0].contains(value))
+      {
+        overlay.visible = true;
+        return;
+      }
+
+      var targetCameras:Array<FlxCamera> = [PlayState.instance.camGame];
+      if (overlay.camera == PlayState.instance.camCutscene) targetCameras.push(PlayState.instance.camHUD);
+
+      var white:Bool = overlay.color == 0xFFFFFFFF;
+      var matrixTarget:Float = white ? 255 : -255;
+
+      var matrix:Array<Float> = [
+        1, 0, 0, 0, value * matrixTarget,
+        0, 1, 0, 0, value * matrixTarget,
+        0, 0, 1, 0, value * matrixTarget,
+        0, 0, 0, 1,                    0
+      ];
+      colorMatrixFilter = new ColorMatrixFilter(matrix);
+
+      for (i in targetCameras)
+      {
+        if (i?.filters == null) i?.filters = [];
+        i?.filters?.push(colorMatrixFilter);
+        i?.filtersEnabled = true;
+      }
+    }
+  }
+
+  override public function onGameOver(event:ScriptEvent):Void
+  {
+    super.onGameOver(event);
+    restartTween = false;
+  }
+
+  override public function onPause(event:PauseScriptEvent):Void
+  {
+    fadeTween?.active = false;
+    super.onPause(event);
+  }
+
+  override public function onResume(event:PauseScriptEvent):Void
+  {
+    fadeTween?.active = true;
+    super.onResume(event);
+  }
+
+  override public function onDestroy(event:ScriptEvent):Void
+  {
+    fadeTween?.cancel();
+    firstEvent = null;
+    super.onDestroy(event);
+  }
+}

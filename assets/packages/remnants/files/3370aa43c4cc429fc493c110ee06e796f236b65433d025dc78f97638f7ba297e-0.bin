@@ -1,0 +1,38 @@
+{
+  "version": "2.2.8",
+  "songName": "DadBattle (Remnants Mix)",
+  "artist": "The Funkin' Remnants Crew (ft. fishgarden)",
+  "charter": "Plush + Sammy The Goog",
+  "offsets": {},
+  "playData": {
+    "difficulties": ["easy", "normal", "hard"],
+    "characters": {
+      "player": "bf-remnants",
+      "girlfriend": "gf-remnants",
+      "opponent": "dad-remnants",
+      "instrumental": "remnants",
+      "opponentVocals": ["dad-remnants"],
+      "playerVocals": ["bf-remnants"]
+    },
+    "stage": "mainStageRemnants",
+    "noteStyle": "funkin",
+    "ratings": {
+      "easy": 2,
+      "normal": 3,
+      "hard": 4
+    },
+    "album": "remnants",
+    "stickerPack": "remnants-default",
+    "previewStart": 0.632907366049801,
+    "previewEnd": 0.835432322520231
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.7",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 160,
+      "bt": [4, 4, 4, 4]
+    }
+  ]
+}

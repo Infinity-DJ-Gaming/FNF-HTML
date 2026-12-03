@@ -1,0 +1,169 @@
+package funkin.remnants.songs;
+
+import funkin.effects.RetroCameraFade;
+import flixel.FlxSprite;
+
+class SenpaiRemnantsMixSong extends Song
+{
+  var bgSprite:FunkinSprite;
+  var hasPlayedDialogue:Bool;
+
+  public function new()
+  {
+    super('senpai',
+      {
+        variation: 'remnants'
+      });
+  }
+
+  public override function isSongNew(currentDifficulty:String, currentVariation:String):Bool
+  {
+    if (currentVariation == 'remnants') return !Save.instance.hasBeatenSong(this.id, null, this.variation);
+    return false;
+  }
+
+  public override function listAltInstrumentalIds(difficultyId:String, variationId:String):Array<String>
+  {
+    var results:Array<String> = super.listAltInstrumentalIds(difficultyId, variationId);
+    var hasBeatenRemnantsMix = Save.instance.hasBeatenSong(this.id, null, this.variation);
+
+    if (difficultyId == 'easy' || difficultyId == 'normal' || difficultyId == 'hard')
+    {
+      var hasBeatenDefault = Save.instance.hasBeatenSong(this.id, null, null);
+      if (!hasBeatenDefault) results = [for (id in results) if (id != '') id];
+
+      var hasBeatenPicoMix = Save.instance.hasBeatenSong(this.id, null, 'pico');
+      if (!hasBeatenPicoMix) results = [for (id in results) if (id != 'pico') id];
+    }
+
+    if (hasBeatenRemnantsMix) return results;
+  }
+
+  public override function onCountdownStart(event:CountdownScriptEvent):Void
+  {
+    super.onCountdownStart(event);
+
+    // Skip the cutscene if we're playtesting in the Chart Editor.
+    if (PlayState.instance.isChartingMode && !hasPlayedDialogue) hasPlayedDialogue = true;
+    if (!hasPlayedDialogue)
+    {
+      trace('Pausing countdown to play dialogue.');
+
+      if (bgSprite == null)
+      {
+        bgSprite = new FunkinSprite(0, 0);
+        bgSprite.makeSolidColor(2000, 2500, 0xFF000000);
+        bgSprite.cameras = [PlayState.instance.camCutscene];
+        bgSprite.zIndex = -10000;
+        PlayState.instance.add(bgSprite);
+        PlayState.instance.refresh();
+      }
+
+      hasPlayedDialogue = true;
+
+      event.cancel(); // CANCEL THE COUNTDOWN!
+      transitionToDialogue();
+    }
+    else if (PlayState.instance.camHUD.alpha < 1) FlxTween.tween(PlayState.instance.camHUD, {alpha: 1}, 0.8);
+  }
+
+  function transitionToDialogue()
+  {
+    trace('Transitioning to dialogue.');
+
+    PlayState.instance.disableKeys = true;
+
+    PlayState.instance.camHUD.visible = false;
+    PlayState.instance.camCutscene.visible = true;
+
+    var black:FlxSprite = new FunkinSprite(-20, -20).makeSolidColor(FlxG.width * 1.5, FlxG.height * 1.5, 0xFF000000);
+    black.cameras = [PlayState.instance.camCutscene];
+    black.zIndex = 1000000;
+    PlayState.instance.add(black);
+
+    black.alpha = 1.0;
+
+    if (bgSprite != null)
+    {
+      FlxTween.tween(bgSprite, {alpha: 0}, 1, {startDelay: 0.5}, function() {
+        bgSprite.visible = false;
+      });
+    }
+
+    var tweenFunction = function(x) {
+      var xSnapped = Math.floor(x * 8) / 8;
+    };
+
+    new FlxTimer().start(0.25, _ -> {
+      PlayState.instance.remove(black);
+      RetroCameraFade.fadeBlack(PlayState.instance.camGame, 12, 2);
+    });
+
+    FlxTween.num(0.0, 1.0, 2.0,
+      {
+        ease: FlxEase.linear,
+        startDelay: 0.25,
+        onComplete: function(input) {
+          startDialogue();
+        }
+      }, tweenFunction);
+  }
+
+  function startDialogue()
+  {
+    var targetDialogue:String = 'senpai-remnants'; // Normal dialogue
+
+    if (RemnantsContentUtil.getChance('bfTerribleMistake'))
+    {
+      // Adds Boyfriend's Terrible Mistake
+      targetDialogue += '-secret';
+    }
+    else if (!Preferences.naughtyness)
+    {
+      // Adds censored dialogue
+      targetDialogue += "-censored";
+    }
+
+    PlayState.instance.disableKeys = false;
+    PlayState.instance.camHUD.alpha = 0;
+    trace('Playing dialogue...');
+    PlayState.instance.startConversation(targetDialogue);
+  }
+
+  /**
+   * Don't replay the cutscene between restarts.
+   */
+  function onSongRetry(event:ScriptEvent)
+  {
+    super.onSongRetry(event);
+
+    hasPlayedDialogue = true;
+  }
+
+  /**
+   * Replay the cutscene after leaving the song.
+   */
+  function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+
+    hasPlayedDialogue = false;
+  }
+
+  public override function onDialogueEnd()
+  {
+    // We may need to wait for the outro to play.
+    PlayState.instance.currentStage.resume();
+    Countdown.performCountdown();
+  }
+
+  function onPause()
+  {
+    FlxTweenUtil.pauseTweensOf(PlayState.instance.camHUD);
+  }
+
+  function onResume()
+  {
+    FlxTweenUtil.resumeTweensOf(PlayState.instance.camHUD);
+  }
+}

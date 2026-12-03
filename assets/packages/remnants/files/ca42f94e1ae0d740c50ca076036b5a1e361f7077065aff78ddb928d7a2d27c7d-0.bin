@@ -1,0 +1,44 @@
+{
+  "version": "2.2.8",
+  "songName": "Roses (Remnants Mix)",
+  "artist": "LunarzNova",
+  "charter": "Sammy The Goog",
+  "offsets": {},
+  "playData": {
+    "difficulties": ["easy", "normal", "hard"],
+    "characters": {
+      "player": "bf-remnants-pixel",
+      "girlfriend": "gf-remnants-pixel",
+      "opponent": "senpai-remnants-angry",
+      "instrumental": "remnants",
+      "opponentVocals": ["senpai-remnants-angry"],
+      "playerVocals": ["bf-remnants-pixel"]
+    },
+    "stage": "schoolRemnants",
+    "noteStyle": "pixel",
+    "ratings": {
+      "easy": 2,
+      "normal": 3,
+      "hard": 6
+    },
+    "album": "remnants",
+    "stickerPack": "remnants-default",
+    "previewStart": 0.358763778854408,
+    "previewEnd": 0.575487954430208
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.7",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 110,
+      "bt": [4, 4, 4, 4]
+    },
+    {
+      "t": 18350,
+      "b": 33.6417,
+      "bpm": 136,
+      "bt": [4, 4, 4, 4]
+    }
+  ]
+}

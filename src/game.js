@@ -1,47 +1,50 @@
-import {renderProfiler} from './render-profiler.js?v=52a31721d8bc6d';
-import {collapseDuplicates,duplicateChoices,VariationSelector} from './duplicate-variations.js?v=52a31721d8bc6d';
-import {SONGS,WEEKS,bpmAt,dancePeriod,DIFFICULTIES,DEFAULT_SETTINGS,HIT_WINDOW,clamp,readJSON,parseChart,beatAt,nearestNote,makeStats,applyHit,applyMiss,accuracy,rank,normalizeSettings,healthAfterOpponentNote} from './core.js?v=52a31721d8bc6d';
-import {builtinTrackOffsets} from './builtin-audio.js?v=52a31721d8bc6d';
-import {songIntro,songOutro,pixelStage,rosesFade} from './story-flow.js?v=52a31721d8bc6d';
-import {ExpandedContent,EXPANDED_BASE,EXPANDED_WEEKS,playerIdentity} from './expanded-content.js?v=52a31721d8bc6d';
-import {ExpandedCutscenes,expandedIntro,expandedOutro,expandedStageIntro,expandedCaptions,scriptedCamera,rollSkyPicoShot,blissfulGreeting} from './expanded-cutscenes.js?v=52a31721d8bc6d';
-import {SkyGallery,expandedImage,expandedJSON,loadExpandedAnimation} from './sky-ui.js?v=52a31721d8bc6d';
-import {expandedNote,drawExpandedRain} from './expanded-gameplay.js?v=52a31721d8bc6d';
-import {PATCH_NOTES} from './patch-notes.js?v=52a31721d8bc6d';
-import {rollSecret} from './sky-effects.js?v=52a31721d8bc6d';
-import {SkyDetails} from './sky-details.js?v=52a31721d8bc6d';
-import {SkyPolish,drawSkyAnimation} from './sky-polish.js?v=52a31721d8bc6d';
-import {actorCameraPoint,nativeChartCamera} from './stage-camera.js?v=52a31721d8bc6d';
-import {officialStageLayout,officialPartnerAnchor,drawOfficialStageFX,officialRequiredSounds,canFire,isOfficialCanNote,stressSkyPartnerX,stressSkyRunner} from './official-polish.js?v=52a31721d8bc6d';
-import {PreferencesMenu,normalizePreferences,bindingFor,noteLaneFor,GamepadPoller,tankmanDeathQuote,naughtyAnimation,skyDeathSounds,ComboFeedback,drawDebugDisplay} from './preferences.js?v=52a31721d8bc6d';
-import {Assets} from './assets.js?v=52a31721d8bc6d';
-import {AudioEngine} from './audio.js?v=52a31721d8bc6d';
-import {ChartEditor} from './editor.js?v=52a31721d8bc6d';
-import {installNativeEditor} from './native-editor.js?v=52a31721d8bc6d';
-import {chartForSixKeys,SIX_DIRECTIONS,partnerDanceFrame,holdProgress,mobileLaneRegion} from './rhythm.js?v=52a31721d8bc6d';
-import {NativeExtras} from './native-extras.js?v=52a31721d8bc6d';
-import {NativeResults,nativeResultRank,nativeCompletion,predictedRank} from './native-results.js?v=52a31721d8bc6d';
-import {StoryIntros} from './story-intros.js?v=52a31721d8bc6d';
-import {PixelUI} from './pixel-ui.js?v=52a31721d8bc6d';
-import {NativeContent} from './native-content.js?v=52a31721d8bc6d';
-import {isSkyRedux,reduxIntro,reduxEnding,reduxStageFrame,reduxProp,reduxStereoPosition} from './sky-redux.js?v=52a31721d8bc6d';
-import {isKapi,isPyoro,kapiIntro,kapiStageProp,kapiPresentation,kapiReceptor,kapiDialogue,kapiPadPosition,noteAnimationFrame} from './kapi.js?v=52a31721d8bc6d';
-import {isImpostorWeek,impostorIntro,createImpostorWeek,updateImpostorEvent,impostorCameraPush,impostorFlash,syncImpostorVideo,closeImpostorVideo,impostorAlpha,impostorProp,impostorActorVisible,impostorGroundPosition,impostorLightAnimations} from './impostor.js?v=52a31721d8bc6d';
-import {isDefeat,changeComboLimit,defeatHealth,campaignEvent,campaignActorAlpha,campaignTwist,campaignProp,campaignActorPosition,campaignSilhouette,campaignSingers,campaignPose,campaignAssets,campaignUnlocked,campaignAutoNote,henryChoice,remoteScreenRect,drawPinkOverlay} from './impostor-campaign.js?v=52a31721d8bc6d';
-import {impostorSkin,impostorPet,restAssets,extraSinger,restEvent,restZoom,restActorOptions,chordTrail,drawChordGhost,drawRestOverlay,drawFinaleHealth,defeatDeathSequence} from './impostor-rest.js?v=52a31721d8bc6d';
-import {ImpostorScreenEffects,impostorHUD,impostorJudgement,stageActorAlpha,drawAnimatedHealthIcon} from './impostor-fidelity.js?v=52a31721d8bc6d';
-import {isBadBunny,bunnyIntro,updateBunny,bunnyProp} from './bad-bunny.js?v=52a31721d8bc6d';
-import {applyExtraEvent,updateExtraEvents,extraCameraTransform,drawExtraOverlay,prepareExtraEventSounds} from './extra-events.js?v=52a31721d8bc6d';
-import {TouchControls} from './touch-controls.js?v=52a31721d8bc6d';
-import {ModernFreeplay} from './modern-freeplay.js?v=52a31721d8bc6d';
-import {CharacterSelect} from './character-select.js?v=52a31721d8bc6d';
-import {SceneTransitions} from './transitions.js?v=52a31721d8bc6d';
-import {updateChartEvents} from './song-events.js?v=52a31721d8bc6d';
-import {drawABot} from './abot.js?v=52a31721d8bc6d';
-import {ModLibrary,ModManager} from './mods.js?v=52a31721d8bc6d';
-import {drawModCharacter,drawModStageProps} from './mod-visuals.js?v=52a31721d8bc6d';
-import {isVamp,createVampGameplay,vampHit,updateVampNotes,vampStageCue,vampSceneActors,vampQuote,vampAtmosphere,vampPose} from './vamp.js?v=52a31721d8bc6d';
-import {isQtRewired,createQtGameplay,dodgeQt,updateQt,closeQtVideo,qtProp,qtScene,qtRequiredArt,qtDancePose,qtPresentation,qtSounds} from './qt-rewired.js?v=52a31721d8bc6d';
+import {BundledMods,openBundledSongs} from './bundled-mods.js?v=8ecd9fa1d4a9fb';
+import {drawPackageStage,drawPackageIcon} from './package-stage.js?v=8ecd9fa1d4a9fb';
+import {modAnimationDuration as packageAnimationDuration} from './package-visuals.js?v=8ecd9fa1d4a9fb';
+import {renderProfiler} from './render-profiler.js?v=8ecd9fa1d4a9fb';
+import {collapseDuplicates,duplicateChoices,VariationSelector} from './duplicate-variations.js?v=8ecd9fa1d4a9fb';
+import {SONGS,WEEKS,bpmAt,dancePeriod,DIFFICULTIES,DEFAULT_SETTINGS,HIT_WINDOW,clamp,readJSON,parseChart,beatAt,nearestNote,makeStats,applyHit,applyMiss,accuracy,rank,normalizeSettings,healthAfterOpponentNote} from './core.js?v=8ecd9fa1d4a9fb';
+import {builtinTrackOffsets} from './builtin-audio.js?v=8ecd9fa1d4a9fb';
+import {songIntro,songOutro,pixelStage,rosesFade} from './story-flow.js?v=8ecd9fa1d4a9fb';
+import {ExpandedContent,EXPANDED_BASE,EXPANDED_WEEKS,playerIdentity} from './expanded-content.js?v=8ecd9fa1d4a9fb';
+import {ExpandedCutscenes,expandedIntro,expandedOutro,expandedStageIntro,expandedCaptions,scriptedCamera,rollSkyPicoShot,blissfulGreeting} from './expanded-cutscenes.js?v=8ecd9fa1d4a9fb';
+import {SkyGallery,expandedImage,expandedJSON,loadExpandedAnimation} from './sky-ui.js?v=8ecd9fa1d4a9fb';
+import {expandedNote,drawExpandedRain} from './expanded-gameplay.js?v=8ecd9fa1d4a9fb';
+import {PATCH_NOTES} from './patch-notes.js?v=8ecd9fa1d4a9fb';
+import {rollSecret} from './sky-effects.js?v=8ecd9fa1d4a9fb';
+import {SkyDetails} from './sky-details.js?v=8ecd9fa1d4a9fb';
+import {SkyPolish,drawSkyAnimation} from './sky-polish.js?v=8ecd9fa1d4a9fb';
+import {actorCameraPoint,nativeChartCamera} from './stage-camera.js?v=8ecd9fa1d4a9fb';
+import {officialStageLayout,officialPartnerAnchor,drawOfficialStageFX,officialRequiredSounds,canFire,isOfficialCanNote,stressSkyPartnerX,stressSkyRunner} from './official-polish.js?v=8ecd9fa1d4a9fb';
+import {PreferencesMenu,normalizePreferences,bindingFor,noteLaneFor,GamepadPoller,tankmanDeathQuote,naughtyAnimation,skyDeathSounds,ComboFeedback,drawDebugDisplay} from './preferences.js?v=8ecd9fa1d4a9fb';
+import {Assets} from './assets.js?v=8ecd9fa1d4a9fb';
+import {AudioEngine} from './audio.js?v=8ecd9fa1d4a9fb';
+import {ChartEditor} from './editor.js?v=8ecd9fa1d4a9fb';
+import {installNativeEditor} from './native-editor.js?v=8ecd9fa1d4a9fb';
+import {chartForSixKeys,SIX_DIRECTIONS,partnerDanceFrame,holdProgress,mobileLaneRegion} from './rhythm.js?v=8ecd9fa1d4a9fb';
+import {NativeExtras} from './native-extras.js?v=8ecd9fa1d4a9fb';
+import {NativeResults,nativeResultRank,nativeCompletion,predictedRank} from './native-results.js?v=8ecd9fa1d4a9fb';
+import {StoryIntros} from './story-intros.js?v=8ecd9fa1d4a9fb';
+import {PixelUI} from './pixel-ui.js?v=8ecd9fa1d4a9fb';
+import {NativeContent} from './native-content.js?v=8ecd9fa1d4a9fb';
+import {isSkyRedux,reduxIntro,reduxEnding,reduxStageFrame,reduxProp,reduxStereoPosition} from './sky-redux.js?v=8ecd9fa1d4a9fb';
+import {isKapi,isPyoro,kapiIntro,kapiStageProp,kapiPresentation,kapiReceptor,kapiDialogue,kapiPadPosition,noteAnimationFrame} from './kapi.js?v=8ecd9fa1d4a9fb';
+import {isImpostorWeek,impostorIntro,createImpostorWeek,updateImpostorEvent,impostorCameraPush,impostorFlash,syncImpostorVideo,closeImpostorVideo,impostorAlpha,impostorProp,impostorActorVisible,impostorGroundPosition,impostorLightAnimations} from './impostor.js?v=8ecd9fa1d4a9fb';
+import {isDefeat,changeComboLimit,defeatHealth,campaignEvent,campaignActorAlpha,campaignTwist,campaignProp,campaignActorPosition,campaignSilhouette,campaignSingers,campaignPose,campaignAssets,campaignUnlocked,campaignAutoNote,henryChoice,remoteScreenRect,drawPinkOverlay} from './impostor-campaign.js?v=8ecd9fa1d4a9fb';
+import {impostorSkin,impostorPet,restAssets,extraSinger,restEvent,restZoom,restActorOptions,chordTrail,drawChordGhost,drawRestOverlay,drawFinaleHealth,defeatDeathSequence} from './impostor-rest.js?v=8ecd9fa1d4a9fb';
+import {ImpostorScreenEffects,impostorHUD,impostorJudgement,stageActorAlpha,drawAnimatedHealthIcon} from './impostor-fidelity.js?v=8ecd9fa1d4a9fb';
+import {isBadBunny,bunnyIntro,updateBunny,bunnyProp} from './bad-bunny.js?v=8ecd9fa1d4a9fb';
+import {applyExtraEvent,updateExtraEvents,extraCameraTransform,drawExtraOverlay,prepareExtraEventSounds} from './extra-events.js?v=8ecd9fa1d4a9fb';
+import {TouchControls} from './touch-controls.js?v=8ecd9fa1d4a9fb';
+import {ModernFreeplay} from './modern-freeplay.js?v=8ecd9fa1d4a9fb';
+import {CharacterSelect} from './character-select.js?v=8ecd9fa1d4a9fb';
+import {SceneTransitions} from './transitions.js?v=8ecd9fa1d4a9fb';
+import {updateChartEvents} from './song-events.js?v=8ecd9fa1d4a9fb';
+import {drawABot} from './abot.js?v=8ecd9fa1d4a9fb';
+import {ModManager} from './mods.js?v=8ecd9fa1d4a9fb';
+import {drawModCharacter,drawModStageProps} from './mod-visuals.js?v=8ecd9fa1d4a9fb';
+import {isVamp,createVampGameplay,vampHit,updateVampNotes,vampStageCue,vampSceneActors,vampQuote,vampAtmosphere,vampPose} from './vamp.js?v=8ecd9fa1d4a9fb';
+import {isQtRewired,createQtGameplay,dodgeQt,updateQt,closeQtVideo,qtProp,qtScene,qtRequiredArt,qtDancePose,qtPresentation,qtSounds} from './qt-rewired.js?v=8ecd9fa1d4a9fb';
 
 const canvas=document.querySelector('#screen'),ctx=canvas.getContext('2d',{alpha:false});
 const buttonLayer=document.querySelector('#buttons'),announcement=document.querySelector('#announcement');
@@ -58,7 +61,7 @@ const nativeContent=new NativeContent(assets,audio),nativeExtras=new NativeExtra
 const storyIntros=new StoryIntros(),skyPolish=new SkyPolish(),skyDetails=new SkyDetails();let introWaiter=null,introAnnouncement='';
 const pixelUI=new PixelUI(assets,audio,()=>nativeContent.data);
 const variationSelector=new VariationSelector();
-const modernFreeplay=new ModernFreeplay(),characterSelect=new CharacterSelect(),sceneTransitions=new SceneTransitions(),modLibrary=new ModLibrary();
+const modernFreeplay=new ModernFreeplay(),characterSelect=new CharacterSelect(),sceneTransitions=new SceneTransitions(),modLibrary=new BundledMods();
 installNativeEditor(ChartEditor,{loadRaw:(index,diff)=>rawChoice(songChoice(index,diff)),onDifficulty:value=>difficulty=value,characterChoices:()=>['bf','pico-playable','dad','gf','spooky','monster','pico','mom-car','bf-car','gf-car',...Object.keys(nativeContent.data.characterIds||{}),...modLibrary.records.flatMap(r=>r.items.flatMap(i=>Object.values(i.metadata.playData?.characters||{}).filter(v=>typeof v==='string')))],stageChoices:()=>['mainStage','mainStageErect','spookyMansion','spookyMansionErect','phillyTrain','phillyTrainErect','limoRide','limoRideErect',...Object.keys(nativeContent.data.stages),...modLibrary.songs().map(s=>s.stage)]});
 modernFreeplay.backingCard=nativeExtras;
 modernFreeplay.healthIcon=id=>{
@@ -206,7 +209,7 @@ function songCaptions(choice){
   return null;
 }
 const builtinSongs=[...SONGS];let storyWeek=0,characterOpening=false,characterExitAt=0,modsReturn='menu';
-function refreshMods(){savedMenuVersion++;SONGS.splice(0,SONGS.length,...builtinSongs,...modLibrary.songs(expandedContent));for(const song of SONGS)for(const level of song.mod?song.difficulties:[])if(!DIFFICULTIES.some(d=>d.toLowerCase()===level))DIFFICULTIES.push(level[0].toUpperCase()+level.slice(1));songIndex=Math.min(songIndex,SONGS.length-1);chartCache.clear();}
+function refreshMods(){savedMenuVersion++;SONGS.splice(0,SONGS.length,...builtinSongs,...modLibrary.songs(expandedContent));modLibrary.syncWeeks(WEEKS,SONGS);for(const song of SONGS)for(const level of song.mod?song.difficulties:[])if(!DIFFICULTIES.some(d=>d.toLowerCase()===level))DIFFICULTIES.push(level[0].toUpperCase()+level.slice(1));songIndex=Math.min(songIndex,SONGS.length-1);chartCache.clear();}
 const modManager=new ModManager(modLibrary,{onExit:()=>{enter(modsReturn,modsReturn==='menu'?4:songIndex);canvas.focus();},onChange:refreshMods});
 function openMods(){modsReturn=scene==='freeplay'?'freeplay':'menu';stopPreview();audio.stop();audio.stopMenu();enter('mods');modManager.open();}
 function availableDifficulties(index=songIndex,character=fp.character){
@@ -306,8 +309,8 @@ async function loadChoiceTracks(choice){
 }
 async function prepareChoice(choice){
   const request=audio.prepareGeneration=(audio.prepareGeneration||0)+1;
-  const {buffers,offsets}=await loadChoiceTracks(choice);
-  if(request===audio.prepareGeneration){audio.buffers=buffers;audio.trackOffsets=offsets;audio.trackRoles=choice.audioRoles||[];}
+  const {buffers,offsets,roles}=await loadChoiceTracks(choice);
+  if(request===audio.prepareGeneration){audio.buffers=buffers;audio.trackOffsets=offsets;audio.trackRoles=choice.mod?.bundled?roles:choice.audioRoles||[];}
   return buffers[0].duration*1000+(offsets[0]||0);
 }
 
@@ -551,6 +554,18 @@ function drawTitle(){
   centerSprite('titleEnter','Press Enter to Begin',640,576,0.73,frameTime-sceneAt);
   newButton('begin','Press Enter to begin',0,0,1280,672,beginFromTitle);
 }
+function openRemnants(){
+  stopPreview();audio.stopMenu();
+  openBundledSongs(modLibrary,{
+    onPlay:(song,level)=>{
+      refreshMods();
+      const index=SONGS.findIndex(entry=>entry.id===song.id);
+      difficulty=DIFFICULTIES.findIndex(name=>name.toLowerCase()===level);
+      if(index>=0)startSong(index,false,false,null,{character:modLibrary.choice(song,level).character});
+    },
+    onClose:()=>{canvas.focus();audio.playMenu();}
+  });
+}
 function drawMenu(){
   menuBackground('menuBG');const items=['story mode','freeplay','donate','options'];
   items.forEach((name,i)=>{const active=selected===i;const prefix=name+(active?' white':' basic');const f=assets.frame('FNF_main_menu_assets',prefix);const scale=active?0.93:0.85;const y=28+i*124;centerSprite('FNF_main_menu_assets',prefix,640,y,scale,settings.reducedMotion?0:frameTime-sceneAt);newButton('main-'+i,name==='donate'?'Donate and credits':name,640-(f?.width||500)*scale/2-20,y-8,(f?.width||500)*scale+40,130,()=>{selected=i;openMenuChoice();},{select:i});});
@@ -566,6 +581,8 @@ function drawMenu(){
   if(skyMenu&&!settings.skyDisableMenus){text('SKY GALLERY',1248,603,24,selected===5?'#fff':'#fbb4f6','right');newButton('main-5','Sky Reborn gallery',965,571,305,70,()=>{selected=5;openSkyGallery();},{select:5});}
   text('PATCH NOTES',1248,642,24,selected===6?'#fff':'#fbb4f6','right');
   newButton('main-6','Patch notes',1010,624,265,54,()=>{selected=6;openMenuChoice();},{select:6});
+  text("REMNANTS",22,670,24,'#77dfff','left');
+  newButton('remnants-package',"Open Funkin' Remnants",10,646,245,48,openRemnants);
   text("Friday Night Funkin'",1260,692,16,'#fff','right');
 }
 function drawStory(){const week=WEEKS[storyWeek];
@@ -576,7 +593,13 @@ function drawStory(){const week=WEEKS[storyWeek];
  if(week.storyProp)animation(week.storyProp,week.storyPrefix||'idle',110,92,week.storyScale??.82,settings.reducedMotion?0:phase,{loop:false});else if(week.id===5)animation('W56_storyparents','idle',100,70,0.9,settings.reducedMotion?0:phase,{loop:false});else if(week.id===6)animation('W56_storysenpai','idle',160,100,1,settings.reducedMotion?0:phase,{loop:false});else if(week.id===3)animation('STORY_PICO','idle',160,100,1,settings.reducedMotion?0:phase,{loop:false});else if(week.id===4)animation('STORY_MOM','idle',160,75,0.77,settings.reducedMotion?0:phase,{loop:false});else if(week.id===0)animation('campaign_menu_UI_characters','GF Dancing Beat WHITE',160,100,0.48,settings.reducedMotion?0:phase,{loop:false});else if(week.id===2)animation('STORY_SPOOKY','Story Spooky idle',150,90,1,settings.reducedMotion?0:phase,{loop:false});else animation('campaign_menu_UI_characters','Dad idle dance BLACK LINE',150,74,0.46,settings.reducedMotion?0:phase,{loop:false});
  if(week.storyPlayer)animation(week.storyPlayer,'idle',588,155,0.92,phase,{loop:false});else animation('campaign_menu_UI_characters','BF idle dance white',596,210,0.48,settings.reducedMotion?0:phase,{loop:false});const gf=assets.frames('campaign_menu_UI_characters','GF Dancing Beat WHITE');if(week.storyPartner)animation(week.storyPartner,'idle',928,68,0.9,phase+(Math.floor(beat)%2)*600,{loop:false});else if(week.id!==0&&!week.hideStoryPartner)assets.draw(ctx,'campaign_menu_UI_characters',gf[(Math.floor(beat)%2?15:0)+Math.min(14,Math.floor(phase/1000*24))],930,110,0.48);
  }
- if(week.titleImage)image(week.titleImage,196,458,265,94);else if(week.id===0||typeof week.id==='string')letters(week.id===0?'tutorial':week.id==='weekend1'?'weekend 1':'sky reborn',325,473,0.6,{align:'center'});else{letters('week',295,473,0.85,{align:'center'});text(String(week.id),420,474,53);}newButton('story-week','Play Week '+week.id+': '+week.name,90,448,580,115,()=>startSong(weekStart(),true));
+ if(week.bundledPackage&&week.titleAsset){
+   const key='package-story-'+week.id;
+   if(!assets.images[key]&&!assets.pending.has(key)){
+     assets.pending.set(key,modLibrary.archive(week.record).then(zip=>zip.url(week.titleAsset)).then(async url=>{const img=new Image();img.src=url;await img.decode();assets.images[key]=img;}).catch(()=>{}));
+   }
+   if(assets.images[key])image(key,196,458,265,94);
+ }else if(week.titleImage)image(week.titleImage,196,458,265,94);else if(week.id===0||typeof week.id==='string')letters(week.id===0?'tutorial':week.id==='weekend1'?'weekend 1':'sky reborn',325,473,0.6,{align:'center'});else{letters('week',295,473,0.85,{align:'center'});text(String(week.id),420,474,53);}newButton('story-week','Play Week '+week.id+': '+week.name,90,448,580,115,()=>startSong(weekStart(),true));
  const trackTop=week.songs.length>3?551:573;text('TRACKS',325,trackTop,27,'#e557a3','center');week.songs.forEach((id,i)=>text(SONGS.find(s=>s.id===id).name.toUpperCase(),325,trackTop+32+i*22,23,'#e557a3','center',0));difficultyControl(850,494);
  newButton('week-prev','Previous week',0,440,90,120,()=>navigate(-1));newButton('week-next','Next week',675,440,90,120,()=>navigate(1));text('<',38,486,36);text('>',707,486,36);text('ENTER TO PLAY',996,578,23,'#aaa','center');newButton('story-play','Start Week '+week.id,810,567,375,70,()=>startSong(weekStart(),true));footer('UP / DOWN: WEEK    LEFT / RIGHT: DIFFICULTY    ENTER: START');
 }
@@ -727,12 +750,13 @@ async function getChart(index,diff,character=fp.character){const choice=songChoi
 async function startSong(index,isStory=false,continueStory=false,override=null,entry={}){
   if(!campaignUnlocked(SONGS[index],storage.get('henryUnlocked',false))){announce('Find the remote in Airship to unlock Henry.');return;}
   const generation=++loadGeneration;pendingRankReveal=null;songIndex=index;story=isStory;const character=isStory?storyCharacter():entry.character||fp.character;normalizeDifficulty(index,character);if(!continueStory){storyTotal=0;storyStats=[];storyUsedModifiers=false;}audio.stop();audio.stopMenu();enter('loading');errorText='';announce(`Loading ${SONGS[index].name}. ${DIFFICULTIES[difficulty]}.`);
-  try{await audio.unlock();let choice=songChoice(index,difficulty,character,isStory?'default':fp.instrumental);if(override?.raw){const raw=override.raw.song;choice={...choice,character:playerIdentity(raw.player1||choice.character),opponent:raw.player2||choice.opponent,stage:raw.stage||choice.stage,characters:{...choice.characters,player:raw.player1||choice.characters?.player,opponent:raw.player2||choice.characters?.opponent,girlfriend:raw.gfVersion??raw.player3??choice.characters?.girlfriend}};choice.visualOverrides={characters:choice.characters,stage:choice.stage};choice.noteTexture=raw.noteTexture;}let [chart,originalDuration,modVisuals,exitStickers]=await Promise.all([override?Promise.resolve(parseChart(override.raw)):getChart(index,difficulty,character),prepareChoice(choice),choice.mod?modLibrary.getVisuals(choice,assets):Promise.resolve(null),prepareExitStickers(choice),audio.warmEffects(),prepareSceneAssets(choice,(isStory||settings.freeplayStoryCutscenes)&&!override)]);if(generation!==loadGeneration)return;
+  try{await audio.unlock();let choice=songChoice(index,difficulty,character,isStory?'default':fp.instrumental);if(override?.raw){const raw=override.raw.song;choice={...choice,character:playerIdentity(raw.player1||choice.character),opponent:raw.player2||choice.opponent,stage:raw.stage||choice.stage,characters:{...choice.characters,player:raw.player1||choice.characters?.player,opponent:raw.player2||choice.characters?.opponent,girlfriend:raw.gfVersion??raw.player3??choice.characters?.girlfriend}};choice.visualOverrides={characters:choice.characters,stage:choice.stage};choice.noteTexture=raw.noteTexture;}await modLibrary.preparePackage(choice,assets);if(generation!==loadGeneration)return;let [chart,originalDuration,modVisuals,exitStickers]=await Promise.all([override?Promise.resolve(parseChart(override.raw)):getChart(index,difficulty,character),prepareChoice(choice),choice.mod?modLibrary.getVisuals(choice,assets):Promise.resolve(null),prepareExitStickers(choice),audio.warmEffects(),prepareSceneAssets(choice,(isStory||settings.freeplayStoryCutscenes)&&!override)]);if(generation!==loadGeneration)return;
     const eventSounds=await prepareExtraEventSounds(choice,chart,modLibrary,audio);
     if(generation!==loadGeneration)return;
     audio.eventVolumes={};
     if(override?.audio){for(const i of [0,1])if(override.audio[i])audio.buffers[i]=override.audio[i];if(override.audio[1])audio.buffers.length=2;}audio.allowVoices=override?.raw?.song?.needsVoices!==false;const extraOffset=Number(override?.raw?.song?.offset)||0;if(extraOffset)audio.trackOffsets=audio.trackOffsets.map(offset=>offset+extraOffset);const duration=originalDuration+extraOffset;
     if(settings.keyMode===6)chart=chartForSixKeys(chart);comboFeedback.reset();const notes=chart.notes.map(n=>({...n,autoSinger:campaignAutoNote(choice,n),hit:false,missed:false,holdDone:0,holdBroken:false,started:false}));game={chart,notes,duration,modVisuals,exitStickers,speakerIndex:0,laneCount:chart.laneCount||4,eventIndex:0,eventFocus:null,eventZoom:1,eventScroll:1,eventBop:{},lastLightning:-30,lightningAt:-99999,lightningDelay:8,stats:{...makeStats(),totalNotes:notes.filter(n=>n.player&&!n.autoSinger).length},opponentIndex:0,scanIndex:0,startTime:-60000/chart.bpm*5,time:-60000/chart.bpm*5,beat:-6,lastBeat:-6,rating:null,particles:[],splashes:[],completed:false,chartPlayer:chart.sections[0]?.player||false,practice:settings.practice,botplay:settings.botplay,custom:!!override,override,choice,character:choice.character,frameTimes:[]};
+    if(choice.mod?.bundled){game.cameraZoomIsRelative=true;game.stageZoom=modVisuals?.stage?.metadata.cameraZoom||1;}
     game.qt=createQtGameplay(choice,chart);
     game.impostor=createImpostorWeek(choice,chart);
     if(/^impostor-(?:week[6789AB]|lime|finale|extras)$/.test(choice.source||'')){game.cameraZoomIsRelative=true;game.stageZoom=nativeContent.stage(choice)?.cameraZoom||1;}
@@ -964,7 +988,8 @@ function releaseLane(lane,eventAt){
 function forceStagePose(role,name,since,lock){
   const actor=role==='player'?actorBF:role==='opponent'?actorDad:actorGF;
   const id=stageCharacterId(role);
-  const duration=nativeContent.animationDuration(id,name,role==='player')
+  const duration=(game.choice.mod?.bundled?packageAnimationDuration(assets,game.modVisuals?.characters[role],name):0)
+    ||nativeContent.animationDuration(id,name,role==='player')
     ||(isVamp(game.choice)?vampPose(nativeContent.data.vamp,id,name)?.frames*1000/24:0)
     ||(name==='pointing'?69*1000/24:1200);
   actor.forced={name,prefix:name,since,until:since+duration,lock};
@@ -1190,6 +1215,7 @@ function receptorY(){return mobileActive()||settings.downscroll?565:50;}
 
 function gameplayNoteAtlas(){const name=game?.choice?.noteTexture;return name&&assets.images[name]&&assets.atlases[name]?name:'NOTE_assets';}
 function customModNoteStyle(){
+  if(game?.choice?.mod?.bundled)return game.modVisuals?.noteStyle;
   if(isKapi(game?.choice))return nativeContent.data.kapi.notes[game.choice.noteStyle];
   if(isImpostorWeek(game?.choice))return pixelStage(game.choice)?null:nativeContent.data.impostor.notes;
   return null;
@@ -1244,7 +1270,7 @@ function drawHold(lane,x,start,end,alpha,scale=0.7){lane=laneDirection(lane);if(
   const direction=end>=start?1:-1,length=Math.abs(end-start),img=assets.images[atlas],width=body.width*scale,cap=Math.min(tip.height*scale*viewAspect(),length);
   ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,start);ctx.scale(1,direction);if(length>cap)ctx.drawImage(img,body.x,body.y,body.width,body.height,-width/2,0,width,length-cap);ctx.drawImage(img,tip.x,tip.y,tip.width,tip.height,-width/2,length-cap,width,cap);ctx.restore();
 }
-function icon(character,x,y,scale=0.65,losing=false,flip=false,options={}){if(drawAnimatedHealthIcon(ctx,assets,nativeContent.data.iconAssets?.[character],{x:x+(options?.offsetX||0),y:y+(options?.offsetY||0),scale:scale*(options?.scale??1),losing,flip:flip!==!!options?.flipX,time:game?.time||frameTime}))return;const id=String(character).split('-')[0],native=assets.images[nativeContent.data.iconAssets?.[character]]||assets.images['HEALTH_'+character]||assets.images['HEALTH_'+id],img=native||assets.images.iconGrid,index=(character==='dad'?12:character==='spooky'?2:character==='monster'?19:character==='pico'?4:0)+(losing?1:0),size=native?img.height:150,sx=native?Math.min(losing?size:0,img.width-size):(index%10)*150,sy=native?0:Math.floor(index/10)*150;scale*=(options?.scale??1)*(native?150/size:1);x+=options?.offsetX||0;y+=options?.offsetY||0;flip=flip!==!!options?.flipX;ctx.save();if(native&&size<100)ctx.imageSmoothingEnabled=false;if(flip){ctx.translate(x+size*scale,y);ctx.scale(-1,1);ctx.drawImage(img,sx,sy,size,size,0,0,size*scale,size*scale);}else ctx.drawImage(img,sx,sy,size,size,x,y,size*scale,size*scale);ctx.restore();}
+function icon(character,x,y,scale=0.65,losing=false,flip=false,options={}){if(game?.choice?.mod?.bundled&&drawPackageIcon(ctx,assets,game,character,x,y,scale,losing,flip))return;if(drawAnimatedHealthIcon(ctx,assets,nativeContent.data.iconAssets?.[character],{x:x+(options?.offsetX||0),y:y+(options?.offsetY||0),scale:scale*(options?.scale??1),losing,flip:flip!==!!options?.flipX,time:game?.time||frameTime}))return;const id=String(character).split('-')[0],native=assets.images[nativeContent.data.iconAssets?.[character]]||assets.images['HEALTH_'+character]||assets.images['HEALTH_'+id],img=native||assets.images.iconGrid,index=(character==='dad'?12:character==='spooky'?2:character==='monster'?19:character==='pico'?4:0)+(losing?1:0),size=native?img.height:150,sx=native?Math.min(losing?size:0,img.width-size):(index%10)*150,sy=native?0:Math.floor(index/10)*150;scale*=(options?.scale??1)*(native?150/size:1);x+=options?.offsetX||0;y+=options?.offsetY||0;flip=flip!==!!options?.flipX;ctx.save();if(native&&size<100)ctx.imageSmoothingEnabled=false;if(flip){ctx.translate(x+size*scale,y);ctx.scale(-1,1);ctx.drawImage(img,sx,sy,size,size,0,0,size*scale,size*scale);}else ctx.drawImage(img,sx,sy,size,size,x,y,size*scale,size*scale);ctx.restore();}
 function drawActor(name,actor,x,y,scale,time){const dims=name==='PICO'?[500,500]:name==='BOYFRIEND'?[412,412]:name.startsWith('SPOOKY')?[492,549]:name==='MONSTER'?[426,637]:[426,767];ctx.save();ctx.translate(x+dims[0]*scale/2,y+dims[1]*scale);ctx.scale(1,viewAspect());drawActorRaw(name,actor,-dims[0]*scale/2,-dims[1]*scale,scale,time);ctx.restore();}
 function drawActorRaw(name,actor,x,y,scale,time){const bf=name==='BOYFRIEND',idle=actor.direction==='idle'||time>actor.until,direction=idle?'idle':actor.direction;
  const prefix=name==='PICO'?(idle?'Pico idle':'Pico '+direction.replace('miss','')+(direction.endsWith('miss')?'miss':'0')):name.startsWith('SPOOKY')?(idle?'Spooky idle':'Spooky '+direction.replace('miss','')):name==='MONSTER'?(idle?'Monster idle0':'Monster '+direction.replace('miss','')+'0'):bf?(idle?'BF idle dance':'BF NOTE '+direction.replace('miss','')+(direction.endsWith('miss')?' MISS':'0')):(idle?'Dad idle dance':'Dad Sing Note '+direction);
@@ -1612,7 +1638,7 @@ if(choice.charts?.picospeaker)needed.add('NATIVE_TANKMAN_RUNNER');if(choice.note
   if(choice.reduxSong==='manifest')for(const name of nativeContent.required({...choice,stage:'redux-mani-redux-2',
     characters:{...choice.characters,opponent:'redux-modsky-goat'}}))needed.add(name);
 }if(isVamp(choice)){const art=nativeContent.data.vamp;for(const id of [art.bat,art.snow,art.stalactite,art.strum,art.note,art.splash,art.blood1,art.blood2,art.blood3,art.blood4,...Object.entries(art.cutscenes).filter(([name])=>name.startsWith(choice.characters.player.replaceAll('-','_')+'_')||cutscenes&&choice.variant==='classic'&&(choice.baseSong==='vamp'?name==='intro':choice.baseSong==='vivacious'&&['bf','gf','vamp'].includes(name))).map(([,clip])=>clip.name),...(choice.baseSong==='vamp'?[]:[nativeContent.character(choice.variant==='pico'?'vamp-death-pico':'vamp-death-bf').atlasName]),...art['vamp-stickers'],...art['vamp-stickers-pico']])needed.add(id);}assets.releaseUnused(needed);await Promise.all([assets.ensure([...needed]),skyPolish.prepare(choice,audio),skyDetails.prepare(choice,audio),nativeContent.prepare(choice),comboFeedback.prepare(),...[...officialRequiredSounds(choice),...qtSounds(choice)].map(name=>audio.load(''+name+'.ogg').catch(()=>null)),nativeExtras.load('characters'),modern&&week!==2&&!nativeContent.stage(choice)?nativeExtras.load('erectStage'):Promise.resolve()]);nativeContent.prepareEffects(choice);impostorScreenEffects.prepare(choice,nativeContent.data.impostor,assets);if(pixelStage(choice))await Promise.all([...pixelUI.sounds(),...(Object.values(nativeContent.data.uiPixelGameover||{}).map(v=>v.lossSound.split('/').at(-1).replace(/\.ogg$/,'')))].map(name=>audio.load(''+name+'.ogg').catch(()=>null)));if(choice.stage?.startsWith('philly')||choice.stage?.startsWith('limo'))await Promise.all(['train_passes','carPass0','carPass1'].map(name=>audio.load(''+name+'.ogg').catch(()=>null)));}
-function drawStage(time,script=null){if(nativeContent.stage(game.choice))return drawExpandedStage(time,script);
+function drawStage(time,script=null){if(game.choice.mod?.bundled&&game.modVisuals?.stage)return drawPackageStage(ctx,assets,game,{player:actorBF,opponent:actorDad,girlfriend:actorGF},time,{reducedMotion:settings.reducedMotion,cameraZooms:settings.cameraZooms!==false,aspect:viewAspect(),backgroundDim:settings.backgroundDim});if(nativeContent.stage(game.choice))return drawExpandedStage(time,script);
  const week2=SONGS[songIndex].week===2||/^spookyMansion/.test(game.choice.stage),modern=game.choice.variant==='erect'||game.character==='pico'||game.choice.stage?.endsWith('Erect'),custom=game.modVisuals,beat=game.beat,bpm=bpmAt(game.chart,time),flashAge=time-game.lightningAt;
  const positions=week2?(modern?{dad:[316,614],bf:[967,629],gf:[646,565]}:{dad:[346,637],bf:[831,653],gf:[641,575]}):modern?{dad:[270,629],bf:[973,644],gf:[616,576]}:{dad:[324,609],bf:[1043,639],gf:[688,553]};
  if(SONGS[songIndex].id==='tutorial'||game.choice.opponent==='gf')positions.dad=[...positions.gf];

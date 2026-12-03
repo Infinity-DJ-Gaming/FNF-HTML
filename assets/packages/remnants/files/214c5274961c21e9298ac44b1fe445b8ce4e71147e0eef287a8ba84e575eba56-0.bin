@@ -1,0 +1,18 @@
+package funkin.remnants.players.results.bf;
+
+class BFRemnantsShitResults extends FunkinSprite
+{
+  function new(x:Float, y:Float)
+  {
+    super(x, y);
+
+    loadTextureAtlas("resultScreen/results-bf-remnants/resultsSHIT", "shared");
+
+    anim.onFrameChange.add((animation:String, frame:Int) -> {
+      if (!HapticUtil.hapticsAvailable) return;
+
+      // BF falling and GF slams on BF with her ass.
+      if (frame == 5 || frame == 90) HapticUtil.vibrate(0.2, 0.2, 1);
+    });
+  }
+}

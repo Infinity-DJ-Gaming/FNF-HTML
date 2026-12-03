@@ -1,0 +1,211 @@
+{
+  "version": "1.0.0",
+  "name": "Remnants BF (Car)",
+  "assetPath": "shared:characters/bf-remnants/car",
+  "flipX": true,
+  "renderType": "multianimateatlas",
+  "singTime": 8.0,
+  "healthIcon": {
+    "id": "bf-remnants"
+  },
+  "offsets": [-5, 12],
+  "cameraOffsets": [5, 30],
+  "death": {
+    "cameraZoom": 0.9,
+    "cameraOffsets": [45, -60]
+  },
+  "atlasSettings": {
+    "swfMode": false,
+    "useRenderTexture": true,
+    "uniqueInCache": true
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "Idle",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "idle-hold",
+      "prefix": "Idle",
+      "frameIndices": [10, 11, 12, 13],
+      "looped": true,
+      "offsets": [0, 0]
+    },
+    {
+      "name": "danceLeft-limodance",
+      "prefix": "Limo Dance",
+      "frameIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+      "frameRate": 24,
+      "offsets": [0, 0]
+    },
+    {
+      "name": "danceRight-limodance",
+      "prefix": "Limo Dance",
+      "frameIndices": [
+        15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29
+      ],
+      "frameRate": 24,
+      "offsets": [0, 0]
+    },
+    {
+      "name": "danceLeft-limodance-hold",
+      "prefix": "Limo Dance",
+      "frameIndices": [11, 12, 13, 14],
+      "frameRate": 24,
+      "offsets": [0, 0]
+    },
+    {
+      "name": "danceRight-limodance-hold",
+      "prefix": "Limo Dance",
+      "frameIndices": [26, 27, 28, 29],
+      "frameRate": 24,
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "Pose Left",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singLEFT-hold",
+      "prefix": "Pose Left",
+      "frameIndices": [2, 3, 4, 5],
+      "looped": true,
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Pose Down",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singDOWN-hold",
+      "prefix": "Pose Down",
+      "frameIndices": [2, 3, 4, 5],
+      "looped": true,
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singUP",
+      "prefix": "Pose Up",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singUP-hold",
+      "prefix": "Pose Up",
+      "frameIndices": [2, 3, 4, 5],
+      "looped": true,
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Pose Right",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singRIGHT-hold",
+      "prefix": "Pose Right",
+      "frameIndices": [2, 3, 4, 5],
+      "looped": true,
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singLEFT-perfect",
+      "prefix": "Perfect Left",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singLEFT-perfect-hold",
+      "prefix": "Perfect Left",
+      "frameIndices": [2, 3, 4, 5],
+      "looped": true,
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singDOWN-perfect",
+      "prefix": "Perfect Down",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singDOWN-perfect-hold",
+      "prefix": "Perfect Down",
+      "frameIndices": [2, 3, 4, 5],
+      "looped": true,
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singUP-perfect",
+      "prefix": "Perfect Up",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singUP-perfect-hold",
+      "prefix": "Perfect Up",
+      "frameIndices": [2, 3, 4, 5],
+      "looped": true,
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singRIGHT-perfect",
+      "prefix": "Perfect Right",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singRIGHT-perfect-hold",
+      "prefix": "Perfect Right",
+      "frameIndices": [2, 3, 4, 5],
+      "looped": true,
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "Miss Left",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "Miss Down",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "Miss Up",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "Miss Right",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "dodge",
+      "prefix": "Dodge",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "hit",
+      "prefix": "Hurt",
+      "offsets": [0, 0]
+    },
+    {
+      "assetPath": "shared:characters/bf-remnants/death",
+      "name": "firstDeath",
+      "prefix": "Death Intro",
+      "offsets": [-64, 90]
+    },
+    {
+      "assetPath": "shared:characters/bf-remnants/death",
+      "name": "deathLoop",
+      "prefix": "Death Loop",
+      "looped": true,
+      "offsets": [-64, 90]
+    },
+    {
+      "assetPath": "shared:characters/bf-remnants/death",
+      "name": "deathConfirm",
+      "prefix": "Death Confirm",
+      "offsets": [-64, 90]
+    }
+  ]
+}

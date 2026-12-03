@@ -1,0 +1,95 @@
+{
+  "props": [
+    {
+      "danceEvery": 0,
+      "zIndex": 10,
+      "position": [-626, -78],
+      "scale": [6, 6],
+      "animType": "sparrow",
+      "name": "sky",
+      "isPixel": true,
+      "assetPath": "remnants/evil/weebSky",
+      "scroll": [0.2, 0.2],
+      "animations": []
+    },
+    {
+      "danceEvery": 0,
+      "zIndex": 20,
+      "position": [-816, -38],
+      "scale": [6, 6],
+      "animType": "sparrow",
+      "name": "school",
+      "isPixel": true,
+      "assetPath": "remnants/evil/weebSchool",
+      "scroll": [0.75, 0.75],
+      "animations": []
+    },
+    {
+      "danceEvery": 0,
+      "zIndex": 15,
+      "position": [-842, -80],
+      "scale": [6, 6],
+      "animType": "sparrow",
+      "name": "backTrees",
+      "isPixel": true,
+      "assetPath": "remnants/evil/weebBackTrees",
+      "scroll": [0.5, 0.5],
+      "animations": []
+    },
+    {
+      "danceEvery": 0,
+      "zIndex": 30,
+      "position": [-662, 6],
+      "scale": [6, 6],
+      "animType": "sparrow",
+      "name": "street",
+      "isPixel": true,
+      "assetPath": "remnants/evil/weebStreet",
+      "scroll": [1, 1],
+      "animations": []
+    },
+    {
+      "danceEvery": 0,
+      "zIndex": 30,
+      "position": [-662, 6],
+      "scale": [6, 6],
+      "animType": "sparrow",
+      "name": "trees",
+      "isPixel": true,
+      "assetPath": "remnants/evil/weebTrees",
+      "scroll": [1, 1],
+      "animations": []
+    },
+    {
+      "danceEvery": 0,
+      "zIndex": 3000,
+      "position": [-600, 18],
+      "scale": [2, 1.4],
+      "animType": "sparrow",
+      "name": "pixeloverlay",
+      "isPixel": true,
+      "alpha": 0,
+      "blend": "multiply",
+      "assetPath": "remnants/evil/pixeloverlay",
+      "scroll": [0.5, 0.5],
+      "animations": []
+    }
+  ],
+  "cameraZoom": 1,
+  "version": "1.0.0",
+  "characters": {
+    "bf": {
+      "zIndex": 300,
+      "cameraOffsets": [-200, -94],
+      "position": [1168, 900]
+    },
+    "dad": {
+      "zIndex": 200,
+      "position": [0, 648],
+      "cameraOffsets": [440, 270]
+    },
+    "gf": { "zIndex": 100, "cameraOffsets": [40, 40], "position": [724, 823] }
+  },
+  "name": "School Evil (Remnants)",
+  "directory": "week6"
+}

@@ -1,0 +1,39 @@
+{
+  "version": "2.2.8",
+  "songName": "Bopeebo (Remnants Mix)",
+  "artist": "LunarzNova",
+  "charter": "Plush",
+  "offsets": {},
+  "playData": {
+    "difficulties": ["easy", "normal", "hard"],
+    "characters": {
+      "player": "bf-remnants",
+      "girlfriend": "gf-remnants",
+      "opponent": "dad-remnants",
+      "instrumental": "remnants",
+      "altInstrumentals": ["pico", ""],
+      "opponentVocals": ["dad-remnants"],
+      "playerVocals": ["bf-remnants"]
+    },
+    "stage": "mainStageRemnants",
+    "noteStyle": "funkin",
+    "ratings": {
+      "easy": 1,
+      "normal": 2,
+      "hard": 2
+    },
+    "album": "remnants",
+    "stickerPack": "remnants-default",
+    "previewStart": 0.242279363010795,
+    "previewEnd": 0.484445187137596
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.7",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 100,
+      "bt": [4, 4, 4, 4]
+    }
+  ]
+}

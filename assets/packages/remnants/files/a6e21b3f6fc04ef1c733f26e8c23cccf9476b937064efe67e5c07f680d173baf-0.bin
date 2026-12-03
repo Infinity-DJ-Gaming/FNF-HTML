@@ -1,0 +1,513 @@
+package funkin.remnants.characters;
+
+import funkin.play.GameOverSubState;
+import funkin.play.PauseSubState;
+
+class BFRemnantsBlazinCharacter extends AnimateAtlasCharacter
+{
+  var flickerTimers:Array<FlxTimer> = [];
+
+  function new()
+  {
+    super('bf-remnants-blazin');
+  }
+
+  function onCreate(event:ScriptEvent)
+  {
+    super.onCreate(event);
+
+    this.danceEvery = 0;
+    this.playAnimation('idle', true, false);
+
+    // NOTE: this.x and this.y are not properly set here.
+
+    GameOverSubState.musicSuffix = '-remnants';
+    GameOverSubState.blueBallSuffix = '-bf-nutpunch-remnants';
+    PauseSubState.musicSuffix = '-remnants';
+
+    this.zIndex = 2000;
+  }
+
+  function resetCharacter(resetCamera:Bool = true):Void
+  {
+    super.resetCharacter(resetCamera);
+    this.danceEvery = 0;
+  }
+
+  var cantUppercut = false;
+
+  function onNoteHit(event:HitNoteScriptEvent)
+  {
+    holdTimer = 0;
+
+    if (!event?.note?.kind?.startsWith('weekend-1-') ?? true) return;
+
+    while (flickerTimers.length > 0)
+    {
+      var tmr:Null<FlxTimer> = flickerTimers.shift();
+      tmr.cancel();
+
+      this.color = 0xFFFFFFFF;
+      this.blend = null;
+    }
+
+    // SPECIAL CASE: If BF hits a poor note at low health (at 30% chance),
+    // BF may instead punch high (but Darnell will duck below BF to attempt an uppercut)
+    // TODO: Maybe add a cooldown to this?
+    // NOTE: This relies on scripts dispatching to opponents first, which is true at time of writing.
+    var shouldDoUppercutPrep = wasNoteHitPoorly(event) && isPlayerLowHealth() && isDarnellPreppingUppercut();
+
+    if (shouldDoUppercutPrep)
+    {
+      playPunchHighAnim();
+      return;
+    }
+
+    if (cantUppercut)
+    {
+      playBlockAnim();
+      cantUppercut = false;
+      return;
+    }
+
+    // Override the hit note animation.
+    switch (event?.note?.kind ?? '')
+    {
+      case "weekend-1-punchlow":
+        playPunchLowAnim();
+      case "weekend-1-punchlowblocked":
+        playPunchLowAnim();
+      case "weekend-1-punchlowdodged":
+        playPunchLowAnim();
+      case "weekend-1-punchlowspin":
+        playPunchLowAnim();
+
+      case "weekend-1-punchhigh":
+        playPunchHighAnim();
+      case "weekend-1-punchhighblocked":
+        playPunchHighAnim();
+      case "weekend-1-punchhighdodged":
+        playPunchHighAnim();
+      case "weekend-1-punchhighspin":
+        playPunchHighAnim();
+
+      case "weekend-1-blockhigh":
+        playBlockAnim(event.judgement);
+      case "weekend-1-blocklow":
+        playBlockAnim(event.judgement);
+      case "weekend-1-blockspin":
+        playBlockAnim(event.judgement);
+
+      case "weekend-1-dodgehigh":
+        playDodgeAnim();
+      case "weekend-1-dodgelow":
+        playDodgeAnim();
+      case "weekend-1-dodgespin":
+        playDodgeAnim();
+
+      // BF ALWAYS gets punched.
+      case "weekend-1-hithigh":
+        playHitHighAnim();
+      case "weekend-1-hitlow":
+        playHitLowAnim();
+      case "weekend-1-hitspin":
+        playHitSpinAnim();
+
+      case "weekend-1-bfuppercutprep":
+        playUppercutPrepAnim();
+      case "weekend-1-bfuppercut":
+        playUppercutAnim(true);
+
+      case "weekend-1-darnelluppercutprep":
+        playIdleAnim();
+      case "weekend-1-darnelluppercut":
+        playUppercutHitAnim();
+
+      case "weekend-1-idle":
+        playIdleAnim();
+      case "weekend-1-fakeout":
+        playFakeoutAnim();
+      case "weekend-1-taunt":
+        playTauntConditionalAnim();
+      case "weekend-1-tauntforce":
+        playTauntAnim();
+      case "weekend-1-reversefakeout":
+        playCringeAnim();
+
+      // Singing Note kinds
+      case "weekend-1-bf-blazin":
+        playSingAnim(event.note.noteData);
+      case "weekend-1-bf-blazin-dodge":
+        playCoolSingAnim(event.note.noteData);
+
+      // Hey!!
+      case "weekend-1-bf-blazin-hey":
+        playHeyAnim();
+
+      default:
+        // trace('Unknown note kind: ' + event.note.kind);
+    }
+  }
+
+  function onNoteMiss(event:NoteScriptEvent)
+  {
+    holdTimer = 0;
+
+    while (flickerTimers.length > 0)
+    {
+      flickerTimers.shift()?.cancel();
+      this.blend = null;
+      this.color = 0xFFFFFFFF;
+    }
+
+    // SPECIAL CASE: Darnell prepared to uppercut last time and BF missed! FINISH HIM!
+    if (isDarnellInUppercut())
+    {
+      playUppercutHitAnim();
+      return;
+    }
+
+    if (willMissBeLethal(event))
+    {
+      playHitLowAnim();
+      return;
+    }
+
+    if (cantUppercut)
+    {
+      playHitHighAnim();
+      return;
+    }
+
+    // Override the hit note animation.
+    switch (event.note.kind)
+    {
+      // BF fails to punch, and instead gets hit!
+      case "weekend-1-punchlow":
+        playHitLowAnim();
+      case "weekend-1-punchlowblocked":
+        playHitLowAnim();
+      case "weekend-1-punchlowdodged":
+        playHitLowAnim();
+      case "weekend-1-punchlowspin":
+        playHitSpinAnim();
+
+      // BF fails to punch, and instead gets hit!
+      case "weekend-1-punchhigh":
+        playHitHighAnim();
+      case "weekend-1-punchhighblocked":
+        playHitHighAnim();
+      case "weekend-1-punchhighdodged":
+        playHitHighAnim();
+      case "weekend-1-punchhighspin":
+        playHitSpinAnim();
+
+      // BF fails to block, and instead gets hit!
+      case "weekend-1-blockhigh":
+        playHitHighAnim();
+      case "weekend-1-blocklow":
+        playHitLowAnim();
+      case "weekend-1-blockspin":
+        playHitSpinAnim();
+
+      // BF fails to dodge, and instead gets hit!
+      case "weekend-1-dodgehigh":
+        playHitHighAnim();
+      case "weekend-1-dodgelow":
+        playHitLowAnim();
+      case "weekend-1-dodgespin":
+        playHitSpinAnim();
+
+      // BF ALWAYS gets punched.
+      case "weekend-1-hithigh":
+        playHitHighAnim();
+      case "weekend-1-hitlow":
+        playHitLowAnim();
+      case "weekend-1-hitspin":
+        playHitSpinAnim();
+
+      // Fail to dodge the uppercut.
+      case "weekend-1-bfuppercutprep":
+        playPunchHighAnim();
+        cantUppercut = true;
+      case "weekend-1-bfuppercut":
+        playUppercutAnim(false);
+
+      // Darnell's attempt to uppercut, BF dodges or gets hit.
+      case "weekend-1-darnelluppercutprep":
+        playIdleAnim();
+      case "weekend-1-darnelluppercut":
+        playUppercutHitAnim();
+
+      case "weekend-1-idle":
+        playIdleAnim();
+      case "weekend-1-fakeout":
+        playHitHighAnim();
+      case "weekend-1-taunt":
+        playTauntConditionalAnim();
+      case "weekend-1-tauntforce":
+        playTauntAnim();
+      case "weekend-1-reversefakeout":
+        playCringeAnim(); // TODO: Which anim?
+
+      // Singing Note kinds
+      case "weekend-1-bf-blazin":
+        if (event.note.noteData.getDirection() == 2 || event.note.noteData.getDirection() == 3)
+        {
+          playHitLowAnim();
+        }
+        if (event.note.noteData.getDirection() == 0 || event.note.noteData.getDirection() == 1)
+        {
+          playHitHighAnim();
+        }
+      case "weekend-1-bf-blazin-dodge":
+        if (event.note.noteData.getDirection() == 2 || event.note.noteData.getDirection() == 3)
+        {
+          playHitLowAnim();
+        }
+        if (event.note.noteData.getDirection() == 0 || event.note.noteData.getDirection() == 1)
+        {
+          playHitHighAnim();
+        }
+
+      // Hey!!
+      case "weekend-1-bf-blazin-hey":
+        playHeyAnim();
+
+      default:
+        trace('Unknown note kind: ' + event.note.kind);
+    }
+  }
+
+  function willMissBeLethal(event:NoteScriptEvent):Bool
+  {
+    return (PlayState.instance.health + event.healthChange) <= 0.0;
+  }
+
+  function onNoteGhostMiss(event:GhostMissNoteScriptEvent)
+  {
+    if (willMissBeLethal(event))
+    {
+      // Darnell throws a punch so that BF dies.
+      playHitLowAnim();
+    }
+    else
+    {
+      // BF wildly throws punches but Darnell dodges.
+      playPunchHighAnim();
+    }
+  }
+
+  override function onAnimationFinished(name:String)
+  {
+    super.onAnimationFinished(name);
+  }
+
+  override function onSongRetry()
+  {
+    super.onSongRetry();
+    cantUppercut = false;
+    playIdleAnim();
+
+    GameOverSubState.musicSuffix = '-remnants';
+    GameOverSubState.blueBallSuffix = '-bf-nutpunch-remnants';
+  }
+
+  function getDarnell()
+  {
+    if (this.debug) return null;
+    return PlayState.instance.currentStage.getDad();
+  }
+
+  function moveToBack()
+  {
+    if (this.debug) return;
+    this.zIndex = 2000;
+    PlayState.instance.currentStage.refresh();
+  }
+
+  function moveToFront()
+  {
+    if (this.debug) return;
+    this.zIndex = 3000;
+    PlayState.instance.currentStage.refresh();
+  }
+
+  function isDarnellPreppingUppercut():Void
+  {
+    return getDarnell().getCurrentAnimation() == 'uppercutPrep';
+  }
+
+  function isDarnellInUppercut():Void
+  {
+    return getDarnell().getCurrentAnimation() == 'uppercut' || getDarnell().getCurrentAnimation() == 'uppercut-hold';
+  }
+
+  function wasNoteHitPoorly(?event:HitNoteScriptEvent):Bool
+  {
+    return (event.judgement == "bad" || event.judgement == "shit");
+  }
+
+  function isPlayerLowHealth(?event:HitNoteScriptEvent):Bool
+  {
+    return PlayState.instance.health <= 0.30 * 2.0;
+  }
+
+  // ANIMATIONS
+  var alternate:Bool = false;
+
+  function doAlternate():String
+  {
+    alternate = !alternate;
+    return alternate ? '1' : '2';
+  }
+
+  function playBlockAnim(?judgement:String)
+  {
+    // on sick block, do a 3rd strike esque "tech" effect
+    if (judgement == 'sick')
+    {
+      var blendAnims:Array<Int> = [10, 0, 10, 0, 0, 10, 0, 0, 10, 0, 10];
+
+      for (blendMode in 0...blendAnims.length)
+      {
+        flickerTimers.push(new FlxTimer().start(blendMode / 60, function(_) {
+          if (blendAnims[blendMode] != 10) this.color = 0xFF0000FF;
+          else
+            this.color = 0xFFFFFFFF;
+
+          this.blend = blendAnims[blendMode];
+        }));
+      }
+    }
+
+    this.playAnimation('block', true, false);
+    PlayState.instance?.camGame?.shake(0.002, 0.1);
+    moveToBack();
+  }
+
+  function playSingAnim(leNoteData)
+  {
+    this.playSingAnimation(leNoteData.getDirection(), false);
+    moveToBack();
+  }
+
+  function playCoolSingAnim(leNoteData)
+  {
+    this.playSingAnimation(leNoteData.getDirection(), false, 'dodge');
+    moveToBack();
+  }
+
+  function playHeyAnim()
+  {
+    this.playAnimation('hey', true, false);
+    moveToFront();
+  }
+
+  function playCringeAnim()
+  {
+    this.playAnimation('cringe', true, false);
+    moveToBack();
+  }
+
+  function playDodgeAnim()
+  {
+    this.playAnimation('dodge', true, false);
+    moveToBack();
+  }
+
+  function playIdleAnim()
+  {
+    this.playAnimation('idle', false, false);
+    moveToBack();
+  }
+
+  function playFakeoutAnim()
+  {
+    this.playAnimation('fakeout', true, false);
+    moveToBack();
+  }
+
+  function playUppercutPrepAnim()
+  {
+    this.playAnimation('uppercutPrep', true, false);
+    moveToFront();
+  }
+
+  function playUppercutAnim(hit:Bool)
+  {
+    this.playAnimation('uppercut', true, false);
+    if (hit)
+    {
+      PlayState.instance?.camGame?.shake(0.005, 0.25);
+    }
+    moveToFront();
+  }
+
+  function playUppercutHitAnim()
+  {
+    this.playAnimation('uppercutHit', true, false);
+    PlayState.instance?.camGame?.shake(0.005, 0.25);
+    moveToBack();
+  }
+
+  function playHitHighAnim()
+  {
+    this.playAnimation('hitHigh', true, false);
+    PlayState.instance?.camGame?.shake(0.0025, 0.15);
+    moveToBack();
+  }
+
+  function playHitLowAnim()
+  {
+    this.playAnimation('hitLow', true, false);
+    PlayState.instance?.camGame?.shake(0.0025, 0.15);
+    moveToBack();
+  }
+
+  function playHitSpinAnim()
+  {
+    this.playAnimation('hitSpin', true, false, true);
+    PlayState.instance?.camGame?.shake(0.0025, 0.15);
+    moveToBack();
+  }
+
+  function playPunchHighAnim()
+  {
+    var postfix:String = doAlternate();
+    this.playAnimation('punchHigh$postfix', true, false);
+    moveToFront();
+  }
+
+  function playPunchLowAnim()
+  {
+    var postfix:String = doAlternate();
+    this.playAnimation('punchLow$postfix', true, false);
+    moveToFront();
+  }
+
+  function playTauntConditionalAnim()
+  {
+    if (getCurrentAnimation() == "fakeout")
+    {
+      playTauntAnim();
+    }
+    else
+    {
+      playIdleAnim();
+    }
+  }
+
+  function playTauntAnim()
+  {
+    this.playAnimation('taunt', true, false);
+    moveToBack();
+  }
+
+  override public function isOnScreen(?camera:FlxCamera):Bool
+  {
+    // this is currently really fucky for whatever reason, so just render it all the time for now.
+    // what can go wrong?
+    return true;
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "version": "2.2.8",
+  "songName": "Pico (Remnants Mix)",
+  "artist": "Loopy",
+  "charter": "RhysRJJ + Sammy The Goog",
+  "offsets": {},
+  "playData": {
+    "difficulties": ["easy", "normal", "hard"],
+    "characters": {
+      "player": "bf-remnants",
+      "girlfriend": "gf-remnants",
+      "opponent": "pico-remnants",
+      "instrumental": "remnants",
+      "altInstrumentals": ["pico", ""],
+      "opponentVocals": ["pico-remnants"],
+      "playerVocals": ["bf-remnants"]
+    },
+    "stage": "phillyTrainRemnants",
+    "noteStyle": "funkin",
+    "ratings": {
+      "easy": 2,
+      "normal": 3,
+      "hard": 6
+    },
+    "album": "remnants",
+    "stickerPack": "remnants-default",
+    "previewStart": 0.339733179021165,
+    "previewEnd": 0.490720460416634
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.7",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 150,
+      "bt": [4, 4, 4, 4]
+    }
+  ]
+}

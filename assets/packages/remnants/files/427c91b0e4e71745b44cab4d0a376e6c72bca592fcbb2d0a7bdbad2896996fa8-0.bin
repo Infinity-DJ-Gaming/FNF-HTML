@@ -1,0 +1,60 @@
+{
+  "renderType": "sparrow",
+  "version": "1.0.1",
+  "offsets": [-50, -150],
+  "danceEvery": 2,
+  "scale": 1,
+  "name": "Remnants Soul BF",
+  "cameraOffsets": [0, 50],
+  "flipX": false,
+  "isPixel": false,
+  "singTime": 8,
+  "startingAnimation": "idle",
+  "healthIcon": {
+    "id": "soul-remnants",
+    "isPixel": false
+  },
+  "assetPath": "characters/bfSoul-remnants",
+  "animations": [
+    {
+      "frameIndices": [],
+      "prefix": "SoulBF Idle Dance",
+      "offsets": [-4, 7],
+      "frameRate": 24,
+      "name": "idle",
+      "looped": true
+    },
+    {
+      "frameIndices": [],
+      "prefix": "SoulBF Left Pose",
+      "offsets": [-94, -16],
+      "frameRate": 24,
+      "name": "singLEFT",
+      "looped": false
+    },
+    {
+      "frameIndices": [],
+      "prefix": "SoulBF Down Pose",
+      "offsets": [-96, -14],
+      "frameRate": 24,
+      "name": "singDOWN",
+      "looped": false
+    },
+    {
+      "frameIndices": [],
+      "prefix": "SoulBF Up Pose",
+      "offsets": [-79, 48],
+      "frameRate": 24,
+      "name": "singUP",
+      "looped": false
+    },
+    {
+      "frameIndices": [],
+      "prefix": "SoulBF Right Pose",
+      "offsets": [-67, -22],
+      "frameRate": 24,
+      "name": "singRIGHT",
+      "looped": false
+    }
+  ]
+}

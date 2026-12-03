@@ -1,0 +1,75 @@
+{
+  "version": "1.0.0",
+  "name": "Remnants GF",
+  "assetPath": "shared:characters/gf-remnants/base",
+  "startingAnimation": "danceRight",
+  "renderType": "animateatlas",
+  "offsets": [-13, 5],
+  "cameraOffsets": [13, 7.5],
+  "singTime": 8.0,
+  "atlasSettings": {
+    "useRenderTexture": true
+  },
+  "animations": [
+    {
+      "name": "danceLeft",
+      "prefix": "Dance Left"
+    },
+    {
+      "name": "danceRight",
+      "prefix": "Dance Right"
+    },
+    {
+      "name": "danceLeft-spooky",
+      "prefix": "Dance Spooky Left"
+    },
+    {
+      "name": "danceRight-spooky",
+      "prefix": "Dance Spooky Right"
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "Left"
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Down"
+    },
+    {
+      "name": "singUP",
+      "prefix": "Up"
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Right"
+    },
+    {
+      "name": "cheer",
+      "prefix": "Cheer"
+    },
+    {
+      "name": "combo50",
+      "prefix": "Cheer"
+    },
+    {
+      "name": "drop70",
+      "prefix": "Sad",
+      "frameIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    },
+    {
+      "name": "hairBlow",
+      "prefix": "Idle Hair Blow",
+      "frameIndices": [0, 1, 2, 3]
+    },
+    {
+      "name": "hairFall",
+      "prefix": "Hair Fall",
+      "frameIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    },
+    {
+      "name": "scared",
+      "prefix": "Scared",
+      "frameIndices": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+    }
+  ]
+}

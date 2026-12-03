@@ -1,0 +1,149 @@
+{
+  "version": "1.0.0",
+  "cameraZoom": 0.575,
+  "props": [
+    {
+      "zIndex": 10,
+      "danceEvery": 0,
+      "position": [-607, -175],
+      "scale": [1, 1],
+      "name": "sky",
+      "animType": "sparrow",
+      "isPixel": false,
+      "scroll": [0.5, 0.5],
+      "assetPath": "remnants/Sky",
+      "animations": []
+    },
+    {
+      "zIndex": 20,
+      "danceEvery": 0,
+      "position": [-245, -175],
+      "scale": [1, 1],
+      "name": "backBuildings",
+      "animType": "sparrow",
+      "isPixel": false,
+      "scroll": [0.65, 0.65],
+      "assetPath": "remnants/Buildings",
+      "animations": []
+    },
+    {
+      "zIndex": 59,
+      "danceEvery": 0,
+      "position": [910, 530],
+      "scale": [1, 1],
+      "flipX": false,
+      "name": "lightsBack",
+      "animType": "sparrow",
+      "flipY": false,
+      "isPixel": false,
+      "scroll": [1, 1],
+      "assetPath": "remnants/StreetlightsBack",
+      "animations": []
+    },
+    {
+      "zIndex": 60,
+      "danceEvery": 0,
+      "position": [630, 255],
+      "scale": [1, 1],
+      "flipX": false,
+      "name": "lightsFront",
+      "animType": "sparrow",
+      "flipY": false,
+      "isPixel": false,
+      "scroll": [1, 1],
+      "assetPath": "remnants/StreetlightsFront",
+      "animations": []
+    },
+    {
+      "danceEvery": 0,
+      "zIndex": 49,
+      "position": [950, 860],
+      "scale": [1, 1],
+      "animType": "sparrow",
+      "name": "fence",
+      "isPixel": false,
+      "assetPath": "remnants/Fence",
+      "scroll": [0.95, 1],
+      "animations": []
+    },
+    {
+      "danceEvery": 0,
+      "zIndex": 50,
+      "position": [-300, 0],
+      "scale": [1, 1],
+      "animType": "sparrow",
+      "name": "street",
+      "isPixel": false,
+      "assetPath": "remnants/Streets",
+      "scroll": [1, 1],
+      "animations": []
+    },
+    {
+      "danceEvery": 0,
+      "zIndex": 999,
+      "position": [2330, -100],
+      "scale": [1, 1],
+      "animType": "sparrow",
+      "name": "frontPole",
+      "isPixel": false,
+      "assetPath": "remnants/FrontPole",
+      "scroll": [1, 1],
+      "animations": []
+    },
+    {
+      "danceEvery": 0,
+      "zIndex": 800,
+      "position": [550, 608],
+      "scale": [1, 1],
+      "animType": "sparrow",
+      "name": "paper",
+      "isPixel": false,
+      "startingAnimation": "paperBlow",
+      "assetPath": "remnants/paper",
+      "scroll": [1.1, 1.1],
+      "alpha": 0,
+      "animations": [
+        {
+          "name": "paperBlow",
+          "prefix": "Paper Blowing",
+          "frameRate": 24,
+          "flipX": false,
+          "looped": true,
+          "flipY": false
+        }
+      ]
+    },
+    {
+      "danceEvery": 0,
+      "zIndex": 690,
+      "position": [920, 1275],
+      "scale": [1, 1],
+      "animType": "sparrow",
+      "name": "spraycanPile",
+      "isPixel": false,
+      "assetPath": "remnants/spraycans/spraycans",
+      "scroll": [1, 1],
+      "alpha": 1,
+      "animations": []
+    }
+  ],
+  "characters": {
+    "bf": {
+      "zIndex": 300,
+      "cameraOffsets": [-550, -175],
+      "position": [2076.5, 1390]
+    },
+    "gf": {
+      "zIndex": 100,
+      "position": [1341, 1314],
+      "cameraOffsets": [0, 0]
+    },
+    "dad": {
+      "zIndex": 200,
+      "cameraOffsets": [311, -210.5],
+      "position": [928, 1509]
+    }
+  },
+  "name": "Philly Streets (Remnants)",
+  "directory": "weekend1"
+}

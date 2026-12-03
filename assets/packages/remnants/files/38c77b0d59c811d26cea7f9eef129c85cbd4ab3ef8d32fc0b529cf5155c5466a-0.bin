@@ -1,0 +1,128 @@
+{
+  "version": "1.0.0",
+  "name": "Remnants BF (Christmas)",
+  "assetPath": "shared:characters/bf-remnants/christmas",
+  "flipX": true,
+  "healthIcon": {
+    "id": "bf-christmas-remnants"
+  },
+  "offsets": [9, 1],
+  "cameraOffsets": [-9, 60],
+  "death": {
+    "cameraZoom": 1.45,
+    "cameraOffsets": [25, -125]
+  },
+  "atlasSettings": {
+    "swfMode": false
+  },
+  "renderType": "multianimateatlas",
+  "singTime": 8.0,
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "Idle",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "Left",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Down",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singUP",
+      "prefix": "Up",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Right",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singLEFT-perfect",
+      "prefix": "Left Perfect",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singDOWN-perfect",
+      "prefix": "Down Perfect",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singUP-perfect",
+      "prefix": "Up Perfect",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singRIGHT-perfect",
+      "prefix": "Right Perfect",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "Left Miss",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "Down Miss",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "Up Miss",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "Right Miss",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "hey",
+      "prefix": "Hey",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "ayo",
+      "prefix": "Ayo",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "ayo-hold",
+      "prefix": "Ayo",
+      "frameIndices": [5],
+      "looped": true,
+      "offsets": [0, 0]
+    },
+    {
+      "name": "aww",
+      "prefix": "Aww",
+      "offsets": [0, 0]
+    },
+    {
+      "assetPath": "shared:characters/bf-remnants/death",
+      "name": "firstDeath",
+      "prefix": "Death Intro",
+      "offsets": [-8, 41]
+    },
+    {
+      "assetPath": "shared:characters/bf-remnants/death",
+      "name": "deathLoop",
+      "prefix": "Death Loop",
+      "looped": true,
+      "offsets": [-8, 41]
+    },
+    {
+      "assetPath": "shared:characters/bf-remnants/death",
+      "name": "deathConfirm",
+      "prefix": "Death Confirm",
+      "offsets": [-8, 41]
+    }
+  ]
+}

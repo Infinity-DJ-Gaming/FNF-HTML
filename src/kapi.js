@@ -1,4 +1,4 @@
-import {clamp} from './core.js?v=52a31721d8bc6d';
+import {clamp} from './core.js?v=8ecd9fa1d4a9fb';
 
 export const isKapi=choice=>choice?.source==='arcade-showdown';
 export const KAPI_LANGUAGES={english:'',spanish:'-es',portuguese:'-pt',russian:'-ru'};

@@ -1,0 +1,39 @@
+{
+  "version": "2.2.8",
+  "songName": "2hot (BF Remnants Mix)",
+  "artist": "LunarzNova (ft. katsuki)",
+  "charter": "Sammy The Goog",
+  "offsets": {},
+  "playData": {
+    "difficulties": ["easy", "normal", "hard"],
+    "characters": {
+      "player": "bf-remnants",
+      "girlfriend": "gf-remnants",
+      "opponent": "darnell-remnants",
+      "instrumental": "bfremnants",
+      "altInstrumentals": ["", "remnants"],
+      "opponentVocals": ["darnell-remnants"],
+      "playerVocals": ["bf-remnants"]
+    },
+    "stage": "phillyStreetsRemnants",
+    "noteStyle": "funkin",
+    "ratings": {
+      "easy": 5,
+      "normal": 8,
+      "hard": 12
+    },
+    "album": "remnants",
+    "stickerPack": "remnants-weekend1",
+    "previewStart": 0.787342084669432,
+    "previewEnd": 0.957558367502562
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.7",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 182,
+      "bt": [4, 4, 4, 4]
+    }
+  ]
+}

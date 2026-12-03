@@ -1,0 +1,74 @@
+{
+  "version": "1.0.0",
+  "name": "Remnants Tankman",
+  "renderType": "multianimateatlas",
+  "assetPath": "shared:characters/tankman-remnants/basic",
+  "offsets": [3, -44],
+  "cameraOffsets": [-3, 32],
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "idle"
+    },
+    {
+      "name": "danceLeft",
+      "prefix": "idle dance left"
+    },
+    {
+      "name": "danceRight",
+      "prefix": "idle dance right"
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "left"
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "down"
+    },
+    {
+      "name": "singUP",
+      "prefix": "up"
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "right"
+    },
+    {
+      "assetPath": "shared:characters/tankman-remnants/extra-animations",
+      "name": "hehPrettyGood",
+      "prefix": "pretty good",
+      "offsets": [20, -40]
+    },
+    {
+      "assetPath": "shared:characters/tankman-remnants/extra-animations",
+      "name": "ugh",
+      "prefix": "ugh",
+      "offsets": [20, -40]
+    },
+    {
+      "assetPath": "shared:characters/tankman-remnants/extra-animations",
+      "name": "laugh",
+      "prefix": "laugh",
+      "offsets": [20, -40]
+    },
+    {
+      "assetPath": "shared:characters/tankman-remnants/extra-animations",
+      "name": "beat it",
+      "prefix": "beat it",
+      "offsets": [20, -40]
+    },
+    {
+      "assetPath": "shared:characters/tankman-remnants/extra-animations",
+      "name": "augh",
+      "prefix": "augh",
+      "offsets": [20, -40]
+    },
+    {
+      "assetPath": "shared:characters/tankman-remnants/extra-animations",
+      "name": "problem",
+      "prefix": "Problem",
+      "offsets": [20, -40]
+    }
+  ]
+}

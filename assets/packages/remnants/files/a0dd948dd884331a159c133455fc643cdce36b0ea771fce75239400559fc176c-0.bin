@@ -1,0 +1,181 @@
+package funkin.remnants.songs;
+
+class DadBattleRemnantsMixSong extends Song
+{
+  public function new()
+  {
+    super('dadbattle',
+      {
+        variation: 'remnants'
+      });
+  }
+
+  public override function isSongNew(currentDifficulty:String, currentVariation:String):Bool
+  {
+    if (currentVariation == 'remnants') return !Save.instance.hasBeatenSong(this.id, null, this.variation);
+    return false;
+  }
+
+  var bfAttackSound:FunkinSound;
+  var dadKickSound:FunkinSound;
+
+  var attackerNotes:Array<SongNoteData> = [];
+  var slipIndex:Int = -1;
+
+  function onCreate():Void
+  {
+    bfAttackSound = FunkinSound.load(Paths.sound('bfAttack'), 0.5);
+    dadKickSound = FunkinSound.load(Paths.sound('dadKick'), 0.5);
+
+    slipIndex = -1;
+  }
+
+  function onSongLoaded(event:SongLoadScriptEvent)
+  {
+    attackerNotes = event.notes.filter((note:SongNoteData) -> {
+      var i:Int = 0;
+      while (note.params.length > i)
+      {
+        if (note.params[i].name == 'battle-slip') note.params.remove(note.params[i]);
+        i++;
+      }
+
+      return note.kind == 'battle-dodge-remnants';
+    });
+
+    if (RemnantsContentUtil.getChance('daddysGreatSlip'))
+    {
+      var randomAttackNote:SongNoteData = attackerNotes[FlxG.random.int(0, attackerNotes.length - 1)];
+      randomAttackNote.params.push({name: "battle-slip", value: true});
+      trace("Placed slip note at " + randomAttackNote.time + "!");
+    }
+  }
+
+  function onUpdate(event:UpdateScriptEvent):Void
+  {
+    while (attackerNotes.length > 0)
+    {
+      if (Conductor.instance.songPosition < attackerNotes[0]?.time) break;
+
+      var note:SongNoteData = attackerNotes.shift();
+
+      var attacker:BaseCharacter = null;
+      var target:BaseCharacter = null;
+      var attackSound:FunkinSound = null;
+
+      if (note.getStrumlineIndex() != 0)
+      {
+        attacker = PlayState.instance.currentStage.getBoyfriend();
+        target = PlayState.instance.currentStage.getDad();
+        attackSound = bfAttackSound;
+      }
+      else
+      {
+        attacker = PlayState.instance.currentStage.getDad();
+        target = PlayState.instance.currentStage.getBoyfriend();
+        attackSound = dadKickSound;
+      }
+
+      attacker.holdTimer = 0;
+      attacker.playAnimation('attack', true, false);
+      attackSound.play(true);
+
+      var higher:Int = Math.max(attacker.zIndex, target.zIndex);
+      var lower:Int = Math.min(attacker.zIndex, target.zIndex);
+      attacker.zIndex = higher;
+      target.zIndex = lower;
+      PlayState.instance.currentStage.refresh();
+    }
+  }
+
+  function onNoteHit(event:HitNoteScriptEvent)
+  {
+    var main:BaseCharacter = null;
+    var opposite:BaseCharacter = null;
+    var attackSound:FunkinSound = null;
+
+    if (event.note.noteData.getMustHitNote())
+    {
+      main = PlayState.instance.currentStage.getBoyfriend();
+      opposite = PlayState.instance.currentStage.getDad();
+      attackSound = bfAttackSound;
+    }
+    else
+    {
+      main = PlayState.instance.currentStage.getDad();
+      opposite = PlayState.instance.currentStage.getBoyfriend();
+      attackSound = dadKickSound;
+    }
+
+    switch (event.note.kind)
+    {
+      case 'battle-prepare-remnants':
+        main.holdTimer = 0;
+        main.playAnimation('preAttack', true, false);
+
+      case 'battle-attack-remnants':
+        var getsHit:Bool = FlxG.random.bool(50);
+
+        var animName:String = getsHit ? 'hit' : 'dodge';
+        if (!getsHit && opposite.hasAnimation('block')) animName = 'block';
+
+        main.holdTimer = 0;
+        opposite.holdTimer = 0;
+
+        main.playAnimation('attack', true, false);
+        opposite.playAnimation(animName, true, false);
+
+        var higher:Int = Math.max(main.zIndex, opposite.zIndex);
+        var lower:Int = Math.min(main.zIndex, opposite.zIndex);
+        main.zIndex = higher;
+        opposite.zIndex = lower;
+        PlayState.instance.currentStage.refresh();
+
+        attackSound.play(true);
+
+        if (getsHit)
+        {
+          // Reward the player for a random outcome. I feel nice today.
+          // This does not apply when the opponents plays the note.
+          event.healthChange *= 1.5;
+
+          // Penalize the player for a random outcome. I feel EVIL today.
+          // I'm pretty sure this will be a Funkin' Remnants Remnant...
+          if (!event.note.noteData.getMustHitNote() && getsHit)
+          {
+            var penalty:Float = 0.15 * 2;
+            if (PlayState.instance.health - penalty >= 0)
+            {
+              PlayState.instance.health -= penalty;
+            }
+            else
+            {
+              PlayState.instance.health = 0.00001;
+            }
+          }
+        }
+
+      case 'battle-dodge-remnants':
+        var animName:String = main.hasAnimation('block') ? 'block' : 'dodge';
+
+        main.holdTimer = 0;
+        main.playAnimation(animName, true, false);
+    }
+  }
+
+  function onNoteMiss(event:NoteScriptEvent)
+  {
+    switch (event.note.kind)
+    {
+      case 'battle-dodge-remnants':
+        // Penalize the player for not hitting the note.
+        event.healthChange -= 0.15 * 2;
+
+        // Play the hit animation instead of a miss one.
+        var boyfriend:BaseCharacter = PlayState.instance.currentStage.getBoyfriend();
+        boyfriend.holdTimer = 0;
+        boyfriend.playAnimation('hit', true, false);
+        event.playSound = false;
+    }
+  }
+}

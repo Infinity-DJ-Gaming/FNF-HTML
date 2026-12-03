@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "name": "Remnants Nene",
+  "assetPath": "shared:characters/nene-remnants",
+  "startingAnimation": "danceRight",
+  "renderType": "animateatlas",
+  "offsets": [10, -84],
+  "cameraOffsets": [-10, 26],
+  "animations": [
+    {
+      "name": "danceLeft",
+      "prefix": "Idle",
+      "frameIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    },
+    {
+      "name": "danceRight",
+      "prefix": "Idle",
+      "frameIndices": [
+        16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30
+      ]
+    },
+    {
+      "name": "combo50",
+      "prefix": "Cheer"
+    },
+    {
+      "name": "drop70",
+      "prefix": "Laugh",
+      "frameIndices": [
+        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 7, 8, 9, 10, 11, 7, 8, 9, 10, 11,
+        7, 8, 9, 10, 11, 7, 8, 9, 10, 11, 7, 8, 9, 10, 11
+      ]
+    },
+    {
+      "name": "laughCutscene",
+      "prefix": "Laugh",
+      "frameIndices": [
+        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 7, 8, 9, 10, 11, 7, 8, 9, 10, 11,
+        7, 8, 9, 10, 11, 7, 8, 9, 10, 11, 7, 8, 9, 10, 11
+      ]
+    },
+    {
+      "name": "combo200",
+      "prefix": "Fawn",
+      "frameIndices": [
+        0, 1, 2, 3, 4, 5, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6,
+        6, 6, 6, 6, 6, 6
+      ]
+    },
+    {
+      "name": "raiseKnife",
+      "prefix": "KnifeRaise"
+    },
+    {
+      "name": "idleKnife",
+      "prefix": "KnifeIdle"
+    },
+    {
+      "name": "lowerKnife",
+      "prefix": "KnifeLower"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+package funkin.remnants.characters;
+
+import funkin.play.character.PicoPlayerBaseCharacter;
+
+class PicoDefaultRemnantsCharacter extends PicoPlayerBaseCharacter
+{
+  function new()
+  {
+    super('pico-default-remnants');
+  }
+}

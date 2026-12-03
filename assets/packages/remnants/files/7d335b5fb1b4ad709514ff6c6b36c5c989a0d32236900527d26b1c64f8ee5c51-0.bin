@@ -1,0 +1,251 @@
+package funkin.remnants.characters;
+
+import flixel.group.FlxTypedSpriteGroup;
+import funkin.play.character.PicoPlayerBaseCharacter;
+import funkin.play.GameOverSubState;
+import funkin.play.PauseSubState;
+
+class PicoRemnantsPlayerCharacter extends PicoPlayerBaseCharacter
+{
+  override function get_CACHE_IMAGE_PATHS():Array<String>
+  {
+    return [
+      "characters/neneKnife-remnants",
+      "shared:characters/pico-remnants/explosion-death/spritemap1",
+      "weekend1:remnants/spraycans/PicoBullet"
+    ];
+  }
+
+  function new()
+  {
+    super('pico-remnants-playable');
+
+    ignoreExclusionPref.push("fire");
+  }
+
+  override function onCreate(event:ScriptEvent)
+  {
+    super.onCreate(event); // Pico becomes a haxel logo without this super for some reason
+
+    GameOverSubState.musicSuffix = '-remnants-pico';
+    GameOverSubState.blueBallSuffix = '-pico';
+    GameOverSubState.animationSuffix = "";
+
+    PauseSubState.musicSuffix = '-remnants-pico';
+  }
+
+  /**
+   * Initialize and cache sprites used for the death animation,
+   * for use later.
+   */
+  override function createDeathSprites()
+  {
+    deathSpriteNene = FunkinSprite.createSparrow(0, 0, "characters/neneKnife-remnants");
+    var gf = PlayState.instance?.currentStage?.getGirlfriend();
+    deathSpriteNene.x = gf?.originalPosition?.x + 120;
+    deathSpriteNene.y = gf?.originalPosition?.y;
+    deathSpriteNene.zIndex = this.zIndex - 5;
+    deathSpriteNene.animation.addByPrefix('throw', "knife toss0", 24, false);
+    deathSpriteNene.visible = true;
+    deathSpriteNene.animation.onFinish?.add(function(name:String) {
+      deathSpriteNene.visible = false;
+    });
+  }
+
+  override function playAnimation(name:String, restart:Bool = false, ignoreOther:Bool = false, reversed:Bool = false):Void
+  {
+    // restore vocal volume to ensure emotes always play
+    if (name == "hey" || name == "cheer" || name == "burpSmile" || name == "burpSmileLong" || name == "burpShit") PlayState.instance?.vocals?.playerVolume = 1;
+
+    // Bugfix!
+    if (["firstDeath", "deathLoop", "deathConfirm"].contains(name) && GameOverSubState.animationSuffix.length > 0)
+    {
+      return playAnimation(name + GameOverSubState.animationSuffix, restart, ignoreOther);
+    }
+
+    if (name == "firstDeath")
+    {
+      // Standard death animation.
+      createDeathSprites();
+
+      GameOverSubState.instance?.add(deathSpriteNene);
+      deathSpriteNene.animation.play("throw");
+    }
+
+    if (name == "firstDeath-explosion")
+    {
+      // Explosion death animation.
+      doExplosionDeath();
+    }
+    else if (name == "deathConfirm-explosion")
+    {
+      doExplosionConfirm();
+    }
+
+    super.playAnimation(name, restart, ignoreOther, reversed);
+  }
+
+  override function onAnimationFinished(name:String)
+  {
+    super.onAnimationFinished(name);
+
+    if (name == 'firstDeath-explosion')
+    {
+      playAnimation('deathLoop-explosion', true, false);
+    }
+  }
+
+  public override function onPause(event:PauseScriptEvent)
+  {
+    super.onPause(event);
+
+    if (fadeTween != null) fadeTween.active = false;
+  }
+
+  public override function onResume(event:ScriptEvent)
+  {
+    super.onResume(event);
+
+    if (fadeTween != null) fadeTween.active = true;
+  }
+
+  public override function getDeathCameraOffsets():Array<Float>
+  {
+    var result = super.getDeathCameraOffsets();
+
+    if (GameOverSubState.blueBallSuffix == '-pico-explode-remnants')
+    {
+      return [result[0] - 125, result[1] + 75];
+    }
+
+    return [result[0], result[1]];
+  }
+
+  override function doExplosionDeath():Void
+  {
+    if (picoFlicker != null)
+    {
+      picoFlicker.stop(); // this sets visible to true, but we make it false a few lines down anyways
+    }
+
+    // Suffixed death sound will already play.
+    GameOverSubState.instance?.targetCameraZoom = 0.8;
+
+    HapticUtil.vibrate(0, 0.5);
+
+    // Death by Darnell's can.
+    new FlxTimer().start(1.85, function(tmr:FlxTimer) {
+      // Pico falls on his knees.
+      HapticUtil.vibrate(0, 0.1, 0.1, 1);
+    });
+
+    FlxTimer.wait(3.0, () -> {
+      if (GameOverSubState.instance == null) return;
+
+      afterPicoDeathExplosionIntro();
+    });
+  }
+
+  override function onSongRetry(event:ScriptEvent):Void
+  {
+    // Don't let these pile up.
+    clearCasings();
+
+    // Reset to standard death animation.
+    GameOverSubState.musicSuffix = '-remnants-pico';
+    GameOverSubState.blueBallSuffix = '-pico';
+    GameOverSubState.animationSuffix = "";
+    PauseSubState.musicSuffix = '-remnants-pico';
+  }
+
+  override function onAnimationFrame(name:String, frameNumber:Int, frameIndex:Int)
+  {
+    if (name == "firstDeath" && frameNumber == 36 - 1)
+    {
+      GameOverSubState.instance?.startDeathMusic(1.0, false);
+      // force the deathloop to play in here, since we are starting the music early it
+      // doesn't check this in gameover substate !
+      // also no animation suffix 🤔
+      playAnimation('deathLoop', false, false);
+    }
+
+    if (name == "cock" && frameNumber == 3)
+    {
+      createCasing();
+    }
+
+    if (!HapticUtil.hapticsAvailable || GameOverSubState.blueBallSuffix == '-pico-explode-remnants') return;
+
+    // Pico falls on his back.
+    if (name == 'firstDeath' && frameNumber == 20)
+    {
+      HapticUtil.vibrate(0, 0.1, 0.1, 1);
+    }
+
+    // Blood firework woohoo!!!!
+    if (name == 'deathLoop' && frameNumber % 2 == 0)
+    {
+      final randomAmplitude:Float = FlxG.random.float(0.1, 0.5);
+      final randomDuration:Float = FlxG.random.float(0.1, 0.3);
+
+      HapticUtil.vibrate(0, randomDuration, randomAmplitude);
+    }
+  }
+
+  override function createCasing():Void
+  {
+    if (casingGroup == null)
+    {
+      casingGroup = new FlxTypedSpriteGroup();
+      casingGroup.x = this.x + 250;
+      casingGroup.y = this.y + 100;
+      casingGroup.zIndex = 1000;
+      addToStage(casingGroup);
+    }
+
+    var casing = new CasingSpriteRemnants(0, 0);
+    if (casing != null) casingGroup.add(casing);
+  }
+
+  var fadeTween:FlxTween;
+
+  override function playCockGunAnim():Void
+  {
+    this.playAnimation('cock', true, true);
+    FunkinSound.playOnce(Paths.sound('Gun_Prep'), 1);
+
+    if (debug) return;
+    if (picoFade != null) picoFade.destroy();
+    picoFade = new FunkinSprite(this.x - 50, this.y);
+    picoFade.x -= this.animOffsets[0] + this.globalOffsets[0];
+    picoFade.y -= this.animOffsets[1] + this.globalOffsets[1];
+    picoFade.pixels = updateFramePixels();
+    picoFade.updateHitbox();
+    picoFade.alpha = 0.3;
+    picoFade.zIndex = this.zIndex - 3;
+    PlayState.instance?.currentStage?.add(picoFade);
+    PlayState.instance?.currentStage?.refresh();
+
+    if (fadeTween != null) fadeTween.cancel();
+    fadeTween = FlxTween.num(0, 1, 0.4,
+      {
+        onComplete: (_) -> {
+          fadeTween = null;
+        }
+      }, (num:Float) -> {
+        picoFade.scale.set(1 + (0.3 * num), 1 + (0.3 * num));
+        picoFade.alpha = 0.3 - (0.3 * num);
+      });
+  }
+
+  /**
+   * Play the animations where Pico shoots the can successfully.
+   */
+  override function playFireGunAnim():Void
+  {
+    final variant:Int = FlxG.random.int(1, 2);
+    this.playAnimation('shoot$variant', true, true);
+
+    FunkinSound.playOnce(Paths.soundRandom('shot', 1, 4));
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "version": "1.0.0",
+  "name": "Remnants GF (Car)",
+  "assetPath": "shared:characters/gf-remnants/car",
+  "startingAnimation": "danceRight",
+  "renderType": "animateatlas",
+  "cameraOffsets": [0, -196.5],
+  "animations": [
+    {
+      "name": "danceLeft",
+      "prefix": "Dance Left Car"
+    },
+    {
+      "name": "danceRight",
+      "prefix": "Dance Right Car"
+    },
+    {
+      "name": "idle-hold",
+      "prefix": "Dance Car Full",
+      "frameIndices": [10, 11, 12, 25, 26, 27],
+      "looped": true
+    },
+    {
+      "name": "duck",
+      "prefix": "Duck Car",
+      "frameIndices": [0, 1, 2, 3, 4, 5, 6, 7, 4, 5, 6, 7, 4, 5, 6, 7, 4, 5]
+    },
+    {
+      "name": "duck-hold",
+      "prefix": "Duck Car",
+      "frameIndices": [2, 3, 5, 6, 7]
+    },
+    {
+      "name": "cheer",
+      "prefix": "Cheer Car"
+    },
+    {
+      "name": "combo50",
+      "prefix": "Cheer Car"
+    },
+    {
+      "name": "drop70",
+      "prefix": "Sad Car",
+      "frameIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    }
+  ]
+}

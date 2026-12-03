@@ -1,0 +1,18 @@
+package funkin.remnants.players.results.pico;
+
+class PicoRemnantsPerfectResults extends FunkinSprite
+{
+  function new(x:Float, y:Float)
+  {
+    super(x, y);
+
+    loadTextureAtlas("resultScreen/results-pico-remnants/resultsPERFECT", "shared");
+
+    anim.onFrameChange.add((animation:String, frame:Int) -> {
+      if (!HapticUtil.hapticsAvailable) return;
+
+      // Pico drop-kicking Nene.
+      if (frame == 52) HapticUtil.vibrate(0.1, 0.5, 1);
+    });
+  }
+}

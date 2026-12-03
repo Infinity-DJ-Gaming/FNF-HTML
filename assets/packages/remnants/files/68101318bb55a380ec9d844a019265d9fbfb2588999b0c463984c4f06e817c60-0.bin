@@ -1,0 +1,328 @@
+{
+  "version": "1.0.0",
+  "name": "Remnants Pico (Playable)",
+  "renderType": "multianimateatlas",
+  "assetPath": "shared:characters/pico-remnants/base",
+  "offsets": [-26, 9.7],
+  "cameraOffsets": [26, 31.5],
+  "flipX": true,
+  "death": {
+    "cameraZoom": 1,
+    "cameraOffsets": [135, -125]
+  },
+  "healthIcon": {
+    "id": "pico-remnants"
+  },
+  "atlasSettings": {
+    "swfMode": false,
+    "useRenderTexture": true
+  },
+  "animations": [
+    {
+      "prefix": "Idle",
+      "name": "idle"
+    },
+    {
+      "prefix": "Left",
+      "name": "singLEFT"
+    },
+    {
+      "prefix": "Down",
+      "name": "singDOWN"
+    },
+    {
+      "prefix": "Up",
+      "name": "singUP"
+    },
+    {
+      "prefix": "Right",
+      "name": "singRIGHT"
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Left Censor",
+      "name": "singLEFT-censor",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Left Censor Hold",
+      "name": "singLEFT-censor-hold",
+      "looped": true,
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Down Censor",
+      "name": "singDOWN-censor",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Down Censor Hold",
+      "name": "singDOWN-censor-hold",
+      "looped": true,
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Up Censor",
+      "name": "singUP-censor",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Up Censor Hold",
+      "name": "singUP-censor-hold",
+      "looped": true,
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Right Censor",
+      "name": "singRIGHT-censor",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Right Censor Hold",
+      "name": "singRIGHT-censor-hold",
+      "looped": true,
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Left Perfect",
+      "name": "singLEFT-perfect",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Down Perfect",
+      "name": "singDOWN-perfect",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Up Perfect",
+      "name": "singUP-perfect",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Right Perfect",
+      "name": "singRIGHT-perfect",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Left Perfect Censor",
+      "name": "singLEFT-perfect-censor",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Left Perfect Censor Hold",
+      "name": "singLEFT-perfect-censor-hold",
+      "offsets": [520, 200],
+      "looped": true
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Down Perfect Censor",
+      "name": "singDOWN-perfect-censor",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Down Perfect Censor Hold",
+      "name": "singDOWN-perfect-censor-hold",
+      "offsets": [520, 200],
+      "looped": true
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Up Perfect Censor",
+      "name": "singUP-perfect-censor",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Up Perfect Censor Hold",
+      "name": "singUP-perfect-censor-hold",
+      "offsets": [520, 200],
+      "looped": true
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Right Perfect Censor",
+      "name": "singRIGHT-perfect-censor",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Right Perfect Censor Hold",
+      "name": "singRIGHT-perfect-censor-hold",
+      "offsets": [520, 200],
+      "looped": true
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Left Miss",
+      "name": "singLEFTmiss",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Down Miss",
+      "name": "singDOWNmiss",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Up Miss",
+      "name": "singUPmiss",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Right Miss",
+      "name": "singRIGHTmiss",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Hey",
+      "name": "hey",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Cheer",
+      "name": "cheer",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Gun Reload",
+      "name": "cock",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Shoot 1",
+      "name": "shoot1",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Shoot 2",
+      "name": "shoot2",
+      "offsets": [520, 200]
+    },
+    {
+      "prefix": "Hit",
+      "name": "shootMISS",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Pissed Off",
+      "name": "intro1",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Shoot and Return",
+      "name": "intro2",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Burp Shit",
+      "name": "burpShit",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Shit",
+      "name": "shit",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Burp Smile",
+      "name": "burpSmile",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Burp Smile",
+      "name": "burpSmileLong",
+      "offsets": [520, 200],
+      "frameIndices": [
+        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19,
+        20, 21, 22, 23, 24, 25, 25, 26, 27, 28, 29, 30, 31, 31, 31, 31, 31, 31,
+        31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31,
+        31, 31, 31, 31, 31, 31
+      ]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Burp Hold",
+      "name": "burpHold",
+      "looped": true,
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Smile",
+      "name": "smile",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/playable",
+      "prefix": "Burp Censor",
+      "name": "shitCensor",
+      "offsets": [520, 200]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/death/base",
+      "prefix": "Death",
+      "name": "firstDeath",
+      "offsets": [40, 210]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/death/base",
+      "prefix": "Loop",
+      "name": "deathLoop",
+      "looped": true,
+      "offsets": [40, 210]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/death/base",
+      "prefix": "Confirm",
+      "name": "deathConfirm",
+      "offsets": [40, 210]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/death/explosion",
+      "prefix": "Death Explode",
+      "name": "firstDeath-explosion",
+      "offsets": [275, 990]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/death/explosion",
+      "prefix": "Loop Explode",
+      "name": "deathLoop-explosion",
+      "looped": true,
+      "offsets": [275, 990]
+    },
+    {
+      "assetPath": "shared:characters/pico-remnants/death/explosion",
+      "prefix": "Confirm Explode",
+      "name": "deathConfirm-explosion",
+      "offsets": [275, 990]
+    }
+  ]
+}

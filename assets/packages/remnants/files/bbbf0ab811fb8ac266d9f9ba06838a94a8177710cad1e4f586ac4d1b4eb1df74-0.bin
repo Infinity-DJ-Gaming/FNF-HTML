@@ -1,0 +1,65 @@
+package funkin.remnants.stages;
+
+import funkin.graphics.shaders.AdjustColorShader;
+
+class SketchRemnantsErectStage extends Stage
+{
+  function new()
+  {
+    super('sketchRemnantsErect');
+  }
+
+  var colorShaderBf:AdjustColorShader;
+  var colorShaderDad:AdjustColorShader;
+  var colorShaderGf:AdjustColorShader;
+
+  function buildStage()
+  {
+    super.buildStage();
+
+    if (!RemnantsOptions.getPerformanceOption())
+    {
+      colorShaderBf = new AdjustColorShader();
+      colorShaderDad = new AdjustColorShader();
+      colorShaderGf = new AdjustColorShader();
+
+      colorShaderBf.brightness = -3;
+      colorShaderBf.hue = 12;
+      colorShaderBf.contrast = 7;
+      colorShaderBf.saturation = 0;
+
+      colorShaderGf.brightness = -10;
+      colorShaderGf.hue = -9;
+      colorShaderGf.contrast = -4;
+      colorShaderGf.saturation = 0;
+
+      colorShaderDad.brightness = -10;
+      colorShaderDad.hue = -9;
+      colorShaderDad.contrast = -4;
+      colorShaderDad.saturation = 0;
+    }
+  }
+
+  /**
+   * Apply the shader to the character as it is added.
+   */
+  override function addCharacter(character:BaseCharacter, charType:CharacterType):Void
+  {
+    // Apply the shader automatically to each character as it gets added.
+    super.addCharacter(character, charType);
+
+    if (!RemnantsOptions.getPerformanceOption())
+    {
+      trace('Applied stage shader to ' + character.characterName);
+      switch (charType)
+      {
+        case CharacterType.BF:
+          character.shader = colorShaderBf;
+        case CharacterType.DAD:
+          character.shader = colorShaderDad;
+        case CharacterType.GF:
+          character.shader = colorShaderGf;
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "name": "REMNANTS EXTRAS",
+  "titleAsset": "storymenu/titles/remnants",
+  "capsule": {
+    "name": "Extras"
+  },
+  "visible": false,
+  "props": [],
+  "background": "#D4DBED",
+  "songs": [
+    "glitcher-remnants",
+    "tormentor-remnants",
+    "playtime-remnants",
+    "grieving-remnants"
+  ]
+}

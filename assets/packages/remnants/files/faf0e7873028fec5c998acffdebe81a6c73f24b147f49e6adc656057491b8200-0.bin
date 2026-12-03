@@ -1,0 +1,95 @@
+{
+  "remnants": {
+    "default": { "albumCover": "remnants-general" },
+    "erect": { "albumCover": "remnants-general" },
+    "pico": { "albumCover": "remnants-pico" },
+    "remnants": {
+      "albumCover": "remnants-remnants",
+      "secret": {
+        "albumCover": "remnants-ridge",
+        "difficulty": { "easy": 1, "normal": 2, "hard": 3 },
+        "name": "Ridge (Remnants Mix)",
+        "icon": "ridge-remnants",
+        "bpm": 145,
+        "capsuleTitle": "Expansion"
+      }
+    }
+  },
+  "tutorial": { "remnants": { "albumCover": "remnants-tutorial" } },
+  "bopeebo": { "remnants": { "albumCover": "remnants-week1" } },
+  "fresh": { "remnants": { "albumCover": "remnants-week1" } },
+  "dadbattle": { "remnants": { "albumCover": "remnants-week1" } },
+  "spookeez": { "remnants": { "albumCover": "remnants-week2" } },
+  "south": { "remnants": { "albumCover": "remnants-week2" } },
+  "monster": { "remnants": { "albumCover": "remnants-week2-scary" } },
+  "pico": { "remnants": { "albumCover": "remnants-week3" } },
+  "philly-nice": { "remnants": { "albumCover": "remnants-week3" } },
+  "blammed": { "remnants": { "albumCover": "remnants-week3" } },
+  "satin-panties": { "remnants": { "albumCover": "remnants-week4" } },
+  "high": { "remnants": { "albumCover": "remnants-week4" } },
+  "milf": { "remnants": { "albumCover": "remnants-week4" } },
+  "cocoa": { "remnants": { "albumCover": "remnants-week5" } },
+  "eggnog": { "remnants": { "albumCover": "remnants-week5" } },
+  "winter-horrorland": { "remnants": { "albumCover": "remnants-week5-scary" } },
+  "senpai": { "remnants": { "albumCover": "remnants-week6" } },
+  "roses": { "remnants": { "albumCover": "remnants-week6" } },
+  "thorns": { "remnants": { "albumCover": "remnants-week6" } },
+  "ugh": { "remnants": { "albumCover": "remnants-week7" } },
+  "guns": { "remnants": { "albumCover": "remnants-week7" } },
+  "stress": { "remnants": { "albumCover": "remnants-week7" } },
+  "darnell": {
+    "remnants": { "albumCover": "remnants-weekend1" },
+    "bfremnants": { "albumCover": "remnants-weekend1-bf" }
+  },
+  "lit-up": {
+    "remnants": { "albumCover": "remnants-weekend1" },
+    "bfremnants": { "albumCover": "remnants-weekend1-bf" }
+  },
+  "2hot": {
+    "remnants": { "albumCover": "remnants-weekend1" },
+    "bfremnants": { "albumCover": "remnants-weekend1-bf" }
+  },
+  "blazin": {
+    "remnants": { "albumCover": "remnants-weekend1" },
+    "bfremnants": { "albumCover": "remnants-weekend1-bf" }
+  },
+  "spaghetti": {
+    "remnants": { "albumCover": "remnants-spaghetti" }
+  },
+  "sugarcrash-remnants": {
+    "default": {
+      "ostName": "BACON CHEESE",
+      "albumCover": "remnants-expansion",
+      "secret": {
+        "albumCover": "remnants-smash",
+        "difficulty": { "easy": 4, "normal": 5, "hard": 6 },
+        "name": "Smash (Remnants Mix)",
+        "hideOSTName": true,
+        "icon": "smash-remnants",
+        "bpm": 144
+      }
+    }
+  },
+  "glitcher-remnants": {
+    "default": {
+      "albumCover": "remnants-glitcher",
+      "capsuleTitle": "Week X"
+    }
+  },
+  "tormentor-remnants": {
+    "default": {
+      "albumCover": "remnants-corruption",
+      "capsuleTitle": "Boyfriend"
+    }
+  },
+  "playtime-remnants": {
+    "default": { "albumCover": "remnants-huggy", "capsuleTitle": "Huggy" }
+  },
+  "grieving-remnants": {
+    "default": {
+      "albumCover": "remnants-grieving",
+      "ostName": "CINEMA OST",
+      "capsuleTitle": "Epilogue"
+    }
+  }
+}

@@ -1,0 +1,756 @@
+package funkin.remnants.songs;
+
+import funkin.play.GameOverSubState;
+import flixel.text.FlxText;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxTimerManager;
+import funkin.play.character.BaseCharacter;
+import funkin.play.character.CharacterDataParser;
+import funkin.mobile.input.ControlsHandler;
+import funkin.modding.events.ScriptEventDispatcher;
+import funkin.modding.events.SongTimeScriptEvent;
+import funkin.data.song.SongRegistry;
+import funkin.ui.FullScreenScaleMode;
+import funkin.util.TouchUtil;
+
+class StressRemnantsMixSong extends Song
+{
+  var tankmanGroup:TankmanSpriteGroupRemnants = null;
+  var bgSprite:FunkinSprite = null;
+
+  var hasPlayedCutscene:Bool = false;
+  var canSkipCutscene:Bool = false;
+  var cutsceneSkipped:Bool = false;
+  var isMobilePauseButtonPressed:Bool = false;
+  var skipText:FlxText;
+
+  var cutsceneConductor:Conductor;
+  var cutsceneTimerManager:FlxTimerManager;
+  var cutsceneMusic:FunkinSound;
+  var sequence:SongSequence;
+  var school:Bool = false;
+
+  public function new()
+  {
+    super('stress',
+      {
+        variation: 'remnants'
+      });
+
+    hasPlayedCutscene = false;
+  }
+
+  public override function isSongNew(currentDifficulty:String, currentVariation:String):Bool
+  {
+    if (currentVariation == 'remnants') return !Save.instance.hasBeatenSong(this.id, null, this.variation);
+    return false;
+  }
+
+  function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+
+    hasPlayedCutscene = false;
+    canSkipCutscene = false;
+    cutsceneSkipped = false;
+
+    bgSprite = new FunkinSprite(0, 0);
+    bgSprite.makeSolidColor(FlxG.width * 2, FlxG.height * 2, 0xFF000000);
+    bgSprite.screenCenter();
+    bgSprite.cameras = [PlayState.instance.camCutscene];
+    bgSprite.zIndex = -10000;
+    bgSprite.alpha = 0;
+    PlayState.instance.add(bgSprite);
+    PlayState.instance.refresh();
+
+    school = RemnantsContentUtil.getChance('schoolShootJoke');
+    if (school) FunkinMemory.cacheSound(Paths.sound('gameplay/secret/secret', "shared"));
+
+    PlayState.instance.comboPopUps.offsets =
+      {
+        if (!ControlsHandler.usingExternalInputDevice && Preferences.controlsScheme == 'Arrows')
+        {
+          // Mobile Offset
+          [30, 350];
+        }
+        else if (Preferences.downscroll)
+        {
+          // Downscroll Offset
+          [550, -190];
+        }
+        else
+        {
+          // Upscroll Offset
+          [550, 350];
+        }
+      };
+
+    if (!ControlsHandler.usingExternalInputDevice && Preferences.controlsScheme == 'Arrows') return;
+    PlayState.instance.comboPopUps.offsets[0] += (FlxG.width - FlxG.initialWidth) / 2;
+  }
+
+  public override function onCountdownStart(event:CountdownScriptEvent):Void
+  {
+    super.onCountdownStart(event);
+
+    if (!hasPlayedCutscene && !PlayState.instance.isChartingMode)
+    {
+      trace('Pausing countdown to play in-game cutscene (`stress-remnants`)');
+
+      hasPlayedCutscene = true;
+
+      event.cancel(); // CANCEL THE COUNTDOWN!
+
+      runCutscene();
+
+      bgSprite.alpha = 1;
+      FlxTween.tween(bgSprite, {alpha: 0}, 1);
+    }
+
+    if (!PlayState.instance.isMinimalMode)
+    {
+      if (tankmanGroup != null && !tankmanGroup.isValid())
+      {
+        // Destroy the tankman group if it's not valid.
+        cleanupTankmanGroup();
+      }
+
+      if (tankmanGroup == null)
+      {
+        // Initialize the tankman group if it's not available.
+        trace('Initializing tankman remnants group...');
+        tankmanGroup = new TankmanSpriteGroupRemnants(false);
+      }
+
+      if (tankmanGroup != null)
+      {
+        // resets the tankmen!
+        tankmanGroup.reset(0, 0);
+
+        tankmanGroup.zIndex = 30;
+        PlayState.instance.currentStage.add(tankmanGroup);
+        PlayState.instance.currentStage.refresh();
+      }
+      else
+      {
+        trace('Failed to initialize tankman group!');
+      }
+    }
+  }
+
+  var cutsceneSounds:Array<FunkinSound> = [];
+  var cutsceneTimeDummy:FunkinSound = null;
+
+  var cameraFollowPoint:FlxPoint = null;
+
+  var tankmanCutscene:FunkinSprite = null;
+  var picoCutscene:FunkinSprite = null;
+  var fakeBoyfriend:BaseCharacter = null;
+  var fakeGirlfriend:BaseCharacter = null;
+  var gfFaceplant:FunkinSprite = null;
+  var schoolImage:FunkinSprite = null;
+
+  function runCutscene():Void
+  {
+    PlayState.instance.isInCutscene = true;
+    PlayState.instance.mayPauseGame = false;
+    PlayState.instance.camHUD.visible = false;
+    PlayState.instance.camCutscene.visible = true;
+    PlayState.instance.currentCameraZoom = 1.035;
+
+    cameraFollowPoint = PlayState.instance.cameraFollowPoint;
+    cameraFollowPoint.setPosition(700, 500);
+    FlxG.camera.snapToTarget();
+
+    skipText = new FlxText(936 * FullScreenScaleMode.wideScale.x, 618 * FullScreenScaleMode.wideScale.y, 0,
+      'Skip [ ' + PlayState.instance.controls.getDialogueNameFromToken("CUTSCENE_ADVANCE", true) + ' ]', 20);
+
+    #if mobile
+    skipText.text = 'Skip [Pause Button]';
+    skipText.x -= 136;
+    #end
+
+    skipText.setFormat(Paths.font('vcr.ttf'), 40, 0xFFFFFFFF, "right", FlxTextBorderStyle.OUTLINE, 0xFF000000);
+    skipText.scrollFactor.set();
+    skipText.borderSize = 2;
+    skipText.alpha = 0;
+    PlayState.instance.add(skipText);
+
+    skipText.cameras = [PlayState.instance.camCutscene];
+
+    cutsceneTimerManager = new FlxTimerManager();
+    cutsceneSounds = [];
+
+    cutsceneMusic = FunkinSound.load(Paths.music("klaskiiRomper-remnants/klaskiiRomper-remnants", "week7"), 0, true);
+    cutsceneSounds.push(cutsceneMusic);
+
+    if (PlayState.instance.subtitles != null)
+    {
+      cutsceneTimeDummy = new FunkinSound();
+      cutsceneSounds.push(cutsceneTimeDummy);
+
+      // These are off-sync, so disabled for now.
+      // @SPG64 can you fix these pretty please ????
+      // @TechnikTil no i HATE funkin remnants
+      var subtitlesFile:String = 'songs/' + PlayState.instance.currentSong.id + '/subtitles/cutscene-remnants';
+
+      if (school)
+      {
+        subtitlesFile += '-secret';
+      }
+
+      if (!Preferences.naughtyness)
+      {
+        subtitlesFile += '-censored';
+      }
+
+      PlayState.instance.subtitles.assignSubtitles(subtitlesFile, cutsceneTimeDummy);
+    }
+
+    var tankTalkSuffix:String = (!Preferences.naughtyness) ? '-censored' : '';
+
+    var tankTalk:FunkinSound = FunkinSound.load(Paths.sound('stressCutscene1' + tankTalkSuffix), 1, false);
+    cutsceneSounds.push(tankTalk);
+
+    var tankTalk2:FunkinSound = FunkinSound.load(Paths.sound('stressCutscene2' + tankTalkSuffix), 1, false);
+    cutsceneSounds.push(tankTalk2);
+
+    gunPoint = FunkinSound.load(Paths.sound("gunPoint"), 1, false);
+    cutsceneSounds.push(gunPoint);
+
+    demonEye = FunkinSound.load(Paths.sound("demonEye"), 1, false);
+    cutsceneSounds.push(demonEye);
+
+    gunHit = FunkinSound.load(Paths.sound("picoArrives"), 1, false);
+    cutsceneSounds.push(gunHit);
+
+    steveDies = FunkinSound.load(Paths.sound("steveDies"), 1, false);
+    cutsceneSounds.push(steveDies);
+
+    gfFail = RemnantsContentUtil.getChance('facePlant');
+    if (gfFail) trace("Girlfriend is face-planting!");
+
+    if (school)
+    {
+      schoolSound = FunkinSound.load(Paths.sound("school"), 4, false);
+      cutsceneSounds.push(schoolSound);
+    }
+
+    var dadPosition:FlxPoint = PlayState.instance.currentStage.getDadPosition();
+    var gfPosition:FlxPoint = PlayState.instance.currentStage.getGirlfriendPosition();
+
+    PlayState.instance.currentStage.getDad().visible = false;
+    PlayState.instance.currentStage.getGirlfriend().visible = false;
+    PlayState.instance.currentStage.getBoyfriend().visible = false;
+
+    fakeGirlfriend = CharacterDataParser.fetchCharacter('gf-remnants-tankmen');
+    setupCharacter(fakeGirlfriend, CharacterType.GF);
+    PlayState.instance.currentStage.add(fakeGirlfriend);
+
+    fakeBoyfriend = CharacterDataParser.fetchCharacter('bf-remnants');
+    setupCharacter(fakeBoyfriend, CharacterType.BF);
+    PlayState.instance.currentStage.add(fakeBoyfriend);
+
+    tankmanCutscene = new TankCutsceneRemnants(dadPosition.x - 316, dadPosition.y - 725);
+    tankmanCutscene.zIndex = PlayState.instance.currentStage.getDad().zIndex;
+    PlayState.instance.currentStage.add(tankmanCutscene);
+
+    picoCutscene = new StressSpeakerCutsceneRemnants(gfPosition.x - 1194.5, gfPosition.y - 1130);
+    picoCutscene.zIndex = PlayState.instance.currentStage.getGirlfriend().zIndex;
+    picoCutscene.visible = false;
+    PlayState.instance.currentStage.add(picoCutscene);
+
+    if (gfFail)
+    {
+      gfFaceplant = FunkinSprite.createSparrow(gfPosition.x + 123.5, gfPosition.y - 139, "remnants/cutscene/gfFail");
+      gfFaceplant.animation.addByPrefix('faceplant', "", 24, false);
+      gfFaceplant.zIndex = PlayState.instance.currentStage.getBoyfriend().zIndex + 2;
+      gfFaceplant.visible = false;
+      gfFaceplant.animation.onFinish.add(() -> {
+        // loop the twitching, its too funny to only play once!
+        gfFaceplant.animation.play('faceplant', true, false, 10);
+      });
+      PlayState.instance.currentStage.add(gfFaceplant);
+    }
+
+    if (school)
+    {
+      var bfPosition:FlxPoint = PlayState.instance.currentStage.getBoyfriendPosition();
+
+      schoolImage = FunkinSprite.create(0, 0, "remnants/cutscene/school");
+      schoolImage.zIndex = PlayState.instance.currentStage.getBoyfriend().zIndex + 1;
+      schoolImage.scale.set(0.75, 0.75);
+      schoolImage.updateHitbox();
+      schoolImage.setPosition(bfPosition.x - schoolImage.width / 2, bfPosition.y - schoolImage.height + 5);
+      schoolImage.visible = false;
+      PlayState.instance.currentStage.add(schoolImage);
+    }
+
+    PlayState.instance.currentStage.refresh();
+
+    cutsceneConductor = new Conductor();
+
+    var songMusicData:Null<SongMusicData> = SongRegistry.instance.parseMusicData('stressCutscene');
+    if (songMusicData != null) cutsceneConductor.mapTimeChanges(songMusicData.timeChanges);
+    cutsceneConductor.onStepHit.add(onCutsceneStepHit);
+    cutsceneConductor.onBeatHit.add(onCutsceneBeatHit);
+
+    new FlxTimer(cutsceneTimerManager).start(0, function(_) {
+      tankmanCutscene.playAnimation('godEffingDamnIt', true);
+
+      tankTalk.play();
+
+      cutsceneMusic.play();
+      cutsceneMusic.fadeIn(5.0, 0.0, 0.1);
+
+      cameraFollowPoint.x = 500;
+      PlayState.instance.resetCamera(false, false, false);
+    });
+
+    var picoGfFell:Void->Void = null;
+
+    new FlxTimer(cutsceneTimerManager).start(15.9, function(_) {
+      cameraFollowPoint.setPosition(670, 330);
+      PlayState.instance.resetCamera(false, false, false);
+
+      fakeGirlfriend.destroy();
+      fakeGirlfriend = null;
+
+      gunPoint.play();
+
+      picoCutscene.visible = true;
+      picoCutscene.playAnimation("gfTurn", true);
+
+      new FlxTimer(cutsceneTimerManager).start(1.24, function(_) {
+        demonEye.play(true);
+      });
+
+      var picoAnimPhase:Int = 0;
+      picoCutscene.anim.onFinish.add((_) -> {
+        switch (picoAnimPhase)
+        {
+          case 0:
+            picoCutscene.playAnimation('picoSaves', true);
+            picoCutscene.onGirlfriendFell.add(picoGfFell);
+            PlayState.instance.currentCameraZoom = 0.8;
+            gunHit.play();
+
+            new FlxTimer(cutsceneTimerManager).start(1.05, function(_) {
+              steveDies.play();
+            });
+          case 1:
+            picoCutscene.playAnimation('idle', true);
+          default:
+            picoCutscene.visible = false;
+            PlayState.instance.currentStage.getGirlfriend().visible = true;
+        }
+
+        picoAnimPhase++;
+      });
+
+      PlayState.instance.tweenCameraZoom(1.3455, 2.1, true, FlxEase.quadInOut);
+    });
+
+    // Wait 2 frames before playing any animation, so Girlfriend falling makes sense.
+    picoGfFell = function() {
+      if (gfFail)
+      {
+        cameraFollowPoint.setPosition(670, 530);
+        PlayState.instance.resetCamera(false, false, false);
+
+        gfFaceplant.visible = true;
+        gfFaceplant.animation.play("faceplant", true);
+
+        // Replace Boyfriend and Girlfriend with just Boyfriend.
+        var oldBF:BaseCharacter = PlayState.instance.currentStage.getBoyfriend(true);
+        oldBF.destroy();
+        PlayState.instance.currentStage.characters.set('bf', fakeBoyfriend);
+        fakeBoyfriend.characterType = CharacterType.BF;
+        fakeBoyfriend = null;
+
+        PlayState.instance.currentStage.getBoyfriend().playAnimation('dodge', true, true);
+        PlayState.instance.currentStage.getBoyfriend().animation.onFinish.addOnce(() -> {
+          // force the idle animation.
+          PlayState.instance.currentStage.getBoyfriend().canPlayOtherAnims = true;
+          PlayState.instance.currentStage.getBoyfriend().dance(true);
+        });
+      }
+      else
+      {
+        fakeBoyfriend.destroy();
+        fakeBoyfriend = null;
+
+        PlayState.instance.currentStage.getBoyfriend().visible = true;
+        PlayState.instance.currentStage.getBoyfriend().playAnimation("bfCatch", true, true);
+        PlayState.instance.currentStage.getBoyfriend().animation.onFinish.addOnce(() -> {
+          // force the idle animation.
+          PlayState.instance.currentStage.getBoyfriend().canPlayOtherAnims = true;
+          PlayState.instance.currentStage.getBoyfriend().dance(true);
+        });
+      }
+    };
+
+    new FlxTimer(cutsceneTimerManager).start(20.492, function(_) {
+      tankmanCutscene.playAnimation("lookWhoItIs", true);
+      tankTalk2.play();
+    });
+
+    new FlxTimer(cutsceneTimerManager).start(21.192, function(_) {
+      cameraFollowPoint.setPosition(590, 510);
+      PlayState.instance.resetCamera(false, false, false);
+    });
+
+    if (school)
+    {
+      new FlxTimer(cutsceneTimerManager).start(27.192, function(_) {
+        cutsceneSkipped = true;
+        canSkipCutscene = false;
+
+        FlxTween.tween(skipText, {alpha: 0}, 0.5, {ease: FlxEase.quadOut});
+
+        cutsceneMusic.fadeOut(0.0000001, 0, function(_) {
+          cutsceneMusic.stop();
+          cutsceneMusic.destroy();
+          cutsceneMusic = null;
+        });
+
+        tankmanCutscene.anim.pause();
+        schoolImage.visible = true;
+        FunkinSound.playOnce(Paths.sound('gameplay/secret/secret', "shared"), 1);
+        PlayState.instance.tweenCameraZoom(1.035, 0.5, true, FlxEase.quadOut);
+        cameraFollowPoint.setPosition(990, 630);
+        tankTalk2.stop();
+        schoolSound.play();
+      });
+
+      new FlxTimer(cutsceneTimerManager).start(32.192, function(_) {
+        schoolImage.destroy();
+        endCutscene();
+        cutsceneConductor = null;
+      });
+    }
+    if (school) return;
+
+    new FlxTimer(cutsceneTimerManager).start(32.3, function(_) {
+      cameraFollowPoint.setPosition(990, 660);
+      PlayState.instance.resetCamera(false, false);
+
+      PlayState.instance.currentCameraZoom = 1.26;
+      PlayState.instance.tweenCameraZoom(1.36, 0.5, true, FlxEase.elasticOut);
+
+      PlayState.instance.currentStage.getBoyfriend().playSingAnimation(2, true);
+
+      // You can see the audience member getting cut off usually.
+      // Lets make sure we don't see that.
+      var tankman:StageProp = PlayState.instance.currentStage.getNamedProp('tankmanAudience3');
+      if (tankman != null) tankman.visible = false;
+
+      PlayState.instance.currentStage.getBoyfriend().animation.onFinish.addOnce(() -> {
+        PlayState.instance.currentStage.getBoyfriend().dance(true);
+
+        cameraFollowPoint.setPosition(590, 510);
+        PlayState.instance.resetCamera(false, false);
+
+        PlayState.instance.currentCameraZoom = 0.97;
+
+        // Let's show it again.
+        if (tankman != null) tankman.visible = true;
+      });
+    });
+
+    new FlxTimer(cutsceneTimerManager).start(34.4, function(_) {
+      cutsceneSkipped = true;
+      canSkipCutscene = false;
+
+      FlxTween.tween(skipText, {alpha: 0}, 0.5, {ease: FlxEase.quadOut});
+
+      cutsceneMusic.fadeOut(0.5, 0, function(_) {
+        cutsceneMusic.stop();
+        cutsceneMusic.destroy();
+        cutsceneConductor = null;
+        cutsceneMusic = null;
+      });
+    });
+
+    new FlxTimer(cutsceneTimerManager).start(36, function(_) {
+      PlayState.instance.cameraFollowPoint.setPosition(PlayState.instance.currentStage.getDad().cameraFocusPoint.x,
+        PlayState.instance.currentStage.getDad().cameraFocusPoint.y);
+      PlayState.instance.tweenCameraZoom(1, 0.5, false, FlxEase.quadInOut);
+
+      endCutscene();
+    });
+  }
+
+  function skipCutscene():Void
+  {
+    cutsceneSkipped = true;
+    canSkipCutscene = false;
+
+    PlayState.instance.camCutscene.fade(0xFF000000, 0.5, false, null, true);
+
+    while (cutsceneSounds.length > 0)
+    {
+      var sound:FunkinSound = cutsceneSounds.pop();
+      sound.fadeOut(0.5, 0, function(_) {
+        sound.stop();
+        sound.destroy();
+        sound = null;
+      });
+    }
+
+    // The camera used for subtitles is ABOVE `camCutscene`.
+    // So let's destroy it before anyone sees the problem!
+    if (PlayState.instance.subtitles != null)
+    {
+      PlayState.instance.subtitles.assignedSound = null;
+      PlayState.instance.subtitles.subtitlesData = null;
+      PlayState.instance.subtitles.setText([], true);
+      cutsceneTimeDummy = null;
+    }
+
+    new FlxTimer(cutsceneTimerManager).start(0.5, _ -> {
+      PlayState.instance.justUnpaused = true;
+      PlayState.instance.camCutscene.fade(0xFF000000, 0.5, true, null, true);
+
+      cutsceneConductor = null;
+
+      PlayState.instance.cameraFollowPoint.setPosition(PlayState.instance.currentStage.getDad().cameraFocusPoint.x,
+        PlayState.instance.currentStage.getDad().cameraFocusPoint.y);
+      PlayState.instance.resetCamera(true, true, true);
+
+      skipText.visible = false;
+
+      endCutscene();
+    });
+  }
+
+  function endCutscene():Void
+  {
+    cutsceneTimerManager.clear();
+    cutsceneTimerManager.destroy();
+    cutsceneTimerManager = null;
+
+    skipText.destroy();
+    skipText = null;
+
+    for (obj in [fakeBoyfriend, fakeGirlfriend, picoCutscene])
+    {
+      if (obj == null) continue;
+      obj.destroy();
+      obj = null;
+    }
+
+    tankmanCutscene.destroy();
+    tankmanCutscene = null;
+
+    if (PlayState.instance.subtitles != null)
+    {
+      PlayState.instance.subtitles.assignedSound = null;
+      PlayState.instance.subtitles.subtitlesData = null;
+      PlayState.instance.subtitles.setText([], true);
+    }
+
+    PlayState.instance.currentStage.getDad().visible = true;
+    PlayState.instance.currentStage.getGirlfriend().visible = true;
+    PlayState.instance.currentStage.getBoyfriend().visible = true;
+    PlayState.instance.currentStage.getBoyfriend().dance(true);
+
+    var tankman:StageProp = PlayState.instance.currentStage.getNamedProp('tankmanAudience3');
+    if (tankman != null) tankman.visible = true;
+
+    PlayState.instance.isInCutscene = false;
+    PlayState.instance.mayPauseGame = true;
+    PlayState.instance.startCountdown();
+  }
+
+  function setupCharacter(character:BaseCharacter, charType:CharacterType):Void
+  {
+    if (character == null) return;
+
+    var stageCharData:StageDataCharacter = null;
+    switch (charType)
+    {
+      case CharacterType.BF:
+        stageCharData = PlayState.instance.currentStage._data.characters.bf;
+        character.flipX = !character.getDataFlipX();
+      case CharacterType.GF:
+        stageCharData = PlayState.instance.currentStage._data.characters.gf;
+        character.flipX = character.getDataFlipX();
+      case CharacterType.DAD:
+        stageCharData = PlayState.instance.currentStage._data.characters.dad;
+        character.flipX = character.getDataFlipX();
+    }
+
+    character.resetCharacter(true);
+
+    if (stageCharData == null) return;
+
+    character.zIndex = stageCharData.zIndex;
+
+    character.x = stageCharData.position[0] - character.characterOrigin.x;
+    character.y = stageCharData.position[1] - character.characterOrigin.y;
+    character.originalPosition.set(character.x, character.y);
+
+    var finalScale = character.getBaseScale() * stageCharData.scale;
+    character.setScale(finalScale); // Don't use scale.set for characters!
+    character.cameraFocusPoint.x += stageCharData.cameraOffsets[0];
+    character.cameraFocusPoint.y += stageCharData.cameraOffsets[1];
+
+    character.scrollFactor.x = stageCharData.scroll[0];
+    character.scrollFactor.y = stageCharData.scroll[1];
+
+    character.alpha = stageCharData.alpha;
+    character.angle = stageCharData.angle;
+  }
+
+  function onUpdate(event:UpdateScriptEvent)
+  {
+    super.onUpdate(event);
+
+    if (cutsceneTimerManager != null)
+    {
+      cutsceneTimerManager.update(event.elapsed);
+    }
+
+    if (cutsceneTimeDummy != null)
+    {
+      cutsceneTimeDummy.time += event.elapsed * 1000;
+    }
+
+    if (cutsceneConductor != null && cutsceneMusic != null)
+    {
+      cutsceneConductor.update(cutsceneMusic.time);
+    }
+
+    #if mobile
+    isMobilePauseButtonPressed = TouchUtil.overlapsComplex(PlayState.instance.pauseButton) && TouchUtil.justPressed;
+    #end
+
+    if ((PlayState.instance.controls.CUTSCENE_ADVANCE || isMobilePauseButtonPressed) && !cutsceneSkipped)
+    {
+      if (!canSkipCutscene)
+      {
+        trace('Can\'t skip cutscene yet!');
+        if (skipText != null)
+        {
+          FlxTween.tween(skipText, {alpha: 1}, 0.5, {ease: FlxEase.quadOut});
+          new FlxTimer().start(0.5, _ -> {
+            canSkipCutscene = true;
+            trace('Can skip cutscene!');
+          });
+        }
+      }
+    }
+    if ((PlayState.instance.controls.CUTSCENE_ADVANCE || isMobilePauseButtonPressed) && !cutsceneSkipped && canSkipCutscene)
+    {
+      skipCutscene();
+      trace('Skipped cutscene!');
+    }
+  }
+
+  function onCutsceneStepHit():Void
+  {
+    var event:SongTimeScriptEvent = new SongTimeScriptEvent("SONG_STEP_HIT", cutsceneConductor.currentBeat, cutsceneConductor.currentStep);
+
+    if (fakeGirlfriend != null)
+    {
+      ScriptEventDispatcher.callEvent(fakeGirlfriend, event);
+    }
+  }
+
+  function onCutsceneBeatHit():Void
+  {
+    var event:SongTimeScriptEvent = new SongTimeScriptEvent("SONG_BEAT_HIT", cutsceneConductor.currentBeat, cutsceneConductor.currentStep);
+
+    if (fakeGirlfriend != null)
+    {
+      ScriptEventDispatcher.callEvent(fakeGirlfriend, event);
+    }
+  }
+
+  function onSongRetry(event:ScriptEvent)
+  {
+    super.onSongRetry(event);
+
+    hasPlayedCutscene = true;
+
+    if (!RemnantsOptions.getPerformanceOption()
+      && PlayState.instance.currentStage.storm0?.alpha > 0) PlayState.instance.currentStage.storm(0, 1);
+
+    // resets the tankmen!
+    tankmanGroup?.reset(0, 0);
+
+    if (PlayState.instance.currentStage?.getGirlfriend() != null)
+    {
+      PlayState.instance.currentStage?.getGirlfriend().reset();
+      trace('reset pico!');
+    }
+
+    // This game blows....
+    PlayState.instance?.currentStage?.refresh();
+  }
+
+  function onGameOver(event:ScriptEvent):Void
+  {
+    super.onGameOver(event);
+    sequence?.destroy();
+
+    if (!RemnantsOptions.getPerformanceOption()
+      && PlayState.instance.currentStage.storm0?.alpha > 0) PlayState.instance.currentStage.storm(0, 0);
+  }
+
+  function onSongLoaded(event:SongLoadScriptEvent)
+  {
+    sequence?.destroy();
+
+    var sequenceData = [];
+
+    if (!RemnantsOptions.getPerformanceOption())
+    {
+      sequenceData.push(
+        {
+          time: Conductor.instance.getBeatTimeInMs(96) / 1000,
+          callback: () -> {
+            PlayState.instance.currentStage.storm(1, 1);
+          }
+        });
+
+      sequenceData.push(
+        {
+          time: Conductor.instance.getBeatTimeInMs(160) / 1000,
+          callback: () -> {
+            PlayState.instance.currentStage.storm(0, 1);
+          }
+        });
+
+      sequenceData.push(
+        {
+          time: Conductor.instance.getBeatTimeInMs(223) / 1000,
+          callback: () -> {
+            PlayState.instance.currentStage.storm(1, 0.3);
+          }
+        });
+    }
+
+    sequence = new SongSequence(sequenceData);
+    sequence.startTime = 0;
+  }
+
+  function onDestroy(event:ScriptEvent):Void
+  {
+    super.onDestroy(event);
+
+    cleanupTankmanGroup();
+    sequence?.destroy();
+  }
+
+  function cleanupTankmanGroup():Void
+  {
+    if (tankmanGroup != null)
+    {
+      PlayState.instance.currentStage.remove(tankmanGroup);
+      tankmanGroup.destroy();
+      tankmanGroup = null;
+    }
+  }
+}

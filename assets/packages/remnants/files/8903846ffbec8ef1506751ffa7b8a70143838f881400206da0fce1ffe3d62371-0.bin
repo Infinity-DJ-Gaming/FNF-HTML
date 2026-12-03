@@ -1,0 +1,137 @@
+package funkin.remnants.characters;
+
+import funkin.data.notestyle.NoteStyleRegistry;
+import openfl.filters.DropShadowFilter;
+import funkin.ui.FullScreenScaleMode;
+import funkin.play.notes.Strumline;
+import funkin.Conductor;
+
+class BFPrototypeOpponentCharacter extends AnimateAtlasCharacter
+{
+  public var currentSustains:Array<Dynamic> = [];
+
+  public function new()
+  {
+    super('bf-prototype-opponent');
+  }
+
+  override public function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+
+    var dropShadowFilter:DropShadowFilter = new DropShadowFilter(0, 0, 0x000000, 1, 15, 15, 255);
+    filters = [dropShadowFilter];
+  }
+
+  override public function resetCharacter(resetCamera:Bool = true):Void
+  {
+    currentSustains = [];
+    super.resetCharacter(resetCamera);
+  }
+
+  override public function onAdd(event:ScriptEvent):Void
+  {
+    super.onAdd(event);
+
+    if (PlayState.instance != null)
+    {
+      var noteStyle:NoteStyle = NoteStyleRegistry.instance.fetchEntry('init-commit');
+
+      var strumline:Strumline = new Strumline(noteStyle, false, PlayState.instance.currentChart?.scrollSpeed);
+
+      strumline.onNoteIncoming.add(PlayState.instance.onStrumlineNoteIncoming);
+      PlayState.instance.add(strumline);
+
+      strumline.y = Preferences.downscroll ? FlxG.height - strumline.height - Constants.STRUMLINE_Y_OFFSET - noteStyle.getStrumlineOffsets()[1] : Constants.STRUMLINE_Y_OFFSET;
+
+      final cutoutSize = FullScreenScaleMode.gameCutoutSize.x / 2.5;
+      strumline.x = switch (characterType)
+      {
+        case CharacterType.DAD:
+          Constants.STRUMLINE_X_OFFSET + cutoutSize;
+
+        default:
+          (FlxG.width / 2 + Constants.STRUMLINE_X_OFFSET) + (cutoutSize / 2.0);
+      }
+
+      strumline.zIndex = 1000;
+      strumline.cameras = [PlayState.instance.camHUD];
+
+      if (characterType == CharacterType.DAD)
+      {
+        PlayState.instance.opponentStrumline.destroy();
+        PlayState.instance.opponentStrumline = strumline;
+      }
+      else if (characterType == CharacterType.BF)
+      {
+        PlayState.instance.playerStrumline.destroy();
+        PlayState.instance.playerStrumline = strumline;
+      }
+    }
+  }
+
+  override public function onNoteHit(event:HitNoteScriptEvent):Void
+  {
+    var isTarget:Bool = switch (characterType)
+    {
+      case CharacterType.BF:
+        event.note.noteData.getMustHitNote();
+      case CharacterType.DAD:
+        !event.note.noteData.getMustHitNote();
+      default:
+        false;
+    };
+
+    super.onNoteHit(event);
+
+    if (isTarget && event.note.length > 0)
+    {
+      currentSustains.push({noteData: event.note.noteData, elapsed: 0});
+    }
+  }
+
+  override public function onUpdate(event:UpdateScriptEvent):Void
+  {
+    var i:Int = 0;
+    while (i < currentSustains.length)
+    {
+      var data:Dynamic = currentSustains[i];
+
+      var stepBefore:Float = Math.floor(data.elapsed / Conductor.instance.stepLengthMs);
+      data.elapsed += event.elapsed * 1000;
+      var stepNow:Float = Math.floor(data.elapsed / Conductor.instance.stepLengthMs);
+
+      if (stepNow - stepBefore >= 1)
+      {
+        // No suffix support... we should be fine... right?
+        this.playSingAnimation(data.noteData.getDirection(), false, '');
+        this.holdTimer = 0;
+      }
+
+      if (data.elapsed >= data.noteData.length)
+      {
+        currentSustains.remove(data);
+      }
+
+      i++;
+    }
+
+    super.onUpdate(event);
+  }
+
+  override public function onCountdownStart(event:CountdownScriptEvent):Void
+  {
+    var strumline:Strumline = switch (characterType)
+    {
+      case CharacterType.DAD:
+        PlayState.instance?.opponentStrumline;
+      default:
+        PlayState.instance?.playerStrumline;
+    }
+
+    for (arrow in strumline?.strumlineNotes.members ?? [])
+    {
+      FlxTween.completeTweensOf(arrow);
+    }
+  }
+}

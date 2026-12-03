@@ -1,0 +1,74 @@
+{
+  "version": "1.0.0",
+  "name": "Remnants Mom (Car)",
+  "renderType": "animateatlas",
+  "assetPath": "shared:characters/mom-remnants-car",
+  "singTime": 8.0,
+  "healthIcon": {
+    "id": "mom-remnants"
+  },
+  "offsets": [-40, 15],
+  "cameraOffsets": [40, -52.5],
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "Idle"
+    },
+    {
+      "name": "idle-hold",
+      "prefix": "Idle",
+      "frameIndices": [10, 11, 12, 13],
+      "looped": true
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "Left"
+    },
+    {
+      "name": "singLEFT-hold",
+      "prefix": "Left",
+      "frameIndices": [4, 5, 6, 7],
+      "looped": true
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Down"
+    },
+    {
+      "name": "singDOWN-hold",
+      "prefix": "Down",
+      "frameIndices": [4, 5, 6, 7],
+      "looped": true
+    },
+    {
+      "name": "singUP",
+      "prefix": "Up"
+    },
+    {
+      "name": "singUP-hold",
+      "prefix": "Up",
+      "frameIndices": [4, 5, 6, 7],
+      "looped": true
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Right"
+    },
+    {
+      "name": "singRIGHT-hold",
+      "prefix": "Right",
+      "frameIndices": [4, 5, 6, 7],
+      "looped": true
+    },
+    {
+      "name": "singDOWN-dodge",
+      "prefix": "Dodge"
+    },
+    {
+      "name": "singDOWN-dodge-hold",
+      "prefix": "Dodge",
+      "frameIndices": [4, 5, 6, 7],
+      "looped": true
+    }
+  ]
+}

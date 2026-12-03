@@ -1,0 +1,257 @@
+{
+  "renderType": "multianimateatlas",
+  "offsets": [17, 14],
+  "applyStageMatrix": false,
+  "startingAnimation": "idle",
+  "death": {
+    "cameraOffsets": [-73, 42]
+  },
+  "healthIcon": {
+    "isPixel": false,
+    "offsets": [0, 8],
+    "scale": 1,
+    "id": "bf",
+    "flipX": false
+  },
+  "assetPath": "shared:characters/bf",
+  "version": "1.0.0",
+  "danceEvery": 1,
+  "scale": 1,
+  "name": "Boyfriend (Default) [Remnants]",
+  "flipX": true,
+  "cameraOffsets": [-18, 36],
+  "singTime": 8,
+  "isPixel": false,
+  "animations": [
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Idle",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "idle"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Left",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singLEFT"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Down",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singDOWN"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Up",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singUP"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Right",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singRIGHT"
+    },
+    {
+      "offsets": [102, -44],
+      "prefix": "Perfect Left",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singLEFT-perfect",
+      "flipY": false,
+      "assetPath": "shared:characters/bf extra remnants",
+      "frameRate": 24
+    },
+    {
+      "offsets": [102, -44],
+      "prefix": "Perfect Down",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singDOWN-perfect",
+      "flipY": false,
+      "assetPath": "shared:characters/bf extra remnants",
+      "frameRate": 24
+    },
+    {
+      "offsets": [102, -44],
+      "prefix": "Perfect Up",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singUP-perfect",
+      "flipY": false,
+      "assetPath": "shared:characters/bf extra remnants",
+      "frameRate": 24
+    },
+    {
+      "offsets": [102, -44],
+      "prefix": "Perfect Right",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singRIGHT-perfect",
+      "flipY": false,
+      "assetPath": "shared:characters/bf extra remnants",
+      "frameRate": 24
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Left Miss",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singLEFTmiss"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Down Miss",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singDOWNmiss"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Up Miss",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singUPmiss"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Right Miss",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singRIGHTmiss"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Hey",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "hey"
+    },
+    {
+      "offsets": [102, -44],
+      "prefix": "Boyfriend Friday Night Funkin'",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "boyfriend",
+      "flipY": false,
+      "assetPath": "shared:characters/bf extra remnants",
+      "frameRate": 24
+    },
+    {
+      "offsets": [102, -44],
+      "prefix": "Shrug",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "shrug",
+      "flipY": false,
+      "assetPath": "shared:characters/bf extra remnants",
+      "frameRate": 24
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Cheer",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "cheer"
+    },
+    {
+      "offsets": [22, 15],
+      "asset": "shared:characters/bf-death",
+      "prefix": "Death Intro",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "firstDeath",
+      "flipY": false,
+      "frameRate": 24
+    },
+    {
+      "offsets": [22, 15],
+      "prefix": "Death Loop",
+      "animType": "framelabel",
+      "flipX": false,
+      "name": "deathLoop",
+      "looped": true,
+      "flipY": false,
+      "assetPath": "shared:characters/bf-death",
+      "frameRate": 24
+    },
+    {
+      "offsets": [22, 15],
+      "asset": "shared:characters/bf-death",
+      "prefix": "Death Confirm",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "deathConfirm",
+      "flipY": false,
+      "frameRate": 24
+    },
+    {
+      "offsets": [-3, -65],
+      "prefix": "fake out death BF",
+      "flipX": false,
+      "looped": false,
+      "name": "fakeoutDeath",
+      "animType": "symbol",
+      "flipY": false,
+      "assetPath": "shared:characters/bfFakeOut",
+      "frameRate": 24
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Scared",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "scared"
+    }
+  ]
+}

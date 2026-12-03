@@ -1,0 +1,322 @@
+package funkin.remnants.characters;
+
+import funkin.play.PauseSubState;
+import flixel.effects.FlxFlicker;
+import funkin.play.GameOverSubState;
+
+class BoyfriendRemnantsCharacter extends MultiAnimateAtlasCharacter
+{
+  function new()
+  {
+    super('bf-remnants');
+  }
+
+  function onCreate(event:ScriptEvent)
+  {
+    super.onCreate(event);
+
+    GameOverSubState.musicSuffix = '-remnants';
+    PauseSubState.musicSuffix = '-remnants';
+    GameOverSubState.animationSuffix = "";
+
+    FunkinMemory.cacheSound(Paths.sound('Pico_Bonk', "weekend1"));
+  }
+
+  override function onSongRetry(event:ScriptEvent):Void
+  {
+    super.onSongRetry(event);
+
+    // Reset to standard death animation.
+    GameOverSubState.musicSuffix = '-remnants';
+    GameOverSubState.blueBallSuffix = '';
+    GameOverSubState.animationSuffix = '';
+
+    PauseSubState.musicSuffix = '-remnants';
+  }
+
+  var singed:FunkinSound = null;
+
+  override function playAnimation(name:String, restart:Bool, ignoreOther:Bool)
+  {
+    if (["hey", "cheer", "ugh", "sigma", "remnants", "ligma", "lights"].contains(name))
+    {
+      PlayState.instance?.vocals?.playerVolume = 1;
+    }
+
+    // Bugfix!
+    if (["firstDeath", "deathLoop", "deathConfirm"].contains(name) && GameOverSubState.animationSuffix.length > 0)
+    {
+      return playAnimation(name + GameOverSubState.animationSuffix, restart, ignoreOther);
+    }
+
+    // Do not create the sprites when on the animation editor.
+    if (!this.debug)
+    {
+      switch (name)
+      {
+        case "fakeoutDeath":
+          doFakeoutDeath();
+
+        case "firstDeath-explosion":
+          doExplosionDeath();
+
+        case "deathConfirm-explosion":
+          doExplosionConfirm();
+      }
+    }
+
+    super.playAnimation(name, restart, ignoreOther);
+
+    if (name == 'preAttack')
+    {
+      if (!this.debug)
+      {
+        // Devious animation name...
+        playCockAura();
+      }
+    }
+  }
+
+  function doExplosionDeath()
+  {
+    if (fadeTween != null && fadeTween.active) fadeTween.cancel();
+
+    if (bfFlicker != null)
+    {
+      bfFlicker.stop(); // this sets visible to true, but we make it false a few lines down anyways
+    }
+
+    // Make the camera to center BF more.
+    GameOverSubState.instance.cameraFollowPoint.x -= 50;
+    GameOverSubState.instance.cameraFollowPoint.y += 100;
+    GameOverSubState.instance.targetCameraZoom = 0.95;
+
+    HapticUtil.vibrate(0, 0.5);
+
+    FlxTimer.wait(3.0, afterExplosionIntro);
+  }
+
+  function doExplosionConfirm()
+  {
+    if (singed != null)
+    {
+      singed.stop();
+      singed = null;
+    }
+  }
+
+  function afterExplosionIntro()
+  {
+    if (GameOverSubState.instance == null) return;
+
+    // Start the (standard) death music, 3.5 seconds after the explosion starts,
+    // not when the explosion sound finishes or when the loop starts.
+    GameOverSubState.instance.startDeathMusic(1, true);
+    singed = FunkinSound.load(Paths.sound('singed_loop'), true, false, true);
+  }
+
+  function onAnimationFrame(name:String, frameNumber:Int, frameIndex:Int)
+  {
+    super.onAnimationFrame(name, frameNumber, frameIndex);
+
+    if (!HapticUtil.hapticsAvailable) return;
+
+    // BF's mic drops.
+    if (name == 'firstDeath' && frameNumber == 27)
+    {
+      HapticUtil.vibrate(0, 0.1, 0.1, 1);
+    }
+
+    // BF's balls pulsating.
+    if (name == 'deathLoop' && (frameNumber == 0 || frameNumber == 18))
+    {
+      HapticUtil.vibrate(0, 0.1, 0.1, 1);
+    }
+
+    // BF sits down with much force.
+    if (name == 'firstDeath-explosion' && frameNumber == 37)
+    {
+      HapticUtil.vibrate(0, 0.1, 0.1, 1); // BF sits down
+    }
+  }
+
+  function doFakeoutDeath():Void
+  {
+    FunkinSound.playOnce(Paths.sound("gameplay/gameover/fakeout_death"), 1.0);
+
+    // We don't want people to miss this.
+    GameOverSubState.instance.mustNotExit = true;
+    this.animation.onFinish.addOnce(() -> {
+      GameOverSubState.instance.mustNotExit = false;
+      this.playAnimation('firstDeath', true);
+      // Play the "blue balled" sound. May play a variant if one has been assigned.
+      GameOverSubState.playBlueBalledSFX();
+    });
+  }
+
+  override function getDeathQuote():Null<String>
+  {
+    switch (PlayState.instance?.currentStage?.getDad()?.characterId)
+    {
+      case "tankman-remnants":
+        var randomCensor:Array<Int> = [];
+
+        if (!Preferences.naughtyness)
+        {
+          // 1 - cock
+          // 3 - shitty
+          // 8 - shit
+          // 13 - fuck
+          // 17 - shit, asshole
+          // 21 - fucking
+          randomCensor = [1, 3, 8, 13, 17, 21];
+        }
+        else if (Constants.CENSOR_EXPLETIVES)
+        {
+          randomCensor = [13, 21];
+        }
+
+        return Paths.sound('jeffGameover/jeffGameover-' + FlxG.random.int(1, 25, randomCensor));
+      default:
+        return null;
+    }
+  }
+
+  function onNoteHit(event:HitNoteScriptEvent)
+  {
+    // onNoteHit event was cancelled by the gameplay module.
+    if (event.eventCanceled) return;
+
+    if (event.note.noteData.getMustHitNote() && characterType == CharacterType.BF)
+    {
+      // Override the hit note animation.
+      switch (event.note.kind)
+      {
+        case "hey":
+          holdTimer = 0;
+          this.playAnimation('hey', true, false);
+          return;
+        case "cheer":
+          holdTimer = 0;
+          this.playAnimation('cheer', true, false);
+          return;
+        case "censor":
+          holdTimer = 0;
+          this.playSingAnimation(event.note.noteData.getDirection(), false, 'censor');
+        case "bf-prep":
+          holdTimer = 0;
+          this.playAnimation('preAttack', true, false);
+        case "bf-attack":
+          holdTimer = 0;
+          this.playAnimation('attack', true, false);
+        case "sakura-bf1":
+          holdTimer = 0;
+          this.playSingAnimation(event.note.noteData.getDirection(), false, 'bf1');
+          return;
+        case "sakura-bf2":
+          holdTimer = 0;
+          this.playSingAnimation(event.note.noteData.getDirection(), false, 'bf2');
+          return;
+        default:
+          super.onNoteHit(event);
+      }
+    }
+  }
+
+  function onNoteMiss(event:NoteScriptEvent)
+  {
+    // Override the miss note animation.
+    switch (event.note.kind)
+    {
+      case "bf-attack":
+        playCanExplodeAnim();
+      case "battle-dodge-remnants":
+      default:
+        super.onNoteMiss(event);
+    }
+  }
+
+  /**
+   * Play the animation where BF is hit by the exploding can.
+   */
+  function playCanExplodeAnim()
+  {
+    this.playAnimation('hit', true, true);
+    // Donk.
+    FunkinSound.playOnce(Paths.sound('Pico_Bonk'), 1.0);
+  }
+
+  var bfFlicker:FlxFlicker = null;
+
+  override function onAnimationFinished(name:String)
+  {
+    super.onAnimationFinished(name);
+
+    if (name == 'firstDeath-explosion' && !debug)
+    {
+      playAnimation('deathLoop-explosion', true, false);
+    }
+
+    if (name == 'hit' && PlayState.instance.health > 0.0 && !PlayState.instance.isPlayerDying)
+    {
+      // ERIC: You have to use super instead of this or it breaks.
+      // This is because typeof(this) is PolymodAbstractClass.
+      bfFlicker = FlxFlicker.flicker(super, 1, 1 / 30, true, true, function(_) {
+        bfFlicker = FlxFlicker.flicker(super, 0.5, 1 / 60, true, true, function(_) {
+          bfFlicker = null;
+        });
+      });
+    }
+  }
+
+  var bfFade:FunkinSprite;
+  var fadeTween:FlxTween;
+
+  function playCockAura()
+  {
+    if (debug) return;
+
+    if (bfFade != null) bfFade.destroy();
+    bfFade = new FunkinSprite(this.x - 105, this.y + 15);
+    bfFade.x -= this.animOffsets[0] + this.globalOffsets[0];
+    bfFade.y -= this.animOffsets[1] + this.globalOffsets[1];
+    bfFade.pixels = updateFramePixels();
+    bfFade.updateHitbox();
+    bfFade.alpha = 0.3;
+    bfFade.zIndex = this.zIndex - 3;
+    PlayState.instance?.currentStage?.add(bfFade);
+    PlayState.instance?.currentStage?.refresh();
+
+    if (fadeTween != null) fadeTween.cancel();
+    fadeTween = FlxTween.num(0, 1, 0.4,
+      {
+        onComplete: (_) -> {
+          fadeTween = null;
+        }
+      }, (num:Float) -> {
+        bfFade.scale.set(1 + (0.3 * num), 1 + (0.3 * num));
+        bfFade.alpha = 0.3 - (0.3 * num);
+      });
+  }
+
+  override function onPause(event:ScriptEvent):Void
+  {
+    super.onPause(event);
+    if (fadeTween != null) fadeTween.active = false;
+    if (bfFlicker != null)
+    {
+      bfFlicker.pause();
+      this.visible = true;
+    }
+  }
+
+  override function onResume(event:ScriptEvent):Void
+  {
+    super.onResume(event);
+    if (fadeTween != null) fadeTween.active = true;
+    if (bfFlicker != null)
+    {
+      bfFlicker.resume();
+    }
+  }
+}

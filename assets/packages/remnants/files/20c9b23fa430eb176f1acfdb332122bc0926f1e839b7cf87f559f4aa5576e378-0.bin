@@ -1,0 +1,137 @@
+{
+  "version": "1.0.0",
+  "name": "Remnants BF (Dark)",
+  "renderType": "multianimateatlas",
+  "assetPath": "shared:characters/bf-remnants/dark",
+  "offsets": [9.4, 25.65],
+  "cameraOffsets": [-9.3, 41.8],
+  "flipX": true,
+  "singTime": 8.0,
+  "healthIcon": {
+    "id": "bf-remnants"
+  },
+  "death": {
+    "cameraZoom": 0.85,
+    "cameraOffsets": [250, 75]
+  },
+  "atlasSettings": {
+    "useRenderTexture": true,
+    "swfMode": false
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "Idle",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "danceLeft-spooky",
+      "prefix": "Spooky Dance Left",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "danceRight-spooky",
+      "prefix": "Spooky Dance Right",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "Left",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Down",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singUP",
+      "prefix": "Up",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Right",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singLEFT-perfect",
+      "prefix": "Left Perfect",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singDOWN-perfect",
+      "prefix": "Down Perfect",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singUP-perfect",
+      "prefix": "Up Perfect",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singRIGHT-perfect",
+      "prefix": "Right Perfect",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "Left Miss",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "Down Miss",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "Up Miss",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "Right Miss",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "hey",
+      "prefix": "Hey",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "cheer",
+      "prefix": "Cheer",
+      "offsets": [0, 0]
+    },
+    {
+      "name": "lights",
+      "prefix": "Lights Out",
+      "offsets": [0, 0]
+    },
+    {
+      "assetPath": "shared:characters/bf-remnants/death",
+      "name": "firstDeath",
+      "prefix": "Death Intro",
+      "offsets": [-278, -126]
+    },
+    {
+      "assetPath": "shared:characters/bf-remnants/death",
+      "name": "deathLoop",
+      "prefix": "Death Loop",
+      "looped": true,
+      "offsets": [-278, -126]
+    },
+    {
+      "assetPath": "shared:characters/bf-remnants/death",
+      "name": "deathConfirm",
+      "prefix": "Death Confirm",
+      "offsets": [-278, -126]
+    },
+    {
+      "name": "scared",
+      "prefix": "Scared",
+      "offsets": [0, 0]
+    }
+  ]
+}

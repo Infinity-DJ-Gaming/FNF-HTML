@@ -1,0 +1,103 @@
+{
+  "version": "1.0.0",
+  "name": "Remnants Monster (Christmas)",
+  "assetPath": "shared:characters/monster-remnants/base",
+  "renderType": "animateatlas",
+  "offsets": [0, 1],
+  "cameraOffsets": [0, 20],
+  "healthIcon": {
+    "id": "monster-remnants"
+  },
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "Idle"
+    },
+    {
+      "name": "idle-hold",
+      "prefix": "Idle",
+      "looped": true,
+      "frameIndices": [11, 12, 13]
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Right"
+    },
+    {
+      "name": "singRIGHT-hold",
+      "prefix": "Right",
+      "looped": true,
+      "frameIndices": [6, 7, 8, 9, 10, 11, 12, 13]
+    },
+    {
+      "name": "singRIGHT-calm",
+      "prefix": "Right-Calm"
+    },
+    {
+      "name": "singRIGHT-calm-hold",
+      "prefix": "Right-Calm",
+      "looped": true,
+      "frameIndices": [6, 7, 8, 9, 10, 11, 12, 13]
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Down"
+    },
+    {
+      "name": "singDOWN-hold",
+      "prefix": "Down",
+      "looped": true,
+      "frameIndices": [7, 8, 9, 10, 11, 12, 13]
+    },
+    {
+      "name": "singDOWN-calm",
+      "prefix": "Down-Calm"
+    },
+    {
+      "name": "singDOWN-calm-hold",
+      "prefix": "Down-Calm",
+      "looped": true,
+      "frameIndices": [7, 8, 9, 10, 11, 12, 13]
+    },
+    {
+      "name": "singUP",
+      "prefix": "Up"
+    },
+    {
+      "name": "singUP-hold",
+      "prefix": "Up",
+      "looped": true,
+      "frameIndices": [8, 9, 10, 11, 12, 13]
+    },
+    {
+      "name": "singUP-calm",
+      "prefix": "Up-Calm"
+    },
+    {
+      "name": "singUP-calm-hold",
+      "prefix": "Up-Calm",
+      "looped": true,
+      "frameIndices": [8, 9, 10, 11, 12, 13]
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "Left"
+    },
+    {
+      "name": "singLEFT-hold",
+      "prefix": "Left",
+      "looped": true,
+      "frameIndices": [6, 7, 8, 9, 10, 11, 12, 13]
+    },
+    {
+      "name": "singLEFT-calm",
+      "prefix": "Left-Calm"
+    },
+    {
+      "name": "singLEFT-calm-hold",
+      "prefix": "Left-Calm",
+      "looped": true,
+      "frameIndices": [6, 7, 8, 9, 10, 11, 12, 13]
+    }
+  ]
+}

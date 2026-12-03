@@ -1,7 +1,7 @@
-import {drawSprite,withSpriteFilter} from './sprite-rendering.js?v=52a31721d8bc6d';
-import {rollSecret} from './sky-effects.js?v=52a31721d8bc6d';
-import {EXPANDED_BASE} from './expanded-content.js?v=52a31721d8bc6d';
-import {expandedImage,expandedJSON,loadExpandedAnimation} from './sky-ui.js?v=52a31721d8bc6d';
+import {drawSprite,withSpriteFilter} from './sprite-rendering.js?v=8ecd9fa1d4a9fb';
+import {rollSecret} from './sky-effects.js?v=8ecd9fa1d4a9fb';
+import {EXPANDED_BASE} from './expanded-content.js?v=8ecd9fa1d4a9fb';
+import {expandedImage,expandedJSON,loadExpandedAnimation} from './sky-ui.js?v=8ecd9fa1d4a9fb';
 
 const TUTORIAL_SOUND='extra-tutorialSfx.ogg';
 const TUTORIAL_START_BEAT=6;

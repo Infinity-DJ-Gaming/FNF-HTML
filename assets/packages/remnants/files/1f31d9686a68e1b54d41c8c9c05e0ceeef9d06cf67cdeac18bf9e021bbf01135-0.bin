@@ -1,0 +1,221 @@
+{
+  "version": "1.0.0",
+  "renderType": "multianimateatlas",
+  "offsets": [55, 19],
+  "danceEvery": 1,
+  "applyStageMatrix": false,
+  "scale": 1,
+  "name": "Remnants BF (Opponent)",
+  "flipX": true,
+  "cameraOffsets": [-55, 144.5],
+  "singTime": 8,
+  "startingAnimation": "idle",
+  "isPixel": false,
+  "assetPath": "shared:characters/bf-remnants/base",
+  "healthIcon": {
+    "offsets": [0, 0],
+    "isPixel": false,
+    "scale": 1,
+    "id": "bf-remnants",
+    "flipX": false
+  },
+  "atlasSettings": {
+    "uniqueInCache": true
+  },
+  "animations": [
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Idle",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "idle"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Right",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singLEFT"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Down",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singDOWN"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Up",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singUP"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Left",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singRIGHT"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, -1],
+      "frameRate": 24,
+      "prefix": "Right Perfect",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singLEFT-perfect"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Down Perfect",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singDOWN-perfect"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, -1],
+      "frameRate": 24,
+      "prefix": "Up Perfect",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singUP-perfect"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, -1],
+      "frameRate": 24,
+      "prefix": "Left Perfect",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singRIGHT-perfect"
+    },
+    {
+      "offsets": [-20, -221],
+      "prefix": "Miss Right",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singLEFT-miss",
+      "flipY": false,
+      "assetPath": "shared:characters/bf-remnants/opponent/miss",
+      "frameRate": 24
+    },
+    {
+      "offsets": [-30, -216],
+      "prefix": "Miss Down",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singDOWN-miss",
+      "flipY": false,
+      "assetPath": "shared:characters/bf-remnants/opponent/miss",
+      "frameRate": 24
+    },
+    {
+      "offsets": [-20, -215],
+      "prefix": "Miss Up",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singUP-miss",
+      "flipY": false,
+      "assetPath": "shared:characters/bf-remnants/opponent/miss",
+      "frameRate": 24
+    },
+    {
+      "offsets": [-14, -217],
+      "prefix": "Miss Left",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singRIGHT-miss",
+      "flipY": false,
+      "assetPath": "shared:characters/bf-remnants/opponent/miss",
+      "frameRate": 24
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Right Censor",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singLEFT-censor"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Down Censor",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singDOWN-censor"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Up Censor",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singUP-censor"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Left Censor",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singRIGHT-censor"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Hey",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "hey"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Cheer",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "cheer"
+    }
+  ]
+}

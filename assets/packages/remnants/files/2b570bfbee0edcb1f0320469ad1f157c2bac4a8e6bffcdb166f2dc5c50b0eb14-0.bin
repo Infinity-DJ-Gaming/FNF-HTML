@@ -1,0 +1,34 @@
+package funkin.remnants.characters;
+
+import funkin.play.PauseSubState;
+import funkin.play.GameOverSubState;
+
+class LuisRemnantsCharacter extends MultiAnimateAtlasCharacter
+{
+  function new()
+  {
+    super('luis-remnants');
+  }
+
+  function onCreate(event:ScriptEvent)
+  {
+    super.onCreate(event);
+
+    GameOverSubState.blueBallSuffix = '-remnants-divorce';
+    GameOverSubState.musicSuffix = '-remnants';
+    PauseSubState.musicSuffix = '-remnants';
+  }
+
+  function onAnimationFrame(name:String, frameNumber:Int, frameIndex:Int)
+  {
+    super.onAnimationFrame(name, frameNumber, frameIndex);
+
+    if (!HapticUtil.hapticsAvailable) return;
+
+    // Died
+    if (name == 'firstDeath' && frameNumber == 0)
+    {
+      HapticUtil.vibrate(0, 0.1, 0.1, 1);
+    }
+  }
+}

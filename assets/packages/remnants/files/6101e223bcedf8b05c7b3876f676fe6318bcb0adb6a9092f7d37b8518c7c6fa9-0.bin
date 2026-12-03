@@ -1,0 +1,148 @@
+{
+  "version": "1.0.2",
+  "name": "Mind [Remnants]",
+  "props": [
+    {
+      "alpha": 1,
+      "angle": 0,
+      "animType": "sparrow",
+      "animations": [],
+      "assetPath": "stages/soulRemnants/dots",
+      "blend": "",
+      "color": "#FFFFFF",
+      "danceEvery": 0,
+      "flipX": false,
+      "flipY": false,
+      "isPixel": false,
+      "name": "Dots",
+      "position": [-1900, -1200],
+      "scale": 1.5,
+      "scroll": [0.4, 0.4],
+      "startingAnimation": "",
+      "zIndex": 0
+    },
+    {
+      "alpha": 1,
+      "angle": 0,
+      "animType": "sparrow",
+      "animations": [],
+      "assetPath": "stages/soulRemnants/circle",
+      "blend": "",
+      "color": "#FFFFFF",
+      "danceEvery": 0,
+      "flipX": false,
+      "flipY": false,
+      "isPixel": false,
+      "name": "Circle",
+      "position": [-1160, -600],
+      "scale": 1,
+      "scroll": [0.5, 0.5],
+      "startingAnimation": "",
+      "zIndex": 10
+    },
+    {
+      "alpha": 1,
+      "angle": 0,
+      "animType": "sparrow",
+      "animations": [],
+      "assetPath": "stages/soulRemnants/reflect",
+      "blend": "",
+      "color": "#FFFFFF",
+      "danceEvery": 0,
+      "flipX": false,
+      "flipY": false,
+      "isPixel": false,
+      "name": "Reflection",
+      "position": [-1200, -651],
+      "scale": 1,
+      "scroll": [0.8, 0.8],
+      "startingAnimation": "",
+      "zIndex": 20
+    },
+    {
+      "name": "Corrupted BF",
+      "assetPath": "stages/soulRemnants/corrupt",
+      "position": [485, -50],
+      "scale": [1.5, 1.5],
+      "zIndex": 40,
+      "blend": "multiply",
+      "scroll": [0.8, 0.8],
+      "animations": [
+        {
+          "name": "idle",
+          "prefix": "tv static",
+          "frameRate": 24,
+          "looped": true
+        }
+      ],
+      "startingAnimation": "idle"
+    },
+    {
+      "name": "Static",
+      "assetPath": "stages/soulRemnants/static",
+      "position": [-1275, -975],
+      "scale": [1, 1],
+      "zIndex": 50,
+      "scroll": [0.8, 0.8],
+      "animations": [
+        {
+          "name": "idle",
+          "prefix": "static static",
+          "frameRate": 12,
+          "looped": true
+        }
+      ],
+      "startingAnimation": "idle"
+    },
+    {
+      "alpha": 1,
+      "angle": 0,
+      "animType": "sparrow",
+      "animations": [],
+      "assetPath": "stages/soulRemnants/bgstatic",
+      "blend": "add",
+      "color": "#FFFFFF",
+      "danceEvery": 0,
+      "flipX": false,
+      "flipY": false,
+      "isPixel": false,
+      "name": "BGStatic",
+      "position": [-1165, -575],
+      "scale": 1,
+      "scroll": [0.7, 0.7],
+      "startingAnimation": "",
+      "zIndex": 30
+    }
+  ],
+  "characters": {
+    "bf": {
+      "alpha": 1,
+      "angle": 0,
+      "cameraOffsets": [-300, -200],
+      "position": [1113.5, 915],
+      "scale": 1,
+      "scroll": [1, 1],
+      "zIndex": 300
+    },
+    "dad": {
+      "alpha": 1,
+      "angle": 0,
+      "cameraOffsets": [200, -200],
+      "position": [200, 900],
+      "scale": 1,
+      "scroll": [1, 1],
+      "zIndex": 200
+    },
+    "gf": {
+      "alpha": 1,
+      "angle": 0,
+      "cameraOffsets": [0, 0],
+      "position": [576.5, 777],
+      "scale": 1,
+      "scroll": [1, 1],
+      "zIndex": 100
+    }
+  },
+  "cameraZoom": 0.6,
+  "directory": ""
+}

@@ -1,0 +1,11 @@
+package funkin.remnants.stages.props;
+
+class ABotAtlasSpriteRemnants extends FunkinSprite
+{
+  function new(x:Float, y:Float)
+  {
+    super(x, y);
+
+    loadTextureAtlas("characters/abot-remnants/abotSystem", "shared");
+  }
+}

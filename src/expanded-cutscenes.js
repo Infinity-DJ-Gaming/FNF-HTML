@@ -1,9 +1,9 @@
-import {EXPANDED_BASE} from './expanded-content.js?v=52a31721d8bc6d';
-import {expandedImage,expandedJSON,loadExpandedAnimation} from './sky-ui.js?v=52a31721d8bc6d';
-import {drawRepeatingEffect,rollSecret} from './sky-effects.js?v=52a31721d8bc6d';
-import {drawCenteredSkyAnimation,loadSkyPolishPack} from './sky-polish.js?v=52a31721d8bc6d';
-import {cameraTrack} from './stage-camera.js?v=52a31721d8bc6d';
-import {eventEase} from './song-events.js?v=52a31721d8bc6d';
+import {EXPANDED_BASE} from './expanded-content.js?v=8ecd9fa1d4a9fb';
+import {expandedImage,expandedJSON,loadExpandedAnimation} from './sky-ui.js?v=8ecd9fa1d4a9fb';
+import {drawRepeatingEffect,rollSecret} from './sky-effects.js?v=8ecd9fa1d4a9fb';
+import {drawCenteredSkyAnimation,loadSkyPolishPack} from './sky-polish.js?v=8ecd9fa1d4a9fb';
+import {cameraTrack} from './stage-camera.js?v=8ecd9fa1d4a9fb';
+import {eventEase} from './song-events.js?v=8ecd9fa1d4a9fb';
 
 const EXPANDED_SCENES={
   'darnell-alley':{duration:10000,audio:'darnell-alley.ogg',audioAt:700,fadeIn:2000,fadeInAt:1000,

@@ -1,0 +1,39 @@
+{
+  "version": "2.2.8",
+  "songName": "Fresh (Remnants Mix)",
+  "artist": "fishgarden",
+  "charter": "fishgarden",
+  "offsets": {},
+  "playData": {
+    "difficulties": ["easy", "normal", "hard"],
+    "characters": {
+      "player": "bf-remnants",
+      "girlfriend": "gf-remnants",
+      "opponent": "dad-remnants",
+      "instrumental": "remnants",
+      "altInstrumentals": ["default mix remnants cut"],
+      "opponentVocals": ["dad-remnants"],
+      "playerVocals": ["bf-remnants"]
+    },
+    "stage": "mainStageRemnants",
+    "noteStyle": "funkin",
+    "ratings": {
+      "easy": 2,
+      "normal": 4,
+      "hard": 6
+    },
+    "album": "remnants",
+    "stickerPack": "remnants-default",
+    "previewStart": 0.0975792682926829,
+    "previewEnd": 0.292695121951219
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.7",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 120,
+      "bt": [4, 4, 4, 4]
+    }
+  ]
+}

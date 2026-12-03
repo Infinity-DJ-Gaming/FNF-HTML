@@ -1,0 +1,75 @@
+{
+  "version": "1.0.2",
+  "name": "wires (Remnants)",
+  "props": [
+    {
+      "alpha": 1,
+      "angle": 0,
+      "animType": "sparrow",
+      "animations": [],
+      "assetPath": "stages/glitcherRemnants/WIREStageBack",
+      "blend": "",
+      "color": "#FFFFFF",
+      "danceEvery": 0,
+      "flipX": false,
+      "flipY": false,
+      "isPixel": false,
+      "name": "Wires",
+      "position": [-1226, -516],
+      "scale": 1.5,
+      "scroll": [1, 1],
+      "startingAnimation": "",
+      "zIndex": 10
+    },
+    {
+      "alpha": 0.0001,
+      "angle": 0,
+      "animType": "sparrow",
+      "animations": [],
+      "assetPath": "stages/glitcherRemnants/stageback",
+      "blend": "",
+      "color": "#FFFFFF",
+      "danceEvery": 0,
+      "flipX": false,
+      "flipY": false,
+      "isPixel": false,
+      "name": "Court Back",
+      "position": [-1226, -516],
+      "scale": 1.5,
+      "scroll": [1, 1],
+      "startingAnimation": "",
+      "zIndex": 20
+    }
+  ],
+  "characters": {
+    "bf": {
+      "alpha": 1,
+      "angle": 0,
+      "cameraOffsets": [-300, -150],
+      "position": [1105.5, 965],
+      "scale": 1,
+      "scroll": [1, 1],
+      "zIndex": 300
+    },
+    "dad": {
+      "alpha": 1,
+      "angle": 0,
+      "cameraOffsets": [150, -100],
+      "position": [150, 964],
+      "scale": 1,
+      "scroll": [1, 1],
+      "zIndex": 200
+    },
+    "gf": {
+      "alpha": 1,
+      "angle": 0,
+      "cameraOffsets": [0, 0],
+      "position": [626.5, 825],
+      "scale": 1,
+      "scroll": [1, 1],
+      "zIndex": 100
+    }
+  },
+  "cameraZoom": 0.7,
+  "directory": "shared"
+}

@@ -1,8 +1,8 @@
-import {EXTRA_EVENT_SCHEMAS,extensionPackage} from './extra-events.js?v=52a31721d8bc6d';
-import {ZipArchive} from './zip.js?v=52a31721d8bc6d';
-import {vsliceLevels,vsliceToClassic} from './vslice.js?v=52a31721d8bc6d';
-import {loadModVisuals,loadModFreeplayIcon} from './mod-visuals.js?v=52a31721d8bc6d';
-import {isBuiltInQtDuplicate} from './expanded-content.js?v=52a31721d8bc6d';
+import {EXTRA_EVENT_SCHEMAS,extensionPackage} from './extra-events.js?v=8ecd9fa1d4a9fb';
+import {ZipArchive} from './zip.js?v=8ecd9fa1d4a9fb';
+import {vsliceLevels,vsliceToClassic} from './vslice.js?v=8ecd9fa1d4a9fb';
+import {loadModVisuals,loadModFreeplayIcon} from './mod-visuals.js?v=8ecd9fa1d4a9fb';
+import {isBuiltInQtDuplicate} from './expanded-content.js?v=8ecd9fa1d4a9fb';
 const MOD_EVENTS=new Set([...Object.keys(EXTRA_EVENT_SCHEMAS),'FocusCamera','ZoomCamera','PlayAnimation','SetCameraBop','ScrollSpeed','SetTargetBopSpeed','SetHealthIcon']);
 const MOD_EXTENSIONS=['ogg','mp3','wav'];
 const MOD_ESCAPE=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

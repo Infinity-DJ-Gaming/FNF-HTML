@@ -1,0 +1,372 @@
+package funkin.remnants.songs;
+
+import funkin.mobile.input.ControlsHandler;
+
+class RosesRemnantsMixSong extends Song
+{
+  var bgSprite:FunkinSprite;
+  var hasPlayedCutscene:Bool;
+
+  var color:Bool = false;
+  var sequence:SongSequence;
+
+  var colorTweens:Array<FlxTween> = [];
+  var colorTweenReal:Bool = false;
+
+  public function new()
+  {
+    super('roses',
+      {
+        variation: 'remnants'
+      });
+  }
+
+  public override function isSongNew(currentDifficulty:String, currentVariation:String):Bool
+  {
+    if (currentVariation == 'remnants') return !Save.instance.hasBeatenSong(this.id, null, this.variation);
+    return false;
+  }
+
+  public override function onCountdownStart(event:CountdownScriptEvent):Void
+  {
+    super.onCountdownStart(event);
+
+    // Skip the cutscene if we're playtesting in the Chart Editor.
+    if (PlayState.instance.isChartingMode && !hasPlayedCutscene) hasPlayedCutscene = true;
+
+    if (!hasPlayedCutscene)
+    {
+      trace('Pausing countdown to play cutscene.');
+
+      if (bgSprite == null)
+      {
+        bgSprite = new FunkinSprite();
+        bgSprite.makeSolidColor(2000, 2500, 0xFF000000);
+        bgSprite.cameras = [PlayState.instance.camCutscene];
+        bgSprite.zIndex = -10000;
+        PlayState.instance.add(bgSprite);
+        PlayState.instance.refresh();
+      }
+
+      hasPlayedCutscene = true;
+      event.cancel(); // CANCEL THE COUNTDOWN!
+
+      // Play a SFX
+      FunkinSound.playOnce(Paths.sound('ANGRY_TEXT_BOX'), 1.0);
+      HapticUtil.vibrate(0.1, 0.5, 1, 1);
+      PlayState.instance.disableKeys = true;
+
+      if (bgSprite != null)
+      {
+        FlxTween.tween(bgSprite, {alpha: 0}, 0.15, {startDelay: 0.1}, function() {
+          bgSprite.visible = false;
+        });
+      }
+
+      new FlxTimer().start(2, _ -> {
+        startDialogue();
+      });
+    }
+    else if (PlayState.instance.camHUD.alpha < 1) FlxTween.tween(PlayState.instance.camHUD, {alpha: 1}, 0.8);
+  }
+
+  function startDialogue()
+  {
+    var targetDialogue = 'roses-remnants'; // Normal dialogue
+
+    if (RemnantsContentUtil.getChance('beeMovieScript'))
+    {
+      targetDialogue += "-secret"; // Adds BEE MOVIE
+    }
+
+    if (!Preferences.naughtyness) targetDialogue += "-censored"; // Adds censored dialogue
+
+    FunkinSound.playOnce(Paths.sound('ANGRY'), 1);
+    PlayState.instance.disableKeys = false;
+
+    trace('Playing dialogue...');
+    PlayState.instance.startConversation(targetDialogue);
+  }
+
+  public override function onDialogueEnd()
+  {
+    // We may need to wait for the outro to play.
+    Countdown.performCountdown();
+  }
+
+  function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+
+    hasPlayedCutscene = false;
+    color = false;
+
+    PlayState.instance.camHUD.alpha = 0.0001;
+
+    PlayState.instance.comboPopUps.offsets =
+      {
+        if (!ControlsHandler.usingExternalInputDevice && Preferences.controlsScheme == 'Arrows')
+        {
+          // Mobile Offset
+          [30, 350];
+        }
+        else if (Preferences.downscroll)
+        {
+          // Downscroll Offset
+          [550, -190];
+        }
+        else
+        {
+          // Upscroll Offset
+          [550, 350];
+        }
+      };
+
+    if (!ControlsHandler.usingExternalInputDevice && Preferences.controlsScheme == 'Arrows') return;
+    PlayState.instance.comboPopUps.offsets[0] += (FlxG.width - FlxG.initialWidth) / 2;
+  }
+
+  /**
+   * Don't replay the cutscene between restarts.
+   */
+  function onSongRetry(event:ScriptEvent)
+  {
+    super.onSongRetry(event);
+
+    hasPlayedCutscene = true;
+
+    if (color)
+    {
+      while (colorTweens.length > 0)
+        colorTweens.shift()?.cancel();
+
+      var thingies:Array<FlxSprite> = [PlayState.instance.iconP1, PlayState.instance.iconP2];
+
+      for (char in thingies)
+      {
+        var originalValues:Array<Float> = [
+          char.colorTransform.redOffset,
+          char.colorTransform.greenOffset,
+          char.colorTransform.blueOffset
+        ];
+
+        colorTweens.push(FlxTween.num(0, 1, 0.5,
+          {
+            ease: FlxEase.expoIn,
+            onComplete: (t:FlxTween) -> {
+              colorTweens.remove(t);
+            }
+          }, (value:Float) -> {
+            char.colorTransform.redOffset = originalValues[0] * (1 - value);
+            char.colorTransform.greenOffset = originalValues[1] * (1 - value);
+            char.colorTransform.blueOffset = originalValues[2] * (1 - value);
+
+            char.colorTransform.redMultiplier = value;
+            char.colorTransform.greenMultiplier = value;
+            char.colorTransform.blueMultiplier = value;
+          }));
+      }
+    }
+  }
+
+  function onGameOver(event:ScriptEvent):Void
+  {
+    super.onGameOver(event);
+    sequence?.destroy();
+
+    while (colorTweens.length > 0)
+    {
+      colorTweens.shift()?.cancel();
+
+      PlayState.instance.currentStage.getBoyfriend().colorTransform.__identity();
+      PlayState.instance.currentStage.getGirlfriend().colorTransform.__identity();
+      PlayState.instance.currentStage.getDad().colorTransform.__identity();
+      PlayState.instance.iconP1.colorTransform.__identity();
+      PlayState.instance.iconP2.colorTransform.__identity();
+    }
+  }
+
+  function onPause(event:ScriptEvent):Void
+  {
+    super.onPause(event);
+
+    FlxTweenUtil.pauseTweensOf(PlayState.instance.camHUD);
+    FlxTweenUtil.pauseTweensOf(PlayState.instance.currentStage.getNamedProp('freaks'));
+    FlxTweenUtil.pauseTweensOf(PlayState.instance.currentStage.getNamedProp('freaksColor'));
+    FlxTweenUtil.pauseTweensOf(PlayState.instance.currentStage.getNamedProp('black'));
+    FlxTweenUtil.pauseTweensOf(PlayState.instance.currentStage.getNamedProp('sky'));
+    FlxTweenUtil.pauseTweensOf(PlayState.instance.currentStage.getNamedProp('skyEvil'));
+
+    for (i in colorTweens)
+      i.active = false;
+  }
+
+  function onResume(event:ScriptEvent):Void
+  {
+    super.onResume(event);
+
+    FlxTweenUtil.resumeTweensOf(PlayState.instance.camHUD);
+    FlxTweenUtil.resumeTweensOf(PlayState.instance.currentStage.getNamedProp('freaks'));
+    FlxTweenUtil.resumeTweensOf(PlayState.instance.currentStage.getNamedProp('freaksColor'));
+    FlxTweenUtil.resumeTweensOf(PlayState.instance.currentStage.getNamedProp('black'));
+    FlxTweenUtil.resumeTweensOf(PlayState.instance.currentStage.getNamedProp('sky'));
+    FlxTweenUtil.resumeTweensOf(PlayState.instance.currentStage.getNamedProp('skyEvil'));
+
+    for (i in colorTweens)
+      i.active = true;
+  }
+
+  function onSongStart(event:ScriptEvent):Void
+  {
+    super.onSongStart(event);
+
+    PlayState.instance.currentStage.getNamedProp('black').zIndex = 110;
+    PlayState.instance.currentStage.refresh();
+
+    if (PlayState.instance.currentStage.getNamedProp('freaks').alpha < 1)
+    {
+      PlayState.instance.currentStage.getNamedProp('freaks').alpha = 1;
+      PlayState.instance.currentStage.getNamedProp('freaksColor').alpha = 0;
+    }
+
+    if (color)
+    {
+      PlayState.instance.currentStage.getBoyfriend().colorTransform.__identity();
+      PlayState.instance.currentStage.getGirlfriend().colorTransform.__identity();
+      PlayState.instance.currentStage.getDad().colorTransform.__identity();
+      color = false;
+    }
+
+    if (PlayState.instance.currentStage.getNamedProp('skyEvil').alpha > 0)
+    {
+      FlxTween.cancelTweensOf(PlayState.instance.currentStage.getNamedProp('sky'));
+      FlxTween.cancelTweensOf(PlayState.instance.currentStage.getNamedProp('skyEvil'));
+      PlayState.instance.currentStage.getNamedProp('sky').alpha = 1;
+      PlayState.instance.currentStage.getNamedProp('skyEvil').alpha = 0;
+    }
+
+    FlxTween.cancelTweensOf(PlayState.instance.currentStage.getNamedProp('black'));
+    PlayState.instance.currentStage.getNamedProp('black').alpha = 0.9;
+  }
+
+  function onSongLoaded(event:SongLoadScriptEvent)
+  {
+    sequence?.destroy();
+
+    var sequenceData = [
+      {
+        time: Conductor.instance.getBeatTimeInMs(34) / 1000,
+        callback: () -> {
+          PlayState.instance.currentStage.getNamedProp('black').alpha = 0;
+        }
+      },
+
+      {
+        time: Conductor.instance.getBeatTimeInMs(98) / 1000,
+        callback: () -> {
+          PlayState.instance.currentStage.getNamedProp('black').zIndex = 75;
+          PlayState.instance.currentStage.refresh();
+
+          PlayState.instance.currentStage.getNamedProp('black').alpha = 1;
+          PlayState.instance.currentStage.getNamedProp('freaks').alpha = 0;
+          PlayState.instance.currentStage.getNamedProp('freaksColor').alpha = 1;
+          PlayState.instance.currentStage.getBoyfriend().colorTransform.color = 0xFF40B5DF;
+          PlayState.instance.currentStage.getGirlfriend().colorTransform.color = 0xFFDB2C5B;
+          PlayState.instance.currentStage.getDad().colorTransform.color = 0xFFFFAA6F;
+          PlayState.instance.iconP1.colorTransform.color = 0xFF40B5DF;
+          PlayState.instance.iconP2.colorTransform.color = 0xFFFFAA6F;
+          color = true;
+        }
+      },
+
+      {
+        time: Conductor.instance.getBeatTimeInMs(162) / 1000,
+        callback: () -> {
+          FlxTween.tween(PlayState.instance.currentStage.getNamedProp('skyEvil'), {alpha: 1}, 7.05);
+          FlxTween.tween(PlayState.instance.currentStage.getNamedProp('sky'), {alpha: 0}, 7.05);
+
+          FlxTween.tween(PlayState.instance.currentStage.getNamedProp('black'), {alpha: 0}, 7.05);
+          FlxTween.tween(PlayState.instance.currentStage.getNamedProp('freaks'), {alpha: 1}, 7.05,
+            {
+              onComplete: (_) -> {
+                PlayState.instance.currentStage.getNamedProp('freaksColor').alpha = 0;
+                color = false;
+              }
+            });
+
+          var thingies:Array<FlxSprite> = [for (i in PlayState.instance?.currentStage?.characters?.iterator() ?? []) i];
+
+          thingies.push(PlayState.instance.iconP1);
+          thingies.push(PlayState.instance.iconP2);
+
+          for (char in thingies)
+          {
+            var originalValues:Array<Float> = [
+              char.colorTransform.redOffset,
+              char.colorTransform.greenOffset,
+              char.colorTransform.blueOffset
+            ];
+
+            colorTweenReal = true;
+            colorTweens.push(FlxTween.num(0, 1, 7.05,
+              {
+                onComplete: (t:FlxTween) -> {
+                  colorTweens.remove(t);
+                  colorTweenReal = false;
+                }
+              }, (value:Float) -> {
+                char.colorTransform.redOffset = originalValues[0] * (1 - value);
+                char.colorTransform.greenOffset = originalValues[1] * (1 - value);
+                char.colorTransform.blueOffset = originalValues[2] * (1 - value);
+
+                char.colorTransform.redMultiplier = value;
+                char.colorTransform.greenMultiplier = value;
+                char.colorTransform.blueMultiplier = value;
+              }));
+          }
+        }
+      },
+
+      {
+        time: Conductor.instance.getBeatTimeInMs(226) / 1000,
+        callback: () -> {
+          PlayState.instance.currentStage.getNamedProp('black').zIndex = 110;
+          PlayState.instance.currentStage.refresh();
+
+          PlayState.instance.currentStage.getNamedProp('black').alpha = 0.9;
+        }
+      },
+
+      {
+        time: Conductor.instance.getBeatTimeInMs(229) / 1000,
+        callback: () -> {
+          FlxTween.tween(PlayState.instance.currentStage.getNamedProp('black'), {alpha: 0}, 0.55, {ease: FlxEase.backIn});
+        }
+      },
+
+      {
+        time: Conductor.instance.getBeatTimeInMs(259) / 1000,
+        callback: () -> {
+          var anim:String = 'sentpajim';
+
+          // Sunflower Real
+          if (RemnantsContentUtil.getChance('suntpajim')) anim = 'suntpajim';
+
+          PlayState.instance.currentStage.getDad().playAnimation(anim, true, true);
+        }
+      }
+    ];
+
+    sequence = new SongSequence(sequenceData);
+    sequence.startTime = 0;
+  }
+
+  function onDestroy(event:ScriptEvent):Void
+  {
+    super.onDestroy(event);
+    sequence?.destroy();
+
+    while (colorTweens.length > 0)
+      colorTweens.shift()?.cancel();
+  }
+}

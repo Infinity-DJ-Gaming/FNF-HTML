@@ -1,0 +1,293 @@
+{
+  "version": "1.0.0",
+  "name": "Tankman Battlefield (Remnants)",
+  "directory": "week7",
+  "cameraZoom": 0.86,
+  "props": [
+    {
+      "name": "tankSky",
+      "assetPath": "remnants/tankSky",
+      "position": [-675, -450],
+      "scale": [2700, 1.2],
+      "zIndex": 10,
+      "scroll": [0, 0]
+    },
+    {
+      "name": "mountains",
+      "assetPath": "remnants/mountains2",
+      "position": [-445, 35],
+      "scale": [1.2, 1.2],
+      "zIndex": 11,
+      "scroll": [0.2, 0.2]
+    },
+    {
+      "name": "buildings",
+      "assetPath": "remnants/tankBuildings",
+      "position": [-260, 0],
+      "scale": [1.1, 1.1],
+      "zIndex": 13,
+      "scroll": [0.3, 0.3]
+    },
+    {
+      "name": "ruins",
+      "assetPath": "remnants/cityruins2",
+      "position": [-200, 200],
+      "scale": [1.1, 1.1],
+      "zIndex": 13,
+      "scroll": [0.35, 0.35]
+    },
+    {
+      "name": "clouds2",
+      "assetPath": "remnants/tankClouds",
+      "scale": [1.15, 1.15],
+      "position": [-150, -125],
+      "zIndex": 10,
+      "scroll": [0, 0],
+      "alpha": 0.5
+    },
+    {
+      "name": "smokeLeft",
+      "assetPath": "remnants/smokeLeft",
+      "position": [-380, -40],
+      "scale": [1, 1],
+      "scroll": [0.4, 0.4],
+      "zIndex": 14,
+      "animations": [
+        { "name": "smokeLeft", "prefix": "SmokeBlurLeft", "looped": true }
+      ],
+      "startingAnimation": "smokeLeft"
+    },
+    {
+      "name": "smokeRight",
+      "assetPath": "remnants/smokeRight",
+      "position": [1050, -35],
+      "scale": [1, 1],
+      "zIndex": 15,
+      "scroll": [0.4, 0.4],
+      "animations": [
+        { "name": "smokeRight", "prefix": "SmokeRight", "looped": true }
+      ],
+      "startingAnimation": "smokeRight"
+    },
+    {
+      "name": "watchtower",
+      "assetPath": "remnants/tankWatchtower",
+      "position": [-35, 110],
+      "scroll": [0.5, 0.5],
+      "scale": [0.85, 0.85],
+      "zIndex": 21,
+      "danceEvery": 1,
+      "animations": [
+        {
+          "name": "idle",
+          "prefix": "watchtower gradient color"
+        }
+      ],
+      "startingAnimation": "idle"
+    },
+    {
+      "name": "tankRollingExtra",
+      "assetPath": "remnants/tankRollingExtra",
+      "position": [300, 300],
+      "scale": [1, 1],
+      "zIndex": 22,
+      "scroll": [0.45, 1.0],
+      "animations": [
+        { "name": "roll", "prefix": "BG extra tank w lighting", "looped": true }
+      ],
+      "startingAnimation": "roll"
+    },
+    {
+      "name": "tankRolling",
+      "assetPath": "remnants/tankRolling",
+      "position": [300, 300],
+      "scale": [1, 1],
+      "zIndex": 22,
+      "scroll": [0.5, 1.0],
+      "animations": [
+        { "name": "roll", "prefix": "BG tank w lighting", "looped": true }
+      ],
+      "startingAnimation": "roll"
+    },
+    {
+      "name": "tankGround",
+      "assetPath": "remnants/tankGround",
+      "position": [-620, 500],
+      "scroll": [1, 1],
+      "scale": [1.15, 1.15],
+      "zIndex": 40
+    },
+    {
+      "name": "tankBricks",
+      "assetPath": "remnants/bricksGround",
+      "position": [438, 715],
+      "scroll": [1, 1],
+      "scale": [1.15, 1.15],
+      "zIndex": 101
+    },
+    {
+      "name": "tankTable1",
+      "assetPath": "remnants/table1",
+      "position": [-275, 795],
+      "scroll": [1.25, 1.25],
+      "scale": [1.15, 1.15],
+      "zIndex": 250
+    },
+    {
+      "name": "tankTable2",
+      "assetPath": "remnants/table2",
+      "position": [100, 550],
+      "scroll": [1, 1],
+      "scale": [1.15, 1.15],
+      "zIndex": 42
+    },
+    {
+      "name": "tankTable3",
+      "assetPath": "remnants/table3",
+      "position": [1250, 800],
+      "scroll": [1.1, 1.1],
+      "scale": [1.2, 1.2],
+      "zIndex": 250
+    },
+    {
+      "name": "tankBoxClose1",
+      "assetPath": "remnants/boxClose1",
+      "position": [-275, 600],
+      "scroll": [1.1, 1.05],
+      "scale": [1.15, 1.15],
+      "zIndex": 101
+    },
+    {
+      "name": "tankmanBopperCheer1",
+      "assetPath": "remnants/tankBopperCheer",
+      "zIndex": 43,
+      "position": [1300, 375],
+      "scale": [1.15, 1.15],
+      "scroll": [1, 1],
+      "danceEvery": 1,
+      "animations": [
+        {
+          "name": "idle",
+          "prefix": "Tankguy BG Bump instance 1",
+          "looped": false
+        }
+      ],
+      "startingAnimation": "idle"
+    },
+    {
+      "name": "tankmanAudience0",
+      "assetPath": "remnants/tank0",
+      "zIndex": 1000,
+      "position": [-500, 700],
+      "scale": [1, 1],
+      "scroll": [1.7, 1.5],
+      "danceEvery": 1,
+      "animations": [
+        {
+          "name": "idle",
+          "prefix": "fg tankhead far right instance 1",
+          "looped": false
+        }
+      ],
+      "startingAnimation": "idle"
+    },
+    {
+      "name": "tankmanAudience2",
+      "assetPath": "remnants/tank2",
+      "zIndex": 1002,
+      "position": [360, 980],
+      "scale": [1, 1],
+      "scroll": [1.5, 1.5],
+      "danceEvery": 1,
+      "animations": [
+        {
+          "name": "idle",
+          "prefix": "foreground man 3 instance 1",
+          "looped": false
+        }
+      ],
+      "startingAnimation": "idle"
+    },
+    {
+      "name": "tankmanAudience3",
+      "assetPath": "remnants/tank3",
+      "zIndex": 1016,
+      "position": [1050, 1240],
+      "scale": [1, 1],
+      "scroll": [3.5, 2.5],
+      "danceEvery": 1,
+      "animations": [
+        {
+          "name": "idle",
+          "prefix": "fg tankhead 4 instance 1",
+          "looped": false
+        }
+      ],
+      "startingAnimation": "idle"
+    },
+    {
+      "name": "tankmanAudience4",
+      "assetPath": "remnants/tank4",
+      "zIndex": 1004,
+      "position": [1200, 900],
+      "scale": [1, 1],
+      "scroll": [1.5, 1.5],
+      "danceEvery": 1,
+      "animations": [
+        {
+          "name": "idle",
+          "prefix": "fg tankman bobbin 3 instance 1",
+          "looped": false
+        }
+      ],
+      "startingAnimation": "idle"
+    },
+    {
+      "name": "tankmanAudience5",
+      "assetPath": "remnants/tank5",
+      "zIndex": 1003,
+      "position": [1550, 700],
+      "scale": [1, 1],
+      "scroll": [1.5, 1.5],
+      "danceEvery": 1,
+      "animations": [
+        {
+          "name": "idle",
+          "prefix": "fg tankhead far right instance 1",
+          "looped": false
+        }
+      ],
+      "startingAnimation": "idle"
+    },
+    {
+      "name": "tankmanAudience1",
+      "assetPath": "remnants/tank1",
+      "zIndex": 1100,
+      "position": [-300, 750],
+      "scale": [1, 1],
+      "scroll": [2.0, 0.2],
+      "danceEvery": 1,
+      "animations": [
+        {
+          "name": "idle",
+          "prefix": "fg tankhead 5 instance 1",
+          "looped": false
+        }
+      ],
+      "startingAnimation": "idle"
+    }
+  ],
+  "characters": {
+    "bf": {
+      "zIndex": 101,
+      "position": [1092, 885],
+      "cameraOffsets": [-220, -100]
+    },
+    "dad": {
+      "zIndex": 102,
+      "position": [275.5, 1026],
+      "cameraOffsets": [250, -100]
+    },
+    "gf": { "zIndex": 100, "position": [660.5, 730], "cameraOffsets": [0, 0] }
+  }
+}

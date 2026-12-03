@@ -1,0 +1,127 @@
+package funkin.remnants.songs;
+
+class RemnantsPicoSong extends Song
+{
+  var playedCutscene:Bool = false;
+
+  function new()
+  {
+    super('remnants',
+      {
+        variation: 'pico'
+      });
+  }
+
+  public override function isSongNew(currentDifficulty:String, currentVariation:String):Bool
+  {
+    if (currentDifficulty == 'easy' || currentDifficulty == 'normal' || currentDifficulty == 'hard')
+    {
+      return !Save.instance.hasBeatenSong(this.id, null, this.variation);
+    }
+    return false;
+  }
+
+  public override function listAltInstrumentalIds(difficultyId:String, variationId:String):Array<String>
+  {
+    var results:Array<String> = super.listAltInstrumentalIds(difficultyId, variationId);
+    var hasBeatenPicoMix = Save.instance.hasBeatenSong(this.id, null, this.variation);
+
+    if (difficultyId == 'easy' || difficultyId == 'normal' || difficultyId == 'hard')
+    {
+      var hasBeatenDefault = Save.instance.hasBeatenSong(this.id, null, null);
+
+      if (!hasBeatenDefault) results = [for (id in results) if (id != '') id];
+    }
+
+    if (hasBeatenPicoMix) return results;
+  }
+
+  function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+
+    playedCutscene = false;
+  }
+
+  function onCountdownStart(event:ScriptEvent):Void
+  {
+    super.onCountdownStart(event);
+
+    if (!playedCutscene && !PlayState.instance.isChartingMode)
+    {
+      trace('Pausing countdown to play in-game cutscene (`remnants-pico`)');
+      event.cancel();
+
+      playCutscene();
+      playedCutscene = true;
+    }
+  }
+
+  function playCutscene():Void
+  {
+    PlayState.instance.tweenCameraToPosition(620, 515.5, 0);
+    PlayState.instance.disableKeys = true;
+    PlayState.instance.camHUD.alpha = 0;
+
+    var saysSlur:Bool = RemnantsContentUtil.getChance('loadOfThisFaggot'); // i copied and pasted this i swear
+
+    var cutsceneMusic:FunkinSound = FunkinSound.load(Paths.music("freeplayRandom-remnants/freeplayRandom-remnants"), 0.0, true);
+    var cutsceneAudio:FunkinSound = FunkinSound.load(Paths.sound("gameplay/cutscene/remnants-pico-cutscene" + (saysSlur ? "-secret" : "")), 1.0);
+    var secretJingle:FunkinSound = FunkinSound.load(Paths.sound("gameplay/secret/secret"), 1.0);
+
+    var dadPosition:FlxPoint = PlayState.instance.currentStage?.getDadPosition();
+    var bfPosition:FlxPoint = PlayState.instance.currentStage?.getBoyfriendPosition();
+
+    var pico:FunkinSprite = FunkinSprite.createTextureAtlas((bfPosition?.x ?? 0) - 260, (bfPosition?.y ?? 0) - 490,
+      'stages/sketchRemnants/pico/cutscene/pico', 'shared');
+    pico.anim.addByFrameLabel('anim', "Intro" + (saysSlur ? " Faggot" : ""), 24, false); // PLEASE believe me when i say i copy and pasted this
+    pico.shader = PlayState.instance.currentStage?.getBoyfriend()?.shader ?? null;
+    pico.zIndex = PlayState.instance.currentStage?.getBoyfriend()?.zIndex ?? 0;
+    PlayState.instance?.currentStage?.getBoyfriend()?.visible = false;
+    PlayState.instance?.currentStage?.add(pico);
+
+    var remnantsPico:FunkinSprite = FunkinSprite.createTextureAtlas((dadPosition?.x ?? 0) - 237, (dadPosition?.y ?? 0) - 483,
+      'stages/sketchRemnants/pico/cutscene/remnants pico', 'shared');
+    remnantsPico.anim.addByTimeline('anim', remnantsPico.anim.getDefaultTimeline(), 24, false);
+    remnantsPico.shader = PlayState.instance.currentStage?.getDad()?.shader ?? null;
+    remnantsPico.zIndex = PlayState.instance.currentStage?.getDad()?.zIndex ?? 0;
+    PlayState.instance?.currentStage?.getDad()?.visible = false;
+    PlayState.instance?.currentStage?.add(remnantsPico);
+
+    PlayState.instance?.currentStage?.refresh();
+
+    PlayState.instance.currentStage?.getGirlfriend()?.animation?.onFinish?.add(PlayState.instance.currentStage?.getGirlfriend()?.dance);
+
+    cutsceneMusic.play();
+    cutsceneMusic.fadeIn(3.0, 0.0, 0.3);
+
+    if (saysSlur) secretJingle.play(true, -4583);
+
+    FlxTimer.wait(2, () -> {
+      pico.anim.play('anim', true);
+      remnantsPico.anim.play('anim', true);
+      cutsceneAudio.play();
+    });
+
+    pico.animation.onFinish.addOnce(() -> {
+      cutsceneMusic.fadeOut(0.5, 0, (_) -> {
+        PlayState.instance?.currentStage?.getBoyfriend()?.visible = true;
+        PlayState.instance?.currentStage?.getDad()?.visible = true;
+
+        PlayState.instance.currentStage?.getGirlfriend()?.animation?.onFinish?.remove(PlayState.instance.currentStage?.getGirlfriend()?.dance);
+
+        PlayState.instance?.currentStage?.remove(pico);
+        PlayState.instance?.currentStage?.remove(remnantsPico);
+
+        // Wait until next update to destroy these...
+        FlxTimer.wait(0.0, () -> {
+          pico?.destroy();
+          remnantsPico?.destroy();
+        });
+
+        PlayState.instance.startCountdown();
+        PlayState.instance.disableKeys = false;
+      });
+    });
+  }
+}

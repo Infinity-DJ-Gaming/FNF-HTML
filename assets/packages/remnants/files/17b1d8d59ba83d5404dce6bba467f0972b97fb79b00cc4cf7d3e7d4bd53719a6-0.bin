@@ -1,0 +1,38 @@
+{
+  "version": "2.2.8",
+  "songName": "South (Remnants Mix)",
+  "artist": "kuronamii",
+  "charter": "RhysRJJ + Sammy The Goog",
+  "offsets": {},
+  "playData": {
+    "difficulties": ["easy", "normal", "hard"],
+    "characters": {
+      "player": "bf-remnants-dark",
+      "girlfriend": "gf-remnants-dark",
+      "opponent": "spooky-remnants-dark",
+      "instrumental": "remnants",
+      "opponentVocals": ["spooky-remnants-dark"],
+      "playerVocals": ["bf-remnants-dark"]
+    },
+    "stage": "spookyMansionRemnants",
+    "noteStyle": "funkin",
+    "ratings": {
+      "easy": 2,
+      "normal": 3,
+      "hard": 5
+    },
+    "album": "remnants",
+    "stickerPack": "remnants-default",
+    "previewStart": 0.655602523360893,
+    "previewEnd": 0.917838888887905
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.7",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 170,
+      "bt": [4, 4, 4, 4]
+    }
+  ]
+}

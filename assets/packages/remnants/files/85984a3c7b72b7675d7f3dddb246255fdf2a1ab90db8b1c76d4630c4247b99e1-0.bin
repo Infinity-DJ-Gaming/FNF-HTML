@@ -1,0 +1,170 @@
+{
+  "version": "1.0.1",
+  "name": "Remnants BF (Mind)",
+  "offsets": [12, 2],
+  "cameraOffsets": [-13, 36.5],
+  "danceEvery": 1,
+  "scale": 1,
+  "flipX": true,
+  "isPixel": false,
+  "singTime": 8.0,
+  "renderType": "multianimateatlas",
+  "death": {
+    "cameraZoom": 0.95,
+    "cameraOffsets": [0, -75]
+  },
+  "startingAnimation": "idle",
+  "assetPath": "shared:characters/bf-remnants/mind",
+  "healthIcon": {
+    "offsets": [0, 0],
+    "isPixel": false,
+    "scale": 1,
+    "id": "bf-remnants",
+    "flipX": false
+  },
+  "atlasSettings": {
+    "applyStageMatrix": false,
+    "useRenderTexture": false,
+    "filterQuality": 1,
+    "cacheOnLoad": false,
+    "swfMode": false
+  },
+  "animations": [
+    {
+      "offsets": [0, 0],
+      "frameIndices": [],
+      "prefix": "Idle",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "idle",
+      "flipY": false,
+      "frameRate": 24
+    },
+    {
+      "offsets": [0, 0],
+      "frameIndices": [],
+      "prefix": "Pose Left",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singLEFT",
+      "flipY": false,
+      "frameRate": 24
+    },
+    {
+      "offsets": [0, 0],
+      "frameIndices": [],
+      "prefix": "Pose Down",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singDOWN",
+      "flipY": false,
+      "frameRate": 24
+    },
+    {
+      "offsets": [0, 0],
+      "frameIndices": [],
+      "prefix": "Pose Up",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singUP",
+      "flipY": false,
+      "frameRate": 24
+    },
+    {
+      "offsets": [0, 0],
+      "frameIndices": [],
+      "prefix": "Pose Right",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singRIGHT",
+      "flipY": false,
+      "frameRate": 24
+    },
+    {
+      "offsets": [0, 0],
+      "frameIndices": [],
+      "prefix": "Thinking",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "thinks",
+      "flipY": false,
+      "frameRate": 24
+    },
+    {
+      "offsets": [0, 0],
+      "frameIndices": [],
+      "prefix": "Uh",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "uh",
+      "flipY": false,
+      "frameRate": 24
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Miss Left",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singLEFTmiss"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Miss Down",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singDOWNmiss"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Miss Up",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singUPmiss"
+    },
+    {
+      "flipY": false,
+      "offsets": [0, 0],
+      "frameRate": 24,
+      "prefix": "Miss Right",
+      "animType": "framelabel",
+      "flipX": false,
+      "looped": false,
+      "name": "singRIGHTmiss"
+    },
+    {
+      "assetPath": "shared:characters/bf-remnants/death",
+      "name": "firstDeath",
+      "prefix": "Death Intro",
+      "offsets": [7, 93]
+    },
+    {
+      "assetPath": "shared:characters/bf-remnants/death",
+      "name": "deathLoop",
+      "prefix": "Death Loop",
+      "looped": true,
+      "offsets": [7, 93]
+    },
+    {
+      "assetPath": "shared:characters/bf-remnants/death",
+      "name": "deathConfirm",
+      "prefix": "Death Confirm",
+      "offsets": [7, 93]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+package funkin.remnants.characters;
+
+import funkin.play.character.PackerCharacter;
+import funkin.effects.FunkTrail;
+
+class SpiritRemnantsCharacter extends PackerCharacter
+{
+  function new()
+  {
+    super('spirit-remnants');
+  }
+
+  function onCreate(event:ScriptEvent)
+  {
+    super.onCreate(event);
+
+    // Weird workaround because `this` is a PolymodScriptClass and not a ScriptedPackerCharacter.
+    var evilTrail = new FunkTrail(this.superClass, null, 4, 0.4, 0.3, 0.069);
+
+    // Go behind Spirit.
+    evilTrail.zIndex = 190;
+    addToStage(evilTrail);
+  }
+
+  function addToStage(sprite:FlxSprite)
+  {
+    if (this.debug) return;
+
+    currentStage?.add(sprite);
+  }
+}

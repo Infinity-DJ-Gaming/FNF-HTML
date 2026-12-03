@@ -1,0 +1,327 @@
+package funkin.remnants.songs;
+
+import funkin.modding.module.ModuleHandler;
+import flixel.text.FlxTextBorderStyle;
+import funkin.ui.FullScreenScaleMode;
+import funkin.data.song.SongRegistry;
+import flixel.util.FlxTimerManager;
+import openfl.filters.ShaderFilter;
+import funkin.util.TouchUtil;
+import flixel.text.FlxText;
+
+class WinterHorrorlandRemnantsMixSong extends Song
+{
+  var hasPlayedCutscene:Bool = false;
+  var onSpookChristmas:Bool = false;
+
+  var cutsceneTimerManager:FlxTimerManager;
+  var isMobilePauseButtonPressed:Bool = false;
+
+  var spookBeforeChristmas:FunkinSound = null;
+
+  var cutsceneSkipped:Bool = false;
+  var canSkipCutscene:Bool = false;
+  var overlay:Bool = false;
+  var black:FunkinSprite;
+
+  var redFilter:ShaderFilter;
+  var sequence:SongSequence;
+
+  public function new()
+  {
+    super('winter-horrorland',
+      {
+        variation: 'remnants'
+      });
+  }
+
+  public override function isSongNew(currentDifficulty:String, currentVariation:String):Bool
+  {
+    if (currentVariation == 'remnants') return !Save.instance.hasBeatenSong(this.id, null, this.variation);
+    return false;
+  }
+
+  /**
+   * Don't replay the cutscene between restarts.
+   */
+  function onSongRetry(event:ScriptEvent)
+  {
+    super.onSongRetry(event);
+
+    onSpookChristmas = false;
+    cutsceneSkipped = false;
+    canSkipCutscene = false;
+    hasPlayedCutscene = true;
+
+    if (overlay)
+    {
+      FlxTween.cancelTweensOf(black);
+      black.alpha = 1;
+      PlayState.instance.currentStage.getNamedProp('overlay').alpha = 0;
+
+      while (PlayState.instance?.camHUD?.filters?.contains(redFilter) ?? false)
+      {
+        PlayState.instance?.camHUD?.filters?.remove(redFilter);
+      }
+
+      FlxTween.tween(black, {alpha: 0}, 1, {ease: FlxEase.linear});
+      overlay = false;
+    }
+  }
+
+  /**
+   * Replay the cutscene after leaving the song.
+   */
+  function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+
+    black = new FunkinSprite(-20, -20);
+    black.makeSolidColor(Std.int(FlxG.width * 1.5), Std.int(FlxG.height * 1.5), 0xFF000000);
+    black.cameras = [PlayState.instance.camCutscene];
+    PlayState.instance.add(black);
+    black.alpha = 0;
+
+    onSpookChristmas = false;
+    cutsceneSkipped = false;
+    canSkipCutscene = false;
+    hasPlayedCutscene = false;
+    overlay = false;
+
+    var bumperModule:Module = ModuleHandler.getModule("remnantsBumpers");
+    bumperModule?.disableAutoPlay = true;
+
+    var whBaseSong:Song = SongRegistry.instance.fetchEntry("winter-horrorland");
+    whBaseSong.onCreate(event);
+
+    var redShader:FlxRuntimeShader = new OneColorShader();
+    redShader.setColor(0xFFFF0000);
+    redFilter = new ShaderFilter(redShader);
+    PlayState.instance.camHUD.filters = [];
+  }
+
+  function onUpdate(event:UpdateScriptEvent)
+  {
+    super.onUpdate(event);
+
+    if (cutsceneTimerManager != null)
+    {
+      cutsceneTimerManager.update(event.elapsed);
+    }
+
+    #if mobile
+    isMobilePauseButtonPressed = TouchUtil.overlapsComplex(PlayState.instance.pauseButton) && TouchUtil.justPressed;
+    #end
+
+    if (onSpookChristmas)
+    {
+      if ((PlayState.instance.controls.CUTSCENE_ADVANCE || isMobilePauseButtonPressed) && !cutsceneSkipped)
+      {
+        if (!canSkipCutscene)
+        {
+          trace('cant skip yet!');
+          FlxTween.tween(skipText, {alpha: 1}, 0.5, {ease: FlxEase.quadOut});
+          new FlxTimer().start(0.5, function(_) {
+            canSkipCutscene = true;
+            trace('can skip!');
+          });
+        }
+      }
+    }
+
+    if ((PlayState.instance.controls.CUTSCENE_ADVANCE || isMobilePauseButtonPressed) && canSkipCutscene && !cutsceneSkipped)
+    {
+      skipCutscene();
+      trace('Skipped cutscene!');
+    }
+  }
+
+  var skipText:FlxText;
+
+  function runCutscene()
+  {
+    onSpookChristmas = true;
+    PlayState.instance.currentStage.getDad().visible = false;
+    PlayState.instance.camHUD.visible = false;
+    PlayState.instance.isInCutscene = true;
+
+    cutsceneTimerManager = new FlxTimerManager();
+
+    skipText = new FlxText(936 * FullScreenScaleMode.wideScale.x, 618 * FullScreenScaleMode.wideScale.y, 0,
+      'Skip [ ' + PlayState.instance.controls.getDialogueNameFromToken("CUTSCENE_ADVANCE", true) + ' ]', 20);
+
+    #if mobile
+    skipText.text = 'Skip [Pause Button]';
+    skipText.x -= 136;
+    #end
+
+    skipText.setFormat(Paths.font('vcr.ttf'), 40, 0xFFFFFFFF, "right", FlxTextBorderStyle.OUTLINE, 0xFF000000);
+    skipText.scrollFactor.set();
+    skipText.borderSize = 2;
+    skipText.alpha = 0;
+    PlayState.instance.currentStage.add(skipText);
+
+    skipText.cameras = [PlayState.instance.camCutscene];
+
+    spookBeforeChristmas = FunkinSound.load(Paths.sound("spookBeforeChristmas"), 1.0);
+    spookBeforeChristmas.volume = 1.0;
+    spookBeforeChristmas.play(false);
+
+    var santaDead:StageProp = PlayState.instance.currentStage.getNamedProp('santaDead');
+    santaDead?.playAnimation('cutscene', true);
+    santaDead?.anim.pause();
+
+    var santaPos:Array<Float> = [
+      PlayState.instance.currentStage.getDad().cameraFocusPoint.x - 200,
+      PlayState.instance.currentStage.getDad().cameraFocusPoint.y + 150
+    ];
+
+    PlayState.instance.resetCamera(false, false, false);
+    PlayState.instance.cancelCameraFollowTween();
+    PlayState.instance.cameraFollowPoint.setPosition(santaPos[0], santaPos[1]);
+
+    var durSeconds:Float = Conductor.instance.stepLengthMs * 8 / 1000;
+    PlayState.instance.tweenCameraZoom(1.8, durSeconds, false, FlxEase.smootherStepOut);
+
+    new FlxTimer(cutsceneTimerManager).start(3, (tmr:FlxTimer) -> {
+      santaDead?.anim.resume();
+      santaDead?.anim.onFinish.addOnce((anim:String) -> {
+        this.endCutscene();
+      });
+    });
+  }
+
+  function onCountdownStart(event:ScriptEvent):Void
+  {
+    PlayState.instance.isInCutscene = false;
+    super.onCountdownStart(event);
+
+    var whBaseSong:Song = SongRegistry.instance.fetchEntry("winter-horrorland");
+    whBaseSong.onCountdownStart(event);
+    if (event.eventCanceled) return;
+
+    var bumperModule:Module = ModuleHandler.getModule("remnantsBumpers");
+
+    if (bumperModule.setupBumper())
+    {
+      trace("setupBumper() returned 'true', stopping the countdown...");
+      event.cancel();
+    }
+    else if (!hasPlayedCutscene)
+    {
+      hasPlayedCutscene = true;
+      event.cancel();
+      runCutscene();
+    }
+  }
+
+  function endCutscene():Void
+  {
+    if (cutsceneTimerManager != null)
+    {
+      cutsceneTimerManager.clear();
+      cutsceneTimerManager.destroy();
+      cutsceneTimerManager = null;
+    }
+
+    cutsceneSkipped = true;
+    canSkipCutscene = false;
+    skipText.visible = false;
+
+    PlayState.instance.isInCutscene = true;
+
+    onSpookChristmas = false;
+    var santaDead:StageProp = PlayState.instance.currentStage.getNamedProp('santaDead');
+    santaDead?.dance(true);
+    PlayState.instance.currentStage.getDad().visible = true;
+    PlayState.instance.camHUD.visible = true;
+    PlayState.instance.startCountdown();
+
+    var dadPos:Array<Float> = [
+      PlayState.instance.currentStage.getDad().cameraFocusPoint.x,
+      PlayState.instance.currentStage.getDad().cameraFocusPoint.y
+    ];
+
+    PlayState.instance.resetCamera(false, false, false);
+    PlayState.instance.cancelCameraFollowTween();
+    PlayState.instance.cameraFollowPoint.setPosition(dadPos[0], dadPos[1]);
+  }
+
+  function skipCutscene():Void
+  {
+    cutsceneSkipped = true;
+    canSkipCutscene = false;
+
+    spookBeforeChristmas?.fadeOut(0.5, 0, function() spookBeforeChristmas?.stop());
+    PlayState.instance.camCutscene.fade(0xFF000000, 0.5, false, null, true);
+
+    new FlxTimer(cutsceneTimerManager).start(0.5, function(_) {
+      PlayState.instance.justUnpaused = true;
+      PlayState.instance.camCutscene.fade(0xFF000000, 0.5, true, null, true);
+      skipText.visible = false;
+      this.endCutscene();
+    });
+  }
+
+  public override function onPause(event:ScriptEvent)
+  {
+    super.onPause(event);
+
+    FlxTweenUtil.pauseTweensOf(black);
+  }
+
+  public override function onResume(event:ScriptEvent)
+  {
+    super.onResume(event);
+
+    FlxTweenUtil.resumeTweensOf(black);
+  }
+
+  function onSongLoaded(event:SongLoadScriptEvent)
+  {
+    sequence?.destroy();
+    var sequenceData = [
+      {
+        time: Conductor.instance.getBeatTimeInMs(222) / 1000,
+        callback: () -> {
+          FlxTween.tween(black, {alpha: 1}, 0.8,
+            {
+              onComplete: (_) -> {
+                FlxTween.tween(black, {alpha: 0.5}, 3, {ease: FlxEase.linear});
+                PlayState.instance.currentStage.getNamedProp('overlay').alpha = 1;
+                PlayState.instance.camHUD.filters.push(redFilter);
+                overlay = true;
+              }
+            });
+        }
+      },
+
+      {
+        time: Conductor.instance.getBeatTimeInMs(254) / 1000,
+        callback: () -> {
+          FlxTween.tween(black, {alpha: 0}, 0.75, {ease: FlxEase.backIn});
+        }
+      },
+
+      {
+        time: Conductor.instance.getBeatTimeInMs(351) / 1000,
+        callback: () -> {
+          FlxTween.tween(black, {alpha: 1}, 0.37);
+        }
+      },
+    ];
+
+    sequence = new SongSequence(sequenceData);
+    sequence.startTime = 0;
+  }
+
+  function onDestroy(event:ScriptEvent):Void
+  {
+    super.onDestroy(event);
+
+    var bumperModule:Module = ModuleHandler.getModule("remnantsBumpers");
+    bumperModule?.disableAutoPlay = false;
+
+    sequence?.destroy();
+  }
+}

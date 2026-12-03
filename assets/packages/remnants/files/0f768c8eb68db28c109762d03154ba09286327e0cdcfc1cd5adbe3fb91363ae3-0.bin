@@ -1,0 +1,52 @@
+{
+  "version": "1.0.0",
+  "name": "Remnants GF (Dark)",
+  "assetPath": "shared:characters/gf-remnants/dark",
+  "startingAnimation": "danceRight",
+  "renderType": "animateatlas",
+  "singTime": 8.0,
+  "offsets": [-2.6, 11.5],
+  "cameraOffsets": [0, 13.5],
+  "healthIcon": {
+    "id": "gf-remnants"
+  },
+  "atlasSettings": {
+    "useRenderTexture": true
+  },
+  "animations": [
+    {
+      "name": "danceLeft",
+      "prefix": "Dance Left"
+    },
+    {
+      "name": "danceRight",
+      "prefix": "Dance Right"
+    },
+    {
+      "name": "danceLeft-spooky",
+      "prefix": "Dance Spooky Left"
+    },
+    {
+      "name": "danceRight-spooky",
+      "prefix": "Dance Spooky Right"
+    },
+    {
+      "name": "cheer",
+      "prefix": "Cheer"
+    },
+    {
+      "name": "combo50",
+      "prefix": "Cheer"
+    },
+    {
+      "name": "drop70",
+      "prefix": "Sad",
+      "frameIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    },
+    {
+      "name": "scared",
+      "prefix": "Scared",
+      "frameIndices": [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3]
+    }
+  ]
+}

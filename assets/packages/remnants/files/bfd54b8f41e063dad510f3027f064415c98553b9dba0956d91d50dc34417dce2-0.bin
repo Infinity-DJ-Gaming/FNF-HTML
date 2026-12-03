@@ -1,0 +1,29 @@
+{
+  "version": "1.0.0",
+  "name": "Remnants GF (Tankman Stickup)",
+  "assetPath": "shared:characters/gf-remnants/tank",
+  "startingAnimation": "danceRight",
+  "renderType": "animateatlas",
+  "offsets": [1, 5],
+  "cameraOffsets": [-1, 8.5],
+  "animations": [
+    {
+      "name": "danceLeft",
+      "prefix": "Dance Left Tank"
+    },
+    {
+      "name": "danceRight",
+      "prefix": "Dance Right Tank"
+    },
+    {
+      "name": "sad",
+      "prefix": "Sad Tank",
+      "frameIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    },
+    {
+      "name": "drop70",
+      "prefix": "Sad Tank",
+      "frameIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    }
+  ]
+}

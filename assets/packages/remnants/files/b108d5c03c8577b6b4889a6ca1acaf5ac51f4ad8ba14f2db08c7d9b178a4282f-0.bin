@@ -1,0 +1,48 @@
+{
+  "version": "2.2.8",
+  "songName": "SugarCrash! (Remnants Mix)",
+  "artist": "Honton129 (ft. LunarzNova, katsuki & Sammy The Goog)",
+  "charter": "David Phantom Arcade + TechnikTil + Sammy The Goog",
+  "offsets": {},
+  "playData": {
+    "difficulties": ["easy", "normal", "hard"],
+    "characters": {
+      "player": "bf-remnants-pfp",
+      "opponent": "bacon-cheese",
+      "opponentVocals": [],
+      "playerVocals": ["bf-remnants-pfp"]
+    },
+    "stage": "sugarVoid",
+    "noteStyle": "funkin",
+    "ratings": {
+      "easy": 62,
+      "normal": 67,
+      "hard": 69
+    },
+    "album": "remnants",
+    "stickerPack": "remnants-default",
+    "previewStart": 0.744265903129961,
+    "previewEnd": 0.871001847503662
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.7",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 212,
+      "bt": [4, 4, 4, 4]
+    },
+    {
+      "t": 73585,
+      "b": 260.0003,
+      "bpm": 180,
+      "bt": [4, 4, 4, 4]
+    },
+    {
+      "t": 85917,
+      "b": 296.9963,
+      "bpm": 212,
+      "bt": [4, 4, 4, 4]
+    }
+  ]
+}

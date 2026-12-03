@@ -1,0 +1,270 @@
+package funkin.remnants.stages;
+
+class SpookyMansionRemnantsStage extends Stage
+{
+  function new()
+  {
+    super('spookyMansionRemnants');
+  }
+
+  var lightningStrikeBeat:Int = 0;
+  var lightningStrikeOffset:Int = 8;
+  var halloweenWhite:FunkinSprite;
+  var vignette:FunkinSprite;
+
+  // These are similar but are used for different things.
+  var wentDark:Bool = false;
+  var stopThunders:Bool = false;
+
+  function onCreate(event:ScriptEvent):Void
+  {
+    super.onCreate(event);
+    stopThunders = false;
+
+    vignette = FunkinSprite.create(0, 0, 'remnants/vignette', 'week2');
+    vignette.cameras = [PlayState.instance?.camCutscene];
+    PlayState.instance?.add(vignette);
+    vignette.alpha = 0.0001;
+    vignette.screenCenter();
+
+    halloweenWhite = new FunkinSprite(-20, -20);
+    halloweenWhite.makeSolidColor(Std.int(FlxG.width * 1.5), Std.int(FlxG.height * 1.5), 0xFFFFFFFF);
+    halloweenWhite.cameras = [PlayState.instance?.camCutscene];
+    PlayState.instance?.add(halloweenWhite);
+    halloweenWhite.alpha = 0.0001;
+    halloweenWhite.blend = 0;
+
+    PlayState.instance?.refresh();
+  }
+
+  override function buildStage()
+  {
+    super.buildStage();
+    getNamedProp('sky')?.color = 0xFF000000;
+  }
+
+  function doLightningStrike(playSound:Bool, beat:Int):Void
+  {
+    if (playSound)
+    {
+      FunkinSound.playOnce(Paths.soundRandom('thunder_', 1, 2), 1.0);
+    }
+
+    if (!wentDark)
+    {
+      getNamedProp('sky')?.color = 0xFFFFFFFF;
+      getNamedProp('mansionThunder')?.alpha = 1;
+      getNamedProp('paintingThunder')?.alpha = 1;
+      getNamedProp('coatThunder')?.alpha = 1;
+      getNamedProp('cabinetThunder')?.alpha = 1;
+
+      getGirlfriend()?.alpha = 1;
+      getBoyfriend()?.alpha = 1;
+      getDad()?.alpha = 1;
+
+      new FlxTimer().start(0.06, _ -> {
+        getNamedProp('sky')?.color = 0xFF000000;
+        getNamedProp('mansionThunder')?.alpha = 0;
+        getNamedProp('paintingThunder')?.alpha = 0;
+        getNamedProp('coatThunder')?.alpha = 0;
+        getNamedProp('cabinetThunder')?.alpha = 0;
+
+        getGirlfriend()?.alpha = 0;
+        getBoyfriend()?.alpha = 0;
+        getDad()?.alpha = 0;
+      });
+
+      new FlxTimer().start(0.12, _ -> {
+        getNamedProp('sky')?.color = 0xFFFFFFFF;
+        getNamedProp('mansionThunder')?.alpha = 1;
+        getNamedProp('paintingThunder')?.alpha = 1;
+        getNamedProp('coatThunder')?.alpha = 1;
+        getNamedProp('cabinetThunder')?.alpha = 1;
+
+        getGirlfriend()?.alpha = 1;
+        getBoyfriend()?.alpha = 1;
+        getDad()?.alpha = 1;
+
+        if (getNamedProp('sky') != null) FlxTween.color(getNamedProp('sky'), 1.5, 0xFFFFFFFF, 0xFF000000);
+        if (getNamedProp('mansionThunder') != null) FlxTween.tween(getNamedProp('mansionThunder'), {alpha: 0}, 1.5);
+        if (getNamedProp('paintingThunder') != null) FlxTween.tween(getNamedProp('paintingThunder'), {alpha: 0}, 1.5);
+        if (getNamedProp('coatThunder') != null) FlxTween.tween(getNamedProp('coatThunder'), {alpha: 0}, 1.5);
+        if (getNamedProp('cabinetThunder') != null) FlxTween.tween(getNamedProp('cabinetThunder'), {alpha: 0}, 1.5);
+
+        if (getGirlfriend() != null) FlxTween.tween(getGirlfriend(), {alpha: 0}, 1.5);
+        if (getBoyfriend() != null) FlxTween.tween(getBoyfriend(), {alpha: 0}, 1.5);
+        if (getDad() != null) FlxTween.tween(getDad(), {alpha: 0}, 1.5);
+      });
+    }
+    else // Only flash the sky
+    {
+      getNamedProp('sky')?.color = 0xFFFFFFFF;
+
+      if (halloweenWhite != null)
+      {
+        halloweenWhite.alpha = 0.3;
+        FlxTween.tween(halloweenWhite, {alpha: 0.4}, 0.075);
+        FlxTween.tween(halloweenWhite, {alpha: 0}, 0.25, {startDelay: 0.15, ease: FlxEase.quadInOut});
+      }
+
+      new FlxTimer().start(0.06, _ -> {
+        getNamedProp('sky')?.color = 0xFF000000;
+      });
+
+      new FlxTimer().start(0.12, _ -> {
+        getNamedProp('sky')?.color = 0xFFFFFFFF;
+        if (getNamedProp('sky') != null) FlxTween.color(getNamedProp('sky'), 1.5, 0xFFFFFFFF, 0xFF000000);
+      });
+    }
+
+    lightningStrikeBeat = beat;
+    lightningStrikeOffset = FlxG.random.int(8, 24);
+
+    if (getBoyfriend().hasAnimation('scared')
+      && getBoyfriend().animation.name != 'hey'
+      && getBoyfriend().animation.name != 'cheer'
+      && getBoyfriend().animation.name != 'lights')
+    {
+      getBoyfriend().playAnimation('scared', true, false);
+    }
+
+    if (getGirlfriend().hasAnimation('scared'))
+    {
+      getGirlfriend().playAnimation('scared', true, false);
+    }
+
+    triggerLightningHaptics();
+  }
+
+  public override function onCountdownStart(event:CountdownScriptEvent):Void
+  {
+    super.onCountdownStart(event);
+
+    getBoyfriend()?.alpha = 0;
+    getGirlfriend()?.alpha = 0;
+    getDad()?.alpha = 0;
+    changeAmbiance(false, 0.0001);
+  }
+
+  var doPostShockHaptics:Bool = false;
+
+  function triggerLightningHaptics()
+  {
+    if (!HapticUtil.hapticsAvailable) return;
+    HapticUtil.vibrate(0, 0.05, 1);
+    doPostShockHaptics = true;
+  }
+
+  /**
+   * If your stage uses additional assets not specified in the JSON,
+   * make sure to specify them like this, or they won't get cached in the loading screen.
+   */
+  function fetchAssetPaths():Array<String>
+  {
+    var results:Array<String> = super.fetchAssetPaths();
+    results.push(Paths.sound('thunder_1'));
+    results.push(Paths.sound('thunder_2'));
+    return results;
+  }
+
+  function onPause()
+  {
+    for (i in characters?.iterator() ?? [])
+      FlxTweenUtil.pauseTweensOf(i);
+    for (i in ['sky', 'mansionThunder', 'paintingThunder', 'coatThunder', 'cabinetThunder'])
+      FlxTweenUtil.pauseTweensOf(getNamedProp(i));
+    FlxTweenUtil.pauseTweensOf(halloweenWhite);
+    FlxTweenUtil.pauseTweensOf(vignette);
+  }
+
+  function onResume()
+  {
+    for (i in characters?.iterator() ?? [])
+      FlxTweenUtil.resumeTweensOf(i);
+    for (i in ['sky', 'mansionThunder', 'paintingThunder', 'coatThunder', 'cabinetThunder'])
+      FlxTweenUtil.resumeTweensOf(getNamedProp(i));
+    FlxTweenUtil.resumeTweensOf(halloweenWhite);
+    FlxTweenUtil.resumeTweensOf(vignette);
+  }
+
+  function onBeatHit(event:SongTimeScriptEvent)
+  {
+    super.onBeatHit(event);
+
+    // Play lightning at random intervals.
+    if (FlxG.random.bool(10) && event.beat > (lightningStrikeBeat + lightningStrikeOffset) && !stopThunders)
+    {
+      var leBeat = event.beat;
+      new FlxTimer().start(0.1, _ -> {
+        doLightningStrike(true, leBeat);
+      });
+    }
+  }
+
+  function changeAmbiance(goDark:Bool, duration:Float)
+  {
+    if (duration == null) duration = 1;
+    var targetAlpha:Float = goDark ? 1 : 0;
+    wentDark = goDark;
+
+    // Cancel tweens just in case thunder strikes so they can actaully work here
+    for (i in characters?.iterator() ?? [])
+      FlxTween.cancelTweensOf(i);
+    for (i in ['mansionThunder', 'paintingThunder', 'coatThunder', 'cabinetThunder'])
+      FlxTween.cancelTweensOf(getNamedProp(i));
+
+    if (getGirlfriend() != null) FlxTween.tween(getGirlfriend(), {alpha: targetAlpha}, duration);
+    if (getBoyfriend() != null) FlxTween.tween(getBoyfriend(), {alpha: targetAlpha}, duration);
+    if (getDad() != null) FlxTween.tween(getDad(), {alpha: targetAlpha}, duration);
+
+    if (getNamedProp('mansionThunder') != null) FlxTween.tween(getNamedProp('mansionThunder'), {alpha: targetAlpha}, duration);
+    if (getNamedProp('paintingThunder') != null) FlxTween.tween(getNamedProp('paintingThunder'), {alpha: targetAlpha}, duration);
+    if (getNamedProp('coatThunder') != null) FlxTween.tween(getNamedProp('coatThunder'), {alpha: targetAlpha}, duration);
+    if (getNamedProp('cabinetThunder') != null) FlxTween.tween(getNamedProp('cabinetThunder'), {alpha: targetAlpha}, duration);
+  }
+
+  var postShockCounter:Int = 0;
+  var counterTargetNum:Int = 10;
+
+  function onStepHit(event:SongTimeScriptEvent)
+  {
+    super.onStepHit(event);
+
+    if (doPostShockHaptics)
+    {
+      postShockCounter++;
+
+      var postShockAmplitude:Float = 0.05 * (counterTargetNum - postShockCounter) * 2.5;
+      HapticUtil.vibrate(0, 0.01, postShockAmplitude, 0);
+
+      if (postShockCounter == counterTargetNum)
+      {
+        doPostShockHaptics = false;
+        postShockCounter = 0;
+      }
+    }
+  }
+
+  function onGameOver(event:ScriptEvent)
+  {
+    super.onGameOver(event);
+
+    stopThunders = true;
+
+    // Makes bros death actaully visible
+    FlxTween.cancelTweensOf(getBoyfriend());
+    getBoyfriend()?.alpha = 1;
+  }
+
+  function onSongRetry(event:ScriptEvent)
+  {
+    super.onSongRetry(event);
+
+    FlxTween.cancelTweensOf(vignette);
+
+    // Properly reset lightning when restarting the song.
+    lightningStrikeBeat = 0;
+    lightningStrikeOffset = 8;
+    stopThunders = false;
+  }
+}

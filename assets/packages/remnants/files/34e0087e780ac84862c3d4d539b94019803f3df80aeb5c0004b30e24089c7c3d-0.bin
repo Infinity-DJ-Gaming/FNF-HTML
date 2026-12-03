@@ -1,0 +1,39 @@
+{
+  "version": "2.2.8",
+  "songName": "Darnell (Remnants Mix)",
+  "artist": "Loopy",
+  "charter": "RhysRJJ + Sammy The Goog",
+  "offsets": {},
+  "playData": {
+    "difficulties": ["easy", "normal", "hard"],
+    "characters": {
+      "player": "pico-remnants-playable",
+      "girlfriend": "nene-remnants",
+      "opponent": "darnell-remnants",
+      "instrumental": "remnants",
+      "altInstrumentals": ["bf", "", "bfremnants"],
+      "opponentVocals": ["darnell-remnants"],
+      "playerVocals": ["pico-remnants-playable"]
+    },
+    "stage": "phillyStreetsRemnants",
+    "noteStyle": "funkin",
+    "ratings": {
+      "easy": 3,
+      "normal": 5,
+      "hard": 10
+    },
+    "album": "remnants",
+    "stickerPack": "remnants-pico-weekend1",
+    "previewStart": 0.395996003996004,
+    "previewEnd": 0.59399000999001
+  },
+  "generatedBy": "Friday Night Funkin' - v0.8.7",
+  "timeChanges": [
+    {
+      "t": 0,
+      "b": 0,
+      "bpm": 155,
+      "bt": [4, 4, 4, 4]
+    }
+  ]
+}
