@@ -1,5 +1,5 @@
-import {clamp} from './core.js?v=8ecd9fa1d4a9fb';
-import {EXPANDED_BASE} from './expanded-content.js?v=8ecd9fa1d4a9fb';
+import {clamp} from './core.js?v=20c540eecaf9d7';
+import {EXPANDED_BASE} from './expanded-content.js?v=20c540eecaf9d7';
 
 export const isImpostorWeek=choice=>String(choice?.source||'').startsWith('impostor-');
 const introVideos={'sussus-moogus':'polus1',sabotage:'polus2',meltdown:'polus3'};

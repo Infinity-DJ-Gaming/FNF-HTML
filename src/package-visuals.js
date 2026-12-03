@@ -1,5 +1,5 @@
-import {clamp} from './core.js?v=8ecd9fa1d4a9fb';
-import {nativeFacing} from './rhythm.js?v=8ecd9fa1d4a9fb';
+import {clamp} from './core.js?v=20c540eecaf9d7';
+import {nativeFacing} from './rhythm.js?v=20c540eecaf9d7';
 export function modAssetPath(zip,item,asset,extension){
   if(typeof asset!=='string'||!asset)return null;
   const colon=asset.indexOf(':');

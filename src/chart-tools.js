@@ -1,4 +1,4 @@
-import {clamp,readJSON,parseChart} from './core.js?v=8ecd9fa1d4a9fb';
+import {clamp,readJSON,parseChart} from './core.js?v=20c540eecaf9d7';
 export const cloneChart=value=>structuredClone(value);
 export function validateChart(input){
   const data=typeof input==='string'?readJSON(input):cloneChart(input);const song=data.song&&typeof data.song==='object'?data.song:data;

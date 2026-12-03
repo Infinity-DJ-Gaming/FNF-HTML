@@ -1,4 +1,4 @@
-import {applyOfficialCanNote} from './official-polish.js?v=8ecd9fa1d4a9fb';
+import {applyOfficialCanNote} from './official-polish.js?v=20c540eecaf9d7';
 
 const EXPANDED_NOTE_POSES={ugh:'ugh',hehprettygood:'hehPrettyGood',skyughnote:'ugh',skyheynote:'hey',
   lightcan:'lightCan',kneecan:'kneeCan',kickcan:'kickCan',cockgun:'cock',firegun:'shoot'};
