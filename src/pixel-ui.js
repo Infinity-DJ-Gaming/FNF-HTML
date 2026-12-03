@@ -1,4 +1,4 @@
-import {pixelStage} from './story-flow.js?v=4b36f9d0aaacb0';
+import {pixelStage} from './story-flow.js?v=31a64cef976ccb';
 
 const PIXEL_DIRECTIONS=['left','down','up','right'];
 export class PixelUI {

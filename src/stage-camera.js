@@ -1,4 +1,4 @@
-import {eventEase} from './song-events.js?v=4b36f9d0aaacb0';
+import {eventEase} from './song-events.js?v=31a64cef976ccb';
 
 const mix = (a,b,t) => a+(b-a)*t;
 
