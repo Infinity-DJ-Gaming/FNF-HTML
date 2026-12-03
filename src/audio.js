@@ -1,5 +1,5 @@
-import {audioClockTime,songClockTime} from './audio-timing.js?v=4b36f9d0aaacb0';
-import {STICKER_SOUNDS} from './transitions.js?v=4b36f9d0aaacb0';
+import {audioClockTime,songClockTime} from './audio-timing.js?v=52a31721d8bc6d';
+import {STICKER_SOUNDS} from './transitions.js?v=52a31721d8bc6d';
 
 export function joinAudioBuffers(context,buffers){
   if(!buffers.length)throw new Error('An audio stem needs at least one part.');

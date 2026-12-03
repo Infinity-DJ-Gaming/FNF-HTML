@@ -1,4 +1,4 @@
-import {renderProfiler} from './render-profiler.js?v=4b36f9d0aaacb0';
+import {renderProfiler} from './render-profiler.js?v=52a31721d8bc6d';
 export const isBadBunny=choice=>choice?.source==='bad-bunny';
 
 export function bunnyIntro(choice){
