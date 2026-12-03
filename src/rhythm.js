@@ -1,4 +1,4 @@
-import {beatAt,bpmAt} from './core.js?v=20c540eecaf9d7';
+import {beatAt,bpmAt} from './core.js?v=1d6779225eb1b2';
 export const SIX_DIRECTIONS=[0,2,3,0,1,3];
 export const SIX_KEYS=['KeyS','KeyD','KeyF','KeyJ','KeyK','KeyL'];
 export function chartForSixKeys(chart){

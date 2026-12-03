@@ -1,5 +1,5 @@
-import {ModLibrary as ImportedLibrary} from './mods.js?v=20c540eecaf9d7';
-import {ModLibrary as PackageLibrary} from './package-library.js?v=20c540eecaf9d7';
+import {ModLibrary as ImportedLibrary} from './mods.js?v=1d6779225eb1b2';
+import {ModLibrary as PackageLibrary} from './package-library.js?v=1d6779225eb1b2';
 
 const PACKAGE_ROOT='assets/packages/remnants/';
 const MIME={png:'image/png',ogg:'audio/ogg',mp3:'audio/mpeg',wav:'audio/wav',mp4:'video/mp4',json:'application/json',xml:'application/xml'};
@@ -118,7 +118,7 @@ export function openBundledSongs(library,{onPlay,onClose}={}){
   };
   roster.onchange=difficulty.onchange=render;render();
   const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Package credits and compatibility';details.append(summary);
-  const credits=document.createElement('p');credits.textContent=record?record.author+' · '+record.version:'';details.append(credits);
+  const credits=document.createElement('p');credits.textContent=record?[record.author,record.version,record.license].filter(Boolean).join(' · '):'';details.append(credits);
   for(const line of record?.report||[]){const p=document.createElement('p');p.textContent=line;details.append(p);}
   panel.append(details);
   const back=document.createElement('button');back.textContent='Back';back.onclick=close;panel.append(back);

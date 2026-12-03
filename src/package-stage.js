@@ -1,6 +1,6 @@
-import {bpmAt,dancePeriod} from './core.js?v=20c540eecaf9d7';
-import {actorCameraPoint,nativeChartCamera} from './stage-camera.js?v=20c540eecaf9d7';
-import {drawModCharacter,drawModStageProp} from './package-visuals.js?v=20c540eecaf9d7';
+import {bpmAt,dancePeriod} from './core.js?v=1d6779225eb1b2';
+import {actorCameraPoint,nativeChartCamera} from './stage-camera.js?v=1d6779225eb1b2';
+import {drawModCharacter,drawModStageProp} from './package-visuals.js?v=1d6779225eb1b2';
 
 export function drawPackageStage(ctx,assets,game,actors,time,{reducedMotion=false,cameraZooms=true,aspect=1,backgroundDim=0}={}){
   const stage=game.modVisuals.stage,metadata=stage.metadata,casts=metadata.characters||{};
